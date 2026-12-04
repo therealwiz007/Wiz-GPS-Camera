@@ -2,8 +2,8 @@
 
 ## Results
 - Baseline (main b7ead1a, offline): FAILED to resolve `material-icons-extended:1.7.8` (not in the offline cache). Fixed first by replacing it with an in-app line icon set (`ui/Icons.kt`), as PLAN §4 requires. Last 3.0.0 results were 56 tests.
-- Final: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease` **PASS**, **74 tests, 0 failures** (AdGate 4, AdsSetup 6, Contrast 3, FeelPolicy 4, IrisBrain 11, IrisLife 4, IrisLines 1, Geo 11, ShareCaption 3, ZipIndex 4, ReviewPolicy 11, UpdatePolicy 12).
-- Release APK (unsigned): **4,569,951 bytes (4.36 MiB)**.
+- Final: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease` **PASS**, **81 tests, 0 failures** (adds LocaleFiltersTest 5, StampTemplateTest 2).
+- Release APK (unsigned): **4,888,823 bytes (4.66 MiB)** (was 4,569,951; +15 locales of strings).
 - `Integrity.kt` and `PhotoPipeline.kt`: `git diff b7ead1a` empty. `StampRenderer.draw`: only the early return for `StampTemplate.NONE`. Enums append-last (`NONE`, `Action.WOBBLE/DIZZY`, `Kind.ZIP`). Settings keys unchanged. No `material-icons-extended`, no ad SDK.
 
 ## What changed (screen briefs)
@@ -24,16 +24,43 @@
 8. wiz-update master v1.1 (bottom card) replaced the 1.0 popup; Play review gates via `askForReview`.
 9. Ads: `widget`, `share`, `zip_export` added as no-ad screens. `AdsSetup.ENABLED=false`.
 
+## Localisation (done)
+15 locales: en, hi, es (LatAm), pt-BR, in, ar, ru, tr, vi, fr, bn, de, ja, ko, th. `hi` and `ar` hand-checked; the rest carry `<!-- machine translated -->`. `localeFilters` and `locales_config.xml` match (LocaleFiltersTest). Pseudo-locales en-XA and Arabic RTL checked on the emulator. Fastlane title/short/full/changelog 10 exist for all 14 added locales.
+
+## Emulator QA (wiz35, API 35, debug build, 2026-12-05; evidence in `store-assets/qa/2026-12-05/`)
+| Check | Result | Evidence |
+|---|---|---|
+| Splash | PASS | 01-splash.png |
+| Onboarding (3 pages) | PASS | 02-04 |
+| GPS gate blocks camera until location granted | PASS | 26, 27, 28, 30 |
+| Capture Full / Compact / Text only | PASS | 07, 09-10, 13 |
+| Capture Geotag only (no stamp pixels) | PASS | 11, 12, 13 |
+| EXIF GPS in every saved JPEG | PASS | photos/ (Pillow read) |
+| Verified badge in gallery and viewer | PASS | 14, 18 |
+| ZIP export (5 photos: photos, index.csv SHA-256, KML, PDF) | PASS | 15-17, photos/export.zip |
+| Share dialog fallback when WhatsApp absent | PASS | 19, 20 |
+| Widget add and tap opens camera | PASS (title truncates at 2x1; tightened) | 22-25 |
+| Settings defaults (Sounds OFF, Vibration ON, Rate row, 4.0.0) | PASS | 37 |
+| en-XA pseudo-locale and ar RTL | PASS (GPS chip truncates under en-XA only) | 30-36 |
+| Crash in logcat | none | |
+| WhatsApp-installed share path | NOT TESTED (no WhatsApp on emulator) | |
+| ZIP of 20 photos | NOT TESTED (5 and 3 photo ZIPs run) | |
+| Fake update card, review prompt | NOT TESTED | |
+| Font scale, reduce motion | NOT TESTED | |
+| Upgrade from 3.0.0, cold start, idle CPU, 10 s recording | NOT TESTED | |
+| Sounds and haptics by ear | NOT TESTED | |
+Tally: 12 PASS, 0 FAIL, 6 NOT TESTED rows.
+
+## Store art (done)
+8 real 1080x2400 captures in `store-assets/raw/` (demo clock 10:00 worked), 8 framed 1080x1920 shots plus `feature-graphic-1024x500.png` in `store-assets/screenshots/`, copied into `fastlane/metadata/android/en-US/images/`. `CAPTIONS.md` updated. The stamp time inside the photos is the real emulator clock (not 10:00).
+
 ## NOT DONE (reason)
-- NOT DONE: localisation in 16 locales. Only `values/strings.xml` (English) exists for the new strings; the ~350 older hard-coded UI literals were not extracted and no `values-*` folders, MT marks, `localeFilters` or RTL pass were produced. Reason: out of budget for this run.
-- NOT DONE: `hi` hand-written strings (part of the above).
-- NOT DONE: fastlane changelog `10.txt` for other locales (the repo only has `en-US`; added `en-US/changelogs/10.txt`).
-- NOT DONE: new store art: 8 real screenshots, feature graphic, localised shot sets, `CAPTIONS.md`, `LISTING_COUNTS.md`, `ASO_NOTES.md`, 16 listings. The 3.0.0 art in `store-assets/` is still the old look (only `icon.svg` and `icon-512.png` were regenerated).
-- NOT DONE: updated Iris SVG/PNG and the emotion sheet in `store-assets/mascot/`.
-- NOT DONE: `StampTemplateTest` (NONE draws blank; golden hash for FULL/COMPACT/TEXT_ONLY) and `LocaleFiltersTest`.
-- NOT TESTED: all emulator checks (gate, capture per template, EXIF GPS incl. Geotag only, Verified badge, ZIP of 20 photos, WhatsApp share and fallback, widget add and tap, onboarding, Settings defaults, fake update card, review, RTL, font scale, reduce motion, upgrade from 3.0.0), cold start, idle CPU, 10 s screen recording. Only unit tests and the release build ran.
-- NOT TESTED: sounds were not auditioned by ear; haptics, Iris animation and the widget layout were not seen on a device.
-- NOT DONE: baseline profile entries for the new screens; light theme (as in 3.0.0).
+- NOT DONE: photo stamp text (StampRenderer), PDF/CSV/KML/ZIP report text, EXIF text, weather descriptions, time-zone city names stay English. Reason: evidentiary output, needs a product decision.
+- NOT DONE: updated Iris SVG/PNG and emotion sheet in `store-assets/mascot/`.
+- NOT DONE: `LISTING_COUNTS.md`, `ASO_NOTES.md` refresh; localised screenshot sets (ar, hi, ru, id) and fastlane localised images. Reason: out of budget.
+- NOT DONE: baseline profile entries for new screens; light theme; separate ar-XB pseudo-locale check beyond ar.
+- NOT DONE: widget title still shows "New pho..." at the smallest 2x1 size.
+- NOT TESTED: see the NOT TESTED rows above.
 
 ---
 

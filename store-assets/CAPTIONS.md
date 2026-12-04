@@ -7,11 +7,10 @@
 | 3 | Proof photos can't fake | Gallery with verified badges | none |
 | 4 | Stamp styles for every job | Stamp style sheet | none |
 | 5 | Projects for field work | Gallery filtered by project | none (see note) |
-| 6 | All your photos on a map | Gallery map view | none |
-| 7 | PDF reports in one tap | Gallery export done card | Iris proud |
+| 6 | Every photo verified | Photo viewer with Verified original badge | none |
+| 7 | Project ZIP in one tap | Project ZIP export done card | Iris proud |
 | 8 | Pro camera controls | Camera with EV slider and 2x zoom | none |
 
 Capture setup: debug build on the `wiz35` emulator (API 35), demo-mode status bar (10:00, full battery),
-mock GPS fix 12.97565, 77.60712 via `adb emu geo fix`, projects "Depot 7" and "Site audit" seeded via
-SharedPreferences. The emulator's virtual camera scene is a low-resolution wall; the stamp, UI, verification
+mock GPS fix 12.97565, 77.60712 via `adb emu geo fix`, projects "Depot 7" and "Site audit" created in the app UI (3 photos each). The emulator's virtual camera scene is a low-resolution wall; the stamp, UI, verification
 badges, map and PDF export are real app output. Frame HTML: `_src/frame.html?n=<1-8>`; feature graphic: `_src/feature.html`.
