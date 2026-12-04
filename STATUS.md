@@ -1,4 +1,4 @@
-﻿# STATUS - Wiz GPS Camera 5.0.0 (11) - branch `redesign/wiz-gps-camera-v5.0.0`
+# STATUS - Wiz GPS Camera 5.0.0 (11) - branch `redesign/wiz-gps-camera-v5.0.0`
 
 > Drift note: the handoff was written against d074608 (4.0.0). Everything below is measured on this branch (base main d074608), 2026-12-05.
 
@@ -48,6 +48,7 @@ Frames: 8 x 1080x1920 (`store-assets/screenshots/1-8.png`), localized sets for h
 8. Shot 7 is the export menu, because the done card contains the mascot.
 9. Shot 3 is the gate "Switch on GPS" step (the LOCKED state lasts 380 ms and could not be captured).
 10. All non-English listing and screenshot text is machine translated.
+12. Store frames: the capture's status-bar strip (real clock, VPN/shield icons, recording pill) is covered in store-assets/_src/frame.html by a drawn bar (10:00, location, wifi, signal, full battery, no notification icons). App pixels below the strip are untouched; raw captures are unchanged.
 11. Fixed in QA: status-bar icons stayed white on light screens after leaving the camera; `GpsDarkScope` now restores the outer theme's bar appearance on dispose.
 
 ## Emulator tally (wiz35, API 35, debug build; evidence `store-assets/qa/2026-12-05/`, `store-assets/raw/`)
@@ -58,7 +59,7 @@ NOT TESTED: gate LOCKED state; en-XA pseudo-locale; reduce motion; idle CPU; fak
 ## NOT DONE
 - NOT DONE: real scene (live virtual-scene camera) for shot 1, reason: emulator virtual camera cannot be repositioned and shows only the checkerboard room.
 - NOT DONE: in-locale in-app captures; localized sets reuse the English captures with translated headline and subline (machine translated).
-- NOT DONE: demo-mode status bar (10:00, full battery); the real emulator clock shows.
+- Status bar in store frames is a drawn overlay (Decision 12), not demo mode.
 - NOT DONE: LOCKED +-4 m gate capture, reason: state lasts 380 ms.
 - NOT DONE: mascot evidence folder (`store-assets/mascot/` SVG/PNG refresh, light+dark emotion sheet, 10 s screenrecord), reason: time; the old mascot assets there are the pre-5.0 art and must not be used.
 - NOT DONE: complete rival icon grid (partial in `icon-concepts/v5/rival-grid.png`); polish score vs top 3 rivals and side-by-side PNG.

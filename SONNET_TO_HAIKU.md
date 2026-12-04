@@ -1,4 +1,4 @@
-﻿# SONNET_TO_HAIKU - Wiz GPS Camera 5.0.0 (11)
+# SONNET_TO_HAIKU - Wiz GPS Camera 5.0.0 (11)
 
 - Branch: `redesign/wiz-gps-camera-v5.0.0` (tip = latest commit, see `git log`). Not merged. Base main d074608.
 - applicationId `com.wizlabs.gpscamera` · versionName 5.0.0 · versionCode 11 · minSdk 29 · target/compile 36.
@@ -23,7 +23,7 @@ Survey Graphite design overhaul: graphite neutrals + one accent (#3CC8B0 dark, #
 
 ## Known issues
 - NOT DONE items are listed in STATUS.md (real-scene capture, in-locale captures, mascot evidence refresh, rival grid, several QA rows).
-- Shot status bars show the real emulator clock (3:08 to 3:10), not 10:00.
+- Store frames show a drawn status bar (10:00); raw captures keep the real clock.
 - Camera top bar does not mirror in RTL (pre-existing).
 
 ## Release
