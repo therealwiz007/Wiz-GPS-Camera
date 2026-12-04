@@ -242,11 +242,11 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             return
         }
         val title = when (filter) {
-            FILTER_ALL -> "Wiz GPS Camera photos"
-            "" -> "Photos without a project"
-            else -> projects.byId(filter)?.name ?: "Project"
+            FILTER_ALL -> context.getString(R.string.all_photos_title)
+            "" -> context.getString(R.string.photos_without_project)
+            else -> projects.byId(filter)?.name ?: context.getString(R.string.project)
         }
-        exporting = "Creating ${kind.label}…"
+        exporting = context.getString(R.string.creating_export, context.getString(kind.labelRes))
         zipProgress = null
         zipCancel.set(false)
         scope.launch {
@@ -273,7 +273,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                 when {
                     zipCancel.get() -> Toast.makeText(context, context.getString(R.string.zip_cancelled), Toast.LENGTH_SHORT).show()
                     it is Export.LowStorageException -> storageError = it
-                    else -> Toast.makeText(context, "Export failed: ${it.localizedMessage}", Toast.LENGTH_LONG).show()
+                    else -> Toast.makeText(context, context.getString(R.string.export_failed, it.localizedMessage ?: ""), Toast.LENGTH_LONG).show()
                 }
             }
         }
@@ -300,7 +300,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             if (sender != null) {
                 deleteLauncher.launch(IntentSenderRequest.Builder(sender).build())
             } else {
-                Toast.makeText(context, "Could not delete: ${e.localizedMessage}", Toast.LENGTH_LONG).show()
+                Toast.makeText(context, context.getString(R.string.delete_failed, e.localizedMessage ?: ""), Toast.LENGTH_LONG).show()
             }
         }
     }
@@ -333,53 +333,53 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             ) {
                 if (selected.isEmpty()) {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = GpsSilver)
+                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = GpsSilver)
                     }
                     Column(Modifier.weight(1f)) {
-                        Text("Gallery", color = GpsSilver, style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.gallery), color = GpsSilver, style = MaterialTheme.typography.titleLarge)
                         if (items.isNotEmpty()) {
                             Text(
-                                if (items.size == 1) "1 photo" else "${items.size} photos",
+                                pluralStringResource(R.plurals.photos_count, items.size, items.size),
                                 color = GpsMuted,
                                 style = MaterialTheme.typography.bodySmall
                             )
                         }
                     }
                     IconButton(onClick = { searching = !searching; if (!searching) query = "" }) {
-                        Icon(Icons.Filled.Search, contentDescription = "Search", tint = if (searching) GpsTeal else GpsSilver)
+                        Icon(Icons.Filled.Search, contentDescription = stringResource(R.string.search), tint = if (searching) GpsTeal else GpsSilver)
                     }
                     IconButton(onClick = { mapMode = !mapMode }) {
                         Icon(
                             if (mapMode) Icons.Filled.GridView else Icons.Filled.Map,
-                            contentDescription = if (mapMode) "Grid view" else "Map view",
+                            contentDescription = if (mapMode) stringResource(R.string.grid_view) else stringResource(R.string.map_view),
                             tint = GpsSilver
                         )
                     }
                     Box {
                         IconButton(onClick = { exportMenu = true }) {
-                            Icon(Icons.Filled.Download, contentDescription = "Export", tint = GpsSilver)
+                            Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.export), tint = GpsSilver)
                         }
                         ExportMenu(exportMenu, { exportMenu = false }) { kind -> runExport(kind, items) }
                     }
                 } else {
                     IconButton(onClick = { selected = emptySet() }) {
-                        Icon(Icons.Filled.Close, contentDescription = "Clear selection", tint = GpsSilver)
+                        Icon(Icons.Filled.Close, contentDescription = stringResource(R.string.clear_selection), tint = GpsSilver)
                     }
                     Text(
-                        "${selected.size} selected",
+                        stringResource(R.string.n_selected, selected.size),
                         color = GpsSilver,
                         style = MaterialTheme.typography.titleMedium,
                         modifier = Modifier.weight(1f)
                     )
                     IconButton(onClick = { selected = items.map { it.id }.toSet() }) {
-                        Icon(Icons.Filled.SelectAll, contentDescription = "Select all", tint = GpsSilver)
+                        Icon(Icons.Filled.SelectAll, contentDescription = stringResource(R.string.select_all), tint = GpsSilver)
                     }
                     IconButton(onClick = { moveFor = items.filter { it.id in selected } }) {
-                        Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = "Move to project", tint = GpsSilver)
+                        Icon(Icons.AutoMirrored.Filled.DriveFileMove, contentDescription = stringResource(R.string.move_to_project), tint = GpsSilver)
                     }
                     Box {
                         IconButton(onClick = { exportMenu = true }) {
-                            Icon(Icons.Filled.Download, contentDescription = "Export", tint = GpsSilver)
+                            Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.export), tint = GpsSilver)
                         }
                         ExportMenu(exportMenu, { exportMenu = false }) { kind -> runExport(kind, items.filter { it.id in selected }) }
                     }
@@ -387,7 +387,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_title), tint = GpsTeal)
                     }
                     IconButton(onClick = { confirmDelete = items.filter { it.id in selected } }) {
-                        Icon(Icons.Filled.Delete, contentDescription = "Delete", tint = GpsBad)
+                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete), tint = GpsBad)
                     }
                 }
             }
@@ -397,7 +397,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     value = query,
                     onValueChange = { query = it },
                     singleLine = true,
-                    placeholder = { Text("Search notes, addresses, IDs") },
+                    placeholder = { Text(stringResource(R.string.search_hint)) },
                     leadingIcon = { Icon(Icons.Filled.Search, contentDescription = null, tint = GpsMuted) },
                     shape = RoundedCornerShape(14.dp),
                     colors = OutlinedTextFieldDefaults.colors(
@@ -416,7 +416,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         .padding(horizontal = 14.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.spacedBy(8.dp)
                 ) {
-                    val chips = listOf(FILTER_ALL to "All", "" to "No project") +
+                    val chips = listOf(FILTER_ALL to stringResource(R.string.all), "" to stringResource(R.string.no_project)) +
                         projects.projects.sortedByDescending { it.createdMs }.map { it.id to it.name }
                     chips.forEach { (id, label) -> PillChip(label, filter == id) { filter = id } }
                     if (filter != FILTER_ALL && filter != "" && items.isNotEmpty()) {
@@ -429,7 +429,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                 PhotoMap(items, metas) { item -> viewer = items.indexOf(item) }
             } else if (loaded && allItems.isNotEmpty() && items.isEmpty()) {
                 Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-                    Text("No photos match.", color = GpsMuted, style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.no_photos_match), color = GpsMuted, style = MaterialTheme.typography.bodyLarge)
                 }
             } else if (loaded && items.isEmpty()) {
                 Column(
@@ -442,10 +442,10 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     val emptyIris = IrisBrain.react(IrisEvent.GalleryEmpty(idleSec))
                     Box(Modifier.enterRise(0)) { Iris(emptyIris.expression, emptyIris.action, 140.dp, staticFallback = true) }
                     Spacer(Modifier.height(12.dp))
-                    Text("No photos yet", color = GpsSilver, style = MaterialTheme.typography.titleLarge, modifier = Modifier.enterRise(1))
+                    Text(stringResource(R.string.no_photos_yet), color = GpsSilver, style = MaterialTheme.typography.titleLarge, modifier = Modifier.enterRise(1))
                     Spacer(Modifier.height(6.dp))
                     Text(
-                        "Every photo you take is stamped with place and time, and shows up here.",
+                        stringResource(R.string.no_photos_body),
                         color = GpsMuted,
                         style = MaterialTheme.typography.bodyMedium,
                         textAlign = TextAlign.Center
@@ -454,15 +454,15 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     Button(onClick = onBack, shape = RoundedCornerShape(14.dp)) {
                         Icon(Icons.Filled.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
-                        Text("Take a photo")
+                        Text(stringResource(R.string.take_photo))
                     }
                 }
             } else {
-                val groups = remember(items) { groupByDay(items) }
+                val groups = remember(items) { groupByDay(items, context) }
                 if (moment != null) MomentBanner(IrisBrain.react(moment))
                 if (selected.isEmpty() && items.isNotEmpty()) {
                     Text(
-                        "Tip: press and hold a photo to select several",
+                        stringResource(R.string.gallery_tip),
                         color = GpsMuted,
                         style = MaterialTheme.typography.bodySmall,
                         modifier = Modifier.padding(start = 18.dp, bottom = 4.dp)
@@ -528,15 +528,15 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
     confirmDelete?.let { list ->
         AlertDialog(
             onDismissRequest = { confirmDelete = null },
-            title = { Text(if (list.size == 1) "Delete this photo?" else "Delete ${list.size} photos?") },
-            text = { Text("This removes the photo from your device. It cannot be undone.") },
+            title = { Text(pluralStringResource(R.plurals.delete_photos_title, list.size, list.size)) },
+            text = { Text(stringResource(R.string.delete_photo_body)) },
             confirmButton = {
                 TextButton(onClick = {
                     confirmDelete = null
                     deleteNow(list)
-                }) { Text("Delete") }
+                }) { Text(stringResource(R.string.delete)) }
             },
-            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text("Cancel") } }
+            dismissButton = { TextButton(onClick = { confirmDelete = null }) { Text(stringResource(R.string.cancel)) } }
         )
     }
 
@@ -546,7 +546,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
         ProjectPickerDialog(
             projects = projects,
             selectedId = "\u0000",
-            title = "Move ${list.size} photo${if (list.size == 1) "" else "s"} to",
+            title = pluralStringResource(R.plurals.move_photos_title, list.size, list.size),
             onSelect = { id ->
                 moveFor = null
                 scope.launch {
@@ -573,7 +573,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     )
                 }) { Text(stringResource(R.string.share_generic), color = GpsTeal) }
             },
-            dismissButton = { TextButton(onClick = { exportDone = null }) { Text("Done", color = GpsMuted) } },
+            dismissButton = { TextButton(onClick = { exportDone = null }) { Text(stringResource(R.string.done), color = GpsMuted) } },
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val doneIris = IrisBrain.react(if (kind == Export.Kind.ZIP) IrisEvent.ZipDone else IrisEvent.ExportDone)
@@ -718,7 +718,7 @@ private fun movePhotos(context: Context, list: List<PhotoItem>, project: Project
 private fun ExportMenu(expanded: Boolean, onDismiss: () -> Unit, onPick: (Export.Kind) -> Unit) {
     DropdownMenu(expanded = expanded, onDismissRequest = onDismiss, containerColor = GpsSurfaceHi) {
         Export.Kind.values().forEach { kind ->
-            DropdownMenuItem(text = { Text(kind.label) }, onClick = {
+            DropdownMenuItem(text = { Text(stringResource(kind.labelRes)) }, onClick = {
                 onDismiss()
                 onPick(kind)
             })
@@ -735,7 +735,7 @@ private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, onOpe
     }
     if (located.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
-            Text("None of these photos has a location.", color = GpsMuted, style = MaterialTheme.typography.bodyLarge)
+            Text(stringResource(R.string.map_none), color = GpsMuted, style = MaterialTheme.typography.bodyLarge)
         }
         return
     }
@@ -838,7 +838,7 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
                     .background(GpsTeal),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.Check, contentDescription = "Selected", tint = GpsBg, modifier = Modifier.size(15.dp))
+                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.selected_cd), tint = GpsBg, modifier = Modifier.size(15.dp))
             }
         }
     }
@@ -847,9 +847,9 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
 @Composable
 private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
-        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, "Verified original")
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, "Edited")
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, "Modified")
+        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.modified))
         else -> return
     }
     Box(
@@ -864,9 +864,9 @@ private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier
 @Composable
 private fun VerifyChip(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
-        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, "Verified original")
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, "Edited after capture")
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, "Record tampered")
+        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited_after_capture))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.record_tampered))
         else -> return
     }
     Row(
@@ -883,7 +883,7 @@ private fun VerifyChip(result: Integrity.Result?, modifier: Modifier = Modifier)
 }
 
 /** "Today", "Yesterday" or a full date, newest first, keeping the input order inside each day. */
-private fun groupByDay(items: List<PhotoItem>): List<Pair<String, List<PhotoItem>>> {
+private fun groupByDay(items: List<PhotoItem>, context: Context): List<Pair<String, List<PhotoItem>>> {
     val cal = Calendar.getInstance()
     fun dayKey(ms: Long): Int {
         cal.timeInMillis = ms
@@ -896,8 +896,8 @@ private fun groupByDay(items: List<PhotoItem>): List<Pair<String, List<PhotoItem
     for (item in items) {
         val k = dayKey(item.dateMs)
         val label = when (k) {
-            today -> "Today"
-            yesterday -> "Yesterday"
+            today -> context.getString(R.string.today)
+            yesterday -> context.getString(R.string.yesterday)
             else -> fmt.format(Date(item.dateMs))
         }
         out.getOrPut(label) { ArrayList() }.add(item)
@@ -945,7 +945,7 @@ private fun Viewer(
             verticalAlignment = Alignment.CenterVertically
         ) {
             IconButton(onClick = onClose) {
-                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", tint = Color.White)
+                Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = stringResource(R.string.back), tint = Color.White)
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -955,7 +955,7 @@ private fun Viewer(
                 )
                 Text(
                     DateFormat.getTimeInstance(DateFormat.SHORT).format(Date(current.dateMs)) +
-                        "  ·  ${pagerState.currentPage + 1} of ${items.size}",
+                        "  ·  " + stringResource(R.string.viewer_pos, pagerState.currentPage + 1, items.size),
                     color = Color.White.copy(alpha = .7f),
                     style = MaterialTheme.typography.bodySmall
                 )
@@ -971,9 +971,9 @@ private fun Viewer(
                 .padding(top = 24.dp, bottom = 10.dp),
             horizontalArrangement = Arrangement.SpaceEvenly
         ) {
-            ViewerAction(Icons.Filled.Share, "Share") { onShare(current) }
-            ViewerAction(Icons.Filled.Info, "Details") { onInfo(current) }
-            ViewerAction(Icons.Filled.Delete, "Delete", tint = GpsBad) { onDelete(current) }
+            ViewerAction(Icons.Filled.Share, stringResource(R.string.share_generic)) { onShare(current) }
+            ViewerAction(Icons.Filled.Info, stringResource(R.string.details)) { onInfo(current) }
+            ViewerAction(Icons.Filled.Delete, stringResource(R.string.delete), tint = GpsBad) { onDelete(current) }
         }
     }
 }
@@ -1001,47 +1001,47 @@ private fun InfoDialog(item: PhotoItem, s: AppSettings, projects: ProjectStore, 
     val record = remember(item.id) { Integrity.find(context, item.name) }
     val meta = remember(item.id) { Export.metaFor(context, item) }
     val verdict = when (verify) {
-        null -> "Checking…"
-        Integrity.Result.VERIFIED -> "Verified: this is the unmodified file saved by this app on this device."
-        Integrity.Result.MODIFIED -> "MODIFIED: the file no longer matches what the app saved."
-        Integrity.Result.LEDGER_TAMPERED -> "Warning: the integrity record itself failed its signature check."
-        Integrity.Result.UNKNOWN -> "Not in this device's ledger (taken before reinstall, or by another device)."
+        null -> stringResource(R.string.checking)
+        Integrity.Result.VERIFIED -> stringResource(R.string.integ_verified)
+        Integrity.Result.MODIFIED -> stringResource(R.string.integ_modified)
+        Integrity.Result.LEDGER_TAMPERED -> stringResource(R.string.integ_tampered)
+        Integrity.Result.UNKNOWN -> stringResource(R.string.integ_unknown)
     }
     AlertDialog(
         onDismissRequest = onDismiss,
         containerColor = GpsSurface,
-        title = { Text("Photo details") },
+        title = { Text(stringResource(R.string.photo_details)) },
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 Text(item.name, fontWeight = FontWeight.SemiBold)
                 Text("${item.width} × ${item.height} · ${Formatter.formatShortFileSize(context, item.sizeBytes)}")
                 Text(DateFormat.getDateTimeInstance().format(Date(item.dateMs)))
                 if (meta != null) {
-                    if (meta.id.isNotBlank()) Text("ID ${meta.id}")
-                    projects.byId(meta.projectId)?.let { Text("Project: ${it.name}") }
+                    if (meta.id.isNotBlank()) Text(stringResource(R.string.photo_id_fmt, meta.id))
+                    projects.byId(meta.projectId)?.let { Text(stringResource(R.string.project_fmt, it.name)) }
                     meta.address?.let { Text(it.replace("\n", ", ")) }
                     if (meta.lat != null && meta.lon != null) {
                         Text(Geo.format(meta.lat, meta.lon, s.coordFormat))
-                        meta.accuracyM?.let { Text("Accuracy ±${Geo.distance(it.toDouble(), s.units)}") }
+                        meta.accuracyM?.let { Text(stringResource(R.string.accuracy_fmt, Geo.distance(it.toDouble(), s.units))) }
                     }
-                    if (meta.mock) Text("Mock location was detected", color = GpsAmber)
-                    if (meta.note.isNotBlank()) Text("Note: ${meta.note}")
+                    if (meta.mock) Text(stringResource(R.string.mock_detected), color = GpsAmber)
+                    if (meta.note.isNotBlank()) Text(stringResource(R.string.note_fmt, meta.note))
                 } else if (record != null) {
-                    Text("ID ${record.id}")
+                    Text(stringResource(R.string.photo_id_fmt, record.id))
                 }
                 Spacer(Modifier.height(4.dp))
                 Text(verdict)
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close)) } },
         dismissButton = {
             if (meta?.lat != null && meta.lon != null) {
                 TextButton(onClick = {
                     val label = Uri.encode(meta.note.ifBlank { item.name })
                     val geo = Uri.parse("geo:${meta.lat},${meta.lon}?q=${meta.lat},${meta.lon}($label)")
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, geo)) }
-                        .onFailure { Toast.makeText(context, "No maps app installed", Toast.LENGTH_SHORT).show() }
-                }) { Text("Open in Maps") }
+                        .onFailure { Toast.makeText(context, context.getString(R.string.no_maps_app), Toast.LENGTH_SHORT).show() }
+                }) { Text(stringResource(R.string.open_in_maps)) }
             }
         }
     )

@@ -25,6 +25,7 @@
 
     <!-- largeHeap kept: full-resolution capture + rotation briefly holds two full-size bitmaps (50 MP sensors). -->
     <application
+        android:localeConfig="@xml/locales_config"
         android:allowBackup="false"
         android:enableOnBackInvokedCallback="true"
         android:largeHeap="true"

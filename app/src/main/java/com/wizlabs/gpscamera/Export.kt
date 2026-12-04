@@ -24,12 +24,12 @@ import java.util.Locale
  * Files are written to Downloads/Wiz GPS Camera and returned as content URIs ready to share.
  */
 object Export {
-    enum class Kind(val label: String, val ext: String, val mime: String) {
-        PDF("PDF report", "pdf", "application/pdf"),
-        CSV("CSV spreadsheet", "csv", "text/csv"),
-        KML("KML (Google Earth)", "kml", "application/vnd.google-earth.kml+xml"),
+    enum class Kind(@androidx.annotation.StringRes val labelRes: Int, val ext: String, val mime: String) {
+        PDF(R.string.kind_pdf, "pdf", "application/pdf"),
+        CSV(R.string.kind_csv, "csv", "text/csv"),
+        KML(R.string.kind_kml, "kml", "application/vnd.google-earth.kml+xml"),
         /** 4.0.0, appended last: originals as stored + index.csv + photos.kml (+ report.pdf up to [ZIP_PDF_MAX] photos). */
-        ZIP("Project ZIP", "zip", "application/zip")
+        ZIP(R.string.kind_zip, "zip", "application/zip")
     }
 
     /** report.pdf is only added to a ZIP up to this many photos (the PDF is built page by page in memory). */
@@ -101,7 +101,7 @@ object Export {
             clipData = android.content.ClipData.newUri(context.contentResolver, fileName, uri)
             addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
         }
-        context.startActivity(Intent.createChooser(intent, "Share ${kind.label}"))
+        context.startActivity(Intent.createChooser(intent, context.getString(R.string.share_kind, context.getString(kind.labelRes))))
     }
 
     // ---- CSV -----------------------------------------------------------------------------------

@@ -92,8 +92,8 @@ fun Onboarding(repo: SettingsRepo, onDone: () -> Unit) {
                     0 -> SampleStampPhoto(Modifier.padding(horizontal = 4.dp), description = stringResource(R.string.ob_sample_description))
                     1 -> StampLayoutPicker(
                         options = listOf(
-                            StampTemplate.FULL to StampTemplate.FULL.label,
-                            StampTemplate.COMPACT to StampTemplate.COMPACT.label,
+                            StampTemplate.FULL to stringResource(StampTemplate.FULL.labelRes),
+                            StampTemplate.COMPACT to stringResource(StampTemplate.COMPACT.labelRes),
                             StampTemplate.NONE to stringResource(R.string.stamp_none_chip)
                         ),
                         settings = repo.settings,

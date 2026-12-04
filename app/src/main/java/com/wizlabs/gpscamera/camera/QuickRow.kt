@@ -3,6 +3,8 @@
 package com.wizlabs.gpscamera
 
 import com.wizlabs.gpscamera.ui.Icons
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 
@@ -185,19 +187,20 @@ internal fun GpsChip(
     val locked = hasLocation && fix != null && !fix.isMock && fix.ageSeconds() <= 10
     val border by animateColorAsState(color.copy(alpha = .5f), tween(400), label = "gpsBorder")
     val text = when {
-        !hasLocation -> "Location off"
-        fix == null -> "Searching…"
-        fix.isMock -> "Mock location"
+        !hasLocation -> stringResource(R.string.gps_chip_off)
+        fix == null -> stringResource(R.string.gps_chip_searching)
+        fix.isMock -> stringResource(R.string.gps_chip_mock)
         else -> {
-            val acc = fix.accuracyM?.let { "±${it.toInt()} m" } ?: "GPS"
-            "$acc · ${fix.ageSeconds()} s"
+            fix.accuracyM?.let { stringResource(R.string.gps_chip_acc, it.toInt(), fix.ageSeconds().toInt()) }
+                ?: stringResource(R.string.gps_chip_noacc, fix.ageSeconds().toInt())
         }
     }
     val described = when {
-        !hasLocation -> "Location is off"
-        fix == null -> "Searching for GPS"
-        fix.isMock -> "Mock location detected"
-        else -> "Location accuracy " + (fix.accuracyM?.let { "${it.toInt()} metres, " } ?: "") + "${fix.ageSeconds()} seconds old"
+        !hasLocation -> stringResource(R.string.gps_cd_off)
+        fix == null -> stringResource(R.string.gps_cd_searching)
+        fix.isMock -> stringResource(R.string.mock_detected)
+        else -> fix.accuracyM?.let { stringResource(R.string.gps_cd_acc, it.toInt(), fix.ageSeconds().toInt()) }
+            ?: stringResource(R.string.gps_cd_age, fix.ageSeconds().toInt())
     }
     val tickHaptic = rememberTick()
     androidx.compose.material3.Surface(
@@ -308,7 +311,7 @@ internal fun CameraQuickRow(
                 FlashChoice.ON -> Icons.Filled.FlashOn
                 FlashChoice.TORCH -> Icons.Filled.FlashlightOn
             },
-            contentDescription = "Flash ${settings.flash.label}",
+            contentDescription = stringResource(R.string.flash_cd, stringResource(settings.flash.labelRes)),
             active = settings.flash != FlashChoice.OFF && backLens,
             enabled = backLens,
             size = 40.dp, iconSize = 20.dp,
@@ -320,7 +323,7 @@ internal fun CameraQuickRow(
                 10 -> Icons.Filled.Timer10
                 else -> Icons.Filled.Timer
             },
-            contentDescription = "Self-timer",
+            contentDescription = stringResource(R.string.self_timer),
             active = settings.timerSeconds > 0,
             size = 40.dp, iconSize = 20.dp,
             onClick = onTimer
@@ -329,14 +332,14 @@ internal fun CameraQuickRow(
         gpsChip()
         GlassIconButton(
             icon = if (settings.gridOn) Icons.Filled.Grid3x3 else Icons.Filled.GridOff,
-            contentDescription = "Grid",
+            contentDescription = stringResource(R.string.grid),
             active = settings.gridOn,
             size = 40.dp, iconSize = 20.dp,
             onClick = onGrid
         )
         GlassIconButton(
             icon = Icons.Filled.Exposure,
-            contentDescription = "Exposure",
+            contentDescription = stringResource(R.string.exposure),
             active = exposureActive,
             size = 40.dp, iconSize = 20.dp,
             onClick = onExposure

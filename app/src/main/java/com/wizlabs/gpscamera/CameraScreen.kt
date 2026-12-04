@@ -373,7 +373,7 @@ fun CameraScreen(
             // The screen was left or the camera settings changed; not an error.
             throw e
         } catch (e: Exception) {
-            status = "Camera unavailable: ${e.localizedMessage}"
+            status = context.getString(R.string.cam_unavailable, e.localizedMessage ?: "")
         }
     }
 
@@ -435,7 +435,7 @@ fun CameraScreen(
             if (busy) return@launch
             val ic = imageCapture
             if (ic == null) {
-                status = "Camera is not ready"
+                status = context.getString(R.string.cam_not_ready)
                 return@launch
             }
             busy = true
@@ -453,7 +453,7 @@ fun CameraScreen(
                 for (i in 0 until s.burstCount) {
                     val fix = location.fix
                     if (fix?.isMock == true && s.mockPolicy == MockPolicy.BLOCK) {
-                        status = "Blocked: mock location detected"
+                        status = context.getString(R.string.cam_blocked_mock)
                         break
                     }
                     val project = projects.byId(s.projectId)
@@ -477,12 +477,12 @@ fun CameraScreen(
                         saved++
                         thumbVersion++
                     } else {
-                        status = "Capture failed: ${res.exceptionOrNull()?.localizedMessage}"
+                        status = context.getString(R.string.capture_failed, res.exceptionOrNull()?.localizedMessage ?: "")
                         break
                     }
                     if (i < s.burstCount - 1) delay(300)
                 }
-                if (saved == 1) status = "Saved to gallery" else if (saved > 1) status = "$saved photos saved"
+                if (saved == 1) status = context.getString(R.string.saved_to_gallery) else if (saved > 1) status = context.resources.getQuantityString(R.plurals.photos_saved, saved, saved)
                 if (saved > 0) {
                     Stats.addPhotos(context, saved)
                     QuickCaptureWidget.refresh(context)
@@ -566,10 +566,10 @@ fun CameraScreen(
                         Modifier.align(Alignment.Center).padding(28.dp),
                         horizontalAlignment = Alignment.CenterHorizontally
                     ) {
-                        Text("Camera access needed", color = Color.White, style = MaterialTheme.typography.titleLarge)
+                        Text(stringResource(R.string.cam_access_title), color = Color.White, style = MaterialTheme.typography.titleLarge)
                         Spacer(Modifier.height(8.dp))
                         Text(
-                            "Wiz GPS Camera needs the camera to take geo-tagged photos.",
+                            stringResource(R.string.cam_access_body),
                             color = GpsMuted,
                             style = MaterialTheme.typography.bodyMedium
                         )
@@ -577,7 +577,7 @@ fun CameraScreen(
                         Button(
                             onClick = { permLauncher.launch(CAMERA_PERMS) },
                             shape = RoundedCornerShape(14.dp)
-                        ) { Text("Allow camera") }
+                        ) { Text(stringResource(R.string.allow_camera)) }
                     }
                 }
 
@@ -731,12 +731,12 @@ fun CameraScreen(
                     onFlash = {
                         val next = settings.flash.next()
                         repo.update { it.copy(flash = next) }
-                        status = "Flash: ${next.label}"
+                        status = context.getString(R.string.flash_status, context.getString(next.labelRes))
                     },
                     onTimer = {
                         val next = when (settings.timerSeconds) { 0 -> 3; 3 -> 10; else -> 0 }
                         repo.update { it.copy(timerSeconds = next) }
-                        status = if (next == 0) "Timer off" else "Timer ${next}s"
+                        status = if (next == 0) context.getString(R.string.timer_off) else context.getString(R.string.timer_s, next)
                     },
                     onAspect = { repo.update { it.copy(aspect = it.aspect.next()) } },
                     onGrid = { repo.update { it.copy(gridOn = !it.gridOn) } },
@@ -751,8 +751,9 @@ fun CameraScreen(
                             onClick = {
                                 if (hasLocation) {
                                     val f = location.fix
-                                    status = if (f == null) "Searching GPS…" else
-                                        "GPS " + (f.accuracyM?.let { "±${it.toInt()} m · " } ?: "") + "updated ${f.ageSeconds()}s ago"
+                                    status = if (f == null) context.getString(R.string.gps_status_searching) else
+                                        f.accuracyM?.let { context.getString(R.string.gps_status_acc, it.toInt(), f.ageSeconds().toInt()) }
+                                            ?: context.getString(R.string.gps_status_noacc, f.ageSeconds().toInt())
                                     location.start()
                                     location.refresh()
                                 } else {
@@ -868,7 +869,7 @@ fun CameraScreen(
                 projectName = activeProject?.name,
                 levelOn = settings.levelOn,
                 noteSet = settings.note.isNotBlank(),
-                templateLabel = settings.template.label,
+                templateLabel = stringResource(settings.template.labelRes),
                 onProject = { showProjectPicker = true },
                 onLevel = { repo.update { it.copy(levelOn = !it.levelOn) } },
                 onNote = { showNoteDialog = true },
@@ -959,11 +960,11 @@ fun CameraScreen(
         AlertDialog(
             onDismissRequest = { showNoteDialog = false },
             containerColor = GpsSurface,
-            title = { Text("Note on photo") },
+            title = { Text(stringResource(R.string.note_on_photo)) },
             text = {
                 Column {
                     Text(
-                        "Printed on every photo until you change it.",
+                        stringResource(R.string.note_on_photo_hint),
                         color = GpsMuted,
                         style = MaterialTheme.typography.bodySmall
                     )
@@ -972,7 +973,7 @@ fun CameraScreen(
                         value = draft,
                         onValueChange = { draft = it },
                         maxLines = 3,
-                        placeholder = { Text("e.g. Inspection – Pump 2") },
+                        placeholder = { Text(stringResource(R.string.note_example)) },
                         shape = RoundedCornerShape(14.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = GpsTeal,
@@ -983,7 +984,7 @@ fun CameraScreen(
                     )
                     if (settings.tags.isNotEmpty()) {
                         Spacer(Modifier.height(14.dp))
-                        Text("Quick tags", color = GpsMuted, style = MaterialTheme.typography.labelMedium)
+                        Text(stringResource(R.string.quick_tags), color = GpsMuted, style = MaterialTheme.typography.labelMedium)
                         Spacer(Modifier.height(8.dp))
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -1003,7 +1004,7 @@ fun CameraScreen(
                         showNoteDialog = false
                     },
                     shape = RoundedCornerShape(12.dp)
-                ) { Text("Save") }
+                ) { Text(stringResource(R.string.save)) }
             },
             dismissButton = {
                 Row {
@@ -1011,9 +1012,9 @@ fun CameraScreen(
                         TextButton(onClick = {
                             repo.update { it.copy(note = "") }
                             showNoteDialog = false
-                        }) { Text("Clear", color = GpsBad) }
+                        }) { Text(stringResource(R.string.clear), color = GpsBad) }
                     }
-                    TextButton(onClick = { showNoteDialog = false }) { Text("Cancel", color = GpsMuted) }
+                    TextButton(onClick = { showNoteDialog = false }) { Text(stringResource(R.string.cancel), color = GpsMuted) }
                 }
             }
         )

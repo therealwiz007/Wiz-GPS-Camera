@@ -1,6 +1,8 @@
 package com.wizlabs.gpscamera
 
 import com.wizlabs.gpscamera.ui.Icons
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.R
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -43,17 +45,17 @@ fun CameraTopBar(
         verticalAlignment = Alignment.CenterVertically
     ) {
         GlassPill(
-            text = projectName ?: "Project",
+            text = projectName ?: stringResource(R.string.project),
             icon = Icons.Filled.Folder,
             active = projectName != null,
             onClick = onProject,
             modifier = Modifier.widthIn(max = 136.dp)
         )
         Row(horizontalArrangement = Arrangement.spacedBy(2.dp), verticalAlignment = Alignment.CenterVertically) {
-            GlassIconButton(Icons.Filled.Straighten, "Level", onLevel, active = levelOn, size = 44.dp)
-            GlassIconButton(Icons.Filled.Edit, "Note", onNote, active = noteSet, size = 44.dp)
-            GlassIconButton(Icons.Filled.Layers, "Stamp style, $templateLabel", onStamp, size = 44.dp)
-            GlassIconButton(Icons.Filled.Settings, "Settings", onSettings, size = 44.dp)
+            GlassIconButton(Icons.Filled.Straighten, stringResource(R.string.level), onLevel, active = levelOn, size = 44.dp)
+            GlassIconButton(Icons.Filled.Edit, stringResource(R.string.note), onNote, active = noteSet, size = 44.dp)
+            GlassIconButton(Icons.Filled.Layers, stringResource(R.string.stamp_style_cd, templateLabel), onStamp, size = 44.dp)
+            GlassIconButton(Icons.Filled.Settings, stringResource(R.string.settings), onSettings, size = 44.dp)
         }
     }
 }
