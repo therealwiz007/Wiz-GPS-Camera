@@ -91,8 +91,22 @@ private val GpsShapes = Shapes(
 
 /** Applies [palette] to Material and [LocalGpsColors], and tells the system bars which icon colour to use. */
 @Composable
-private fun GpsThemeHost(palette: GpsPalette, content: @Composable () -> Unit) {
+private fun GpsThemeHost(palette: GpsPalette, restoreOuter: Boolean = false, content: @Composable () -> Unit) {
     val view = androidx.compose.ui.platform.LocalView.current
+    val outerDark = LocalGpsColors.current.dark
+    if (restoreOuter && !view.isInEditMode) {
+        // leaving a forced-dark scope (camera, viewer, map): hand the bar icon colour back to the outer theme
+        androidx.compose.runtime.DisposableEffect(Unit) {
+            onDispose {
+                val window = (view.context as? android.app.Activity)?.window
+                if (window != null) {
+                    val c = androidx.core.view.WindowCompat.getInsetsController(window, view)
+                    c.isAppearanceLightStatusBars = !outerDark
+                    c.isAppearanceLightNavigationBars = !outerDark
+                }
+            }
+        }
+    }
     if (!view.isInEditMode) {
         androidx.compose.runtime.SideEffect {
             val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
@@ -114,12 +128,12 @@ fun GpsTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
-    GpsThemeHost(if (dark) GpsDarkPalette else GpsLightPalette, content)
+    GpsThemeHost(if (dark) GpsDarkPalette else GpsLightPalette, false, content)
 }
 
 /** Camera, viewer and map are photo work: always the dark palette, whatever the theme setting is. */
 @Composable
-fun GpsDarkScope(content: @Composable () -> Unit) = GpsThemeHost(GpsDarkPalette, content)
+fun GpsDarkScope(content: @Composable () -> Unit) = GpsThemeHost(GpsDarkPalette, true, content)
 /** Light "tick" haptic (WizFeel; follows the Vibration switch and the system touch-feedback setting). No sound. */
 @Composable
 fun rememberTick(): () -> Unit {
