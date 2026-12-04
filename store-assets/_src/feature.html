@@ -1,13 +1,17 @@
-<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Sora;src:url("../../app/src/main/res/font/gps_sora.ttf");font-weight:100 800}
-html,body{margin:0;width:1024px;height:500px;overflow:hidden;background:#060B18;font-family:Sora}
-.bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 72% 100%,rgba(0,229,199,.35),rgba(0,229,199,0) 70%),radial-gradient(ellipse 80% 80% at 20% 0%,#0D1528,#060B18 70%)}
-.t{position:absolute;left:150px;top:170px;color:#EAF2FF}
-.t h1{margin:0;font-size:44px;line-height:52px;font-weight:700;letter-spacing:-1px;white-space:nowrap}
-.t h1 span{font-weight:500}.t h1 i{font-style:normal;color:#00E5C7}
-.t p{margin:14px 0 0;font-size:22px;color:#8796B5;font-weight:500}
-.card{position:absolute;left:560px;top:120px;width:300px;height:200px;border-radius:18px;overflow:hidden;transform:rotate(6deg);box-shadow:0 18px 50px rgba(0,0,0,.55),0 0 0 2px #1B2742;background:url(onboard-sample.png) no-repeat;background-size:355px 790px;background-position:-27.6px -303px}
-.iris{position:absolute;left:780px;top:262px;width:170px;height:170px}
-</style></head><body><div class="bg"></div>
-<div class="t"><h1>Wiz <i>GPS</i> <span>Camera</span></h1><p>Proof of place and time</p></div>
-<div class="card"></div><img class="iris" src="../mascot/iris-512.png"></body></html>
+﻿<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:Plex;src:url("../../app/src/main/res/font/gps_plex_semibold.ttf");font-weight:600}
+@font-face{font-family:Plex;src:url("../../app/src/main/res/font/gps_plex_bold.ttf");font-weight:700}
+html,body{margin:0;width:1024px;height:500px;overflow:hidden;background:#0B0F12;font-family:Plex,sans-serif}
+.bg{position:absolute;inset:0;background:radial-gradient(ellipse 55% 70% at 0% 100%,rgba(60,200,176,.22),rgba(60,200,176,0) 70%)}
+.ic{position:absolute;left:56px;top:70px;width:96px;height:96px;border-radius:22px;box-shadow:0 0 0 1px #36414B}
+.t{position:absolute;left:56px;top:190px;color:#fff;width:600px}
+.t h1{margin:0;font-size:46px;line-height:54px;font-weight:700;letter-spacing:-.5px;white-space:nowrap}.t h1 span{font-weight:600}
+.t p{margin:14px 0 0;font-size:23px;line-height:30px;color:#9AA6AF;font-weight:600}
+.chips{position:absolute;left:56px;top:384px;display:flex;gap:10px}
+.chips b{font-size:15px;letter-spacing:1.2px;font-weight:600;color:#3CC8B0;border:1px solid rgba(60,200,176,.45);background:rgba(60,200,176,.12);border-radius:999px;padding:8px 14px}
+.ph{position:absolute;left:690px;top:70px;width:300px;height:360px;border-radius:16px;overflow:hidden;box-shadow:0 0 0 1px #36414B}
+.ph img{width:480px;height:360px;object-fit:cover;margin-left:-90px;display:block}
+</style></head><body><div class="bg"></div><img class="ic" src="../icon-512.png">
+<div class="t"><h1>Wiz <span>GPS Camera</span></h1><p>Location, map and time stamped on every photo</p></div>
+<div class="chips"><b>EXIF GPS</b><b>TAMPER CHECK</b><b>NO ACCOUNT</b></div>
+<div class="ph"><img src="stamped.jpg"></div></body></html>
