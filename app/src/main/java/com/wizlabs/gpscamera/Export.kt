@@ -27,8 +27,18 @@ object Export {
     enum class Kind(val label: String, val ext: String, val mime: String) {
         PDF("PDF report", "pdf", "application/pdf"),
         CSV("CSV spreadsheet", "csv", "text/csv"),
-        KML("KML (Google Earth)", "kml", "application/vnd.google-earth.kml+xml")
+        KML("KML (Google Earth)", "kml", "application/vnd.google-earth.kml+xml"),
+        /** 4.0.0, appended last: originals as stored + index.csv + photos.kml (+ report.pdf up to [ZIP_PDF_MAX] photos). */
+        ZIP("Project ZIP", "zip", "application/zip")
     }
+
+    /** report.pdf is only added to a ZIP up to this many photos (the PDF is built page by page in memory). */
+    const val ZIP_PDF_MAX = 40
+
+    class LowStorageException(val neededBytes: Long, val freeBytes: Long) : java.io.IOException("Not enough free storage")
+
+    /** What a ZIP export wrote. */
+    data class ZipInfo(val photos: Int, val bytes: Long, val pdfIncluded: Boolean)
 
     /** A photo plus whatever we know about it. [meta] is null for photos with no record. */
     data class Entry(val item: PhotoItem, val meta: PhotoMeta?, val verified: Integrity.Result?)
@@ -43,10 +53,17 @@ object Export {
         }
 
     /** Runs on a background thread. Returns the saved file's URI and name. */
-    fun write(context: Context, kind: Kind, title: String, entries: List<Entry>, s: AppSettings): Pair<Uri, String> {
+    fun write(
+        context: Context, kind: Kind, title: String, entries: List<Entry>, s: AppSettings,
+        onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
+        cancelled: () -> Boolean = { false },
+        info: (ZipInfo) -> Unit = {}
+    ): Pair<Uri, String> {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
         val safeTitle = ProjectStore.folderName(title).replace(' ', '_')
-        val name = "WizGPS_${safeTitle}_$stamp.${kind.ext}"
+        val name = if (kind == Kind.ZIP) "${safeTitle}_${SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())}.zip"
+        else "WizGPS_${safeTitle}_$stamp.${kind.ext}"
+        if (kind == Kind.ZIP) checkStorage(entries)
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, name)
             put(MediaStore.Downloads.MIME_TYPE, kind.mime)
@@ -62,6 +79,7 @@ object Export {
                     Kind.PDF -> pdf(context, out, title, entries, s)
                     Kind.CSV -> out.write(csv(entries, s).toByteArray(Charsets.UTF_8))
                     Kind.KML -> out.write(kml(title, entries).toByteArray(Charsets.UTF_8))
+                    Kind.ZIP -> info(zip(context, out, title, entries, s, onProgress, cancelled))
                 }
             } ?: throw IllegalStateException("Could not write $name")
             values.clear()
@@ -88,29 +106,77 @@ object Export {
 
     // ---- CSV -----------------------------------------------------------------------------------
 
-    private fun cell(v: Any?): String {
-        val t = v?.toString() ?: ""
-        return if (t.any { it == ',' || it == '"' || it == '\n' }) "\"" + t.replace("\"", "\"\"") + "\"" else t
+    private fun csvRow(e: Entry, iso: SimpleDateFormat, sha: String? = null): CsvRow {
+        val m = e.meta
+        return CsvRow(
+            file = e.item.name, id = m?.id, dateIso = iso.format(Date(m?.timeMs ?: e.item.dateMs)),
+            lat = m?.lat, lon = m?.lon, accuracyM = m?.accuracyM?.toInt(), altitudeM = m?.altitudeM?.toInt(),
+            headingDeg = m?.headingDeg?.toInt(), speedKmh = m?.speedKmh?.toInt(), address = m?.address, note = m?.note,
+            mock = m?.mock == true, integrity = verdictShort(e.verified), sha256 = sha
+        )
     }
 
     fun csv(entries: List<Entry>, s: AppSettings): String {
         val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US).apply { timeZone = StampFormat.zone(s) }
-        val sb = StringBuilder()
-        sb.append("File,Photo ID,Date time,Latitude,Longitude,Accuracy m,Altitude m,Heading deg,Speed km/h,Address,Note,Mock location,Integrity\n")
-        entries.forEach { e ->
-            val m = e.meta
-            sb.append(
-                listOf(
-                    e.item.name, m?.id, iso.format(Date(m?.timeMs ?: e.item.dateMs)),
-                    m?.lat?.let { String.format(Locale.US, "%.7f", it) },
-                    m?.lon?.let { String.format(Locale.US, "%.7f", it) },
-                    m?.accuracyM?.toInt(), m?.altitudeM?.toInt(), m?.headingDeg?.toInt(), m?.speedKmh?.toInt(),
-                    m?.address?.replace('\n', ' '), m?.note, if (m?.mock == true) "yes" else "no",
-                    verdictShort(e.verified)
-                ).joinToString(",") { cell(it) }
-            ).append('\n')
+        return CsvIndex.text(entries.map { csvRow(it, iso) }).let { if (entries.isEmpty()) CsvIndex.HEADER + "\n" else it }
+    }
+
+    // ---- ZIP -----------------------------------------------------------------------------------
+
+    private fun checkStorage(entries: List<Entry>) {
+        val need = entries.sumOf { it.item.sizeBytes } + 8L * 1024 * 1024
+        val free = runCatching { android.os.StatFs(android.os.Environment.getExternalStorageDirectory().path).availableBytes }.getOrDefault(Long.MAX_VALUE)
+        if (free < need) throw LowStorageException(need, free)
+    }
+
+    /**
+     * Streams a project ZIP: every original exactly as stored (no re-encode, one copy buffer at a time), then index.csv with a
+     * SHA-256 per file, photos.kml and, for up to [ZIP_PDF_MAX] photos, report.pdf. Photos are stored (level 0): JPEG does not compress.
+     */
+    private fun zip(
+        context: Context, out: OutputStream, title: String, entries: List<Entry>, s: AppSettings,
+        onProgress: (Int, Int) -> Unit, cancelled: () -> Boolean
+    ): ZipInfo {
+        val zos = java.util.zip.ZipOutputStream(java.io.BufferedOutputStream(out, 64 * 1024))
+        val iso = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ssXXX", Locale.US).apply { timeZone = StampFormat.zone(s) }
+        val used = HashSet<String>()
+        val rows = ArrayList<CsvRow>()
+        val buf = ByteArray(64 * 1024)
+        var bytes = 0L
+        entries.forEachIndexed { i, e ->
+            if (cancelled()) throw kotlinx.coroutines.CancellationException("ZIP cancelled")
+            var entryName = e.item.name
+            var n = 1
+            while (!used.add(entryName)) entryName = e.item.name.substringBeforeLast('.') + "_" + (++n) + "." + e.item.name.substringAfterLast('.', "jpg")
+            zos.setLevel(java.util.zip.Deflater.NO_COMPRESSION)
+            zos.putNextEntry(java.util.zip.ZipEntry("photos/$entryName").apply { time = e.item.dateMs })
+            val md = java.security.MessageDigest.getInstance("SHA-256")
+            (context.contentResolver.openInputStream(e.item.uri) ?: throw java.io.IOException("Could not read ${e.item.name}")).use { ins ->
+                while (true) {
+                    val r = ins.read(buf)
+                    if (r < 0) break
+                    md.update(buf, 0, r); zos.write(buf, 0, r); bytes += r
+                }
+            }
+            zos.closeEntry()
+            rows += csvRow(e, iso, md.digest().joinToString("") { "%02x".format(it) }).copy(file = entryName)
+            onProgress(i + 1, entries.size)
         }
-        return sb.toString()
+        zos.setLevel(java.util.zip.Deflater.DEFAULT_COMPRESSION)
+        fun text(name: String, body: String) {
+            zos.putNextEntry(java.util.zip.ZipEntry(name)); zos.write(body.toByteArray(Charsets.UTF_8)); zos.closeEntry()
+        }
+        text("index.csv", if (rows.isEmpty()) CsvIndex.ZIP_HEADER + "\n" else CsvIndex.text(rows))
+        text("photos.kml", kml(title, entries))
+        val withPdf = entries.size in 1..ZIP_PDF_MAX
+        if (withPdf) {
+            zos.putNextEntry(java.util.zip.ZipEntry("report.pdf"))
+            pdf(context, zos, title, entries, s)
+            zos.closeEntry()
+        }
+        zos.finish()
+        zos.flush()
+        return ZipInfo(entries.size, bytes, withPdf)
     }
 
     // ---- KML -----------------------------------------------------------------------------------

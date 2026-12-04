@@ -28,7 +28,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -88,6 +87,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.StampLayoutPicker
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -240,12 +241,19 @@ internal fun StampSheet(settings: AppSettings, repo: SettingsRepo, onMore: () ->
         Text("Stamp style", style = MaterialTheme.typography.titleLarge, color = GpsSilver)
         Text("Changes appear live on the camera.", style = MaterialTheme.typography.bodySmall, color = GpsMuted)
         Spacer(Modifier.height(8.dp))
-        OptionGroup(
-            label = "Layout",
-            icon = Icons.Filled.Layers,
-            options = StampTemplate.values().map { it.label to it },
-            selected = settings.template
+        Text(stringResource(R.string.layout_label), style = MaterialTheme.typography.bodyLarge, color = GpsSilver)
+        Spacer(Modifier.height(8.dp))
+        StampLayoutPicker(
+            options = listOf(
+                StampTemplate.NONE to stringResource(R.string.stamp_none_chip),
+                StampTemplate.FULL to StampTemplate.FULL.label,
+                StampTemplate.COMPACT to StampTemplate.COMPACT.label,
+                StampTemplate.TEXT_ONLY to StampTemplate.TEXT_ONLY.label
+            ),
+            settings = settings,
+            noneBadge = stringResource(R.string.gps_in_file)
         ) { v -> repo.update { it.copy(template = v) } }
+        Spacer(Modifier.height(10.dp))
         OptionGroup(
             label = "Position",
             icon = Icons.Filled.VerticalAlignBottom,

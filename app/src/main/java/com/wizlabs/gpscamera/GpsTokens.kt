@@ -16,6 +16,18 @@ val GpsMuted = Color(0xFF8796B5)
 val GpsAmber = Color(0xFFFFB547)
 val GpsBad = Color(0xFFFF5C6C)
 val GpsGood = Color(0xFF3BE38A)
+// 4.0.0 "pass 2": tinted neutral ladder toward the midnight hue (PLAN §5.3a, ~70% neutral / 20% tinted / <=10% accent)
+// and a fixed semantic set that never borrows the brand teal. Success green, warning amber, error red, info blue.
+val GpsN0 = Color(0xFF060B18)  // page
+val GpsN1 = Color(0xFF0D1528)  // surface
+val GpsN2 = Color(0xFF15203A)  // raised surface
+val GpsN3 = Color(0xFF1B2742)  // hairline
+val GpsN4 = Color(0xFF2A3A5E)  // strong hairline, disabled track
+val GpsN5 = Color(0xFF5E6E91)  // decorative only (not text)
+val GpsInfo = Color(0xFF6CB6FF)
+val GpsSuccess = GpsGood
+val GpsWarning = GpsAmber
+val GpsError = GpsBad
 /** Control background over the camera preview. */
 val GpsGlass = Color(0x990D1528)
 
@@ -31,6 +43,11 @@ object GpsLightHex {
 }
 
 object GpsDarkHex {
+    const val AMBER = 0xFFB547
+    const val BAD = 0xFF5C6C
+    const val GOOD = 0x3BE38A
+    const val INFO = 0x6CB6FF
+    const val SURFACE_HI = 0x15203A
     const val BG = 0x060B18
     const val SURFACE = 0x0D1528
     const val SILVER = 0xEAF2FF

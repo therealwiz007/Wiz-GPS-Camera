@@ -28,7 +28,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -88,6 +87,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -144,7 +145,7 @@ import kotlinx.coroutines.withContext
 import org.osmdroid.tileprovider.tilesource.TileSourceFactory
 import org.osmdroid.util.GeoPoint
 import org.osmdroid.views.MapView
-import android.media.MediaActionSound
+import com.wizlabs.gpscamera.ui.motion.rememberWizFeel
 import java.util.Locale
 import java.util.concurrent.TimeUnit
 import kotlin.coroutines.resume
@@ -209,8 +210,7 @@ fun CameraScreen(
     var exposureIndex by remember { mutableIntStateOf(0) }
     var showProjectPicker by remember { mutableStateOf(false) }
     val activeProject = projects.byId(settings.projectId)
-    val sound = remember { MediaActionSound().apply { load(MediaActionSound.SHUTTER_CLICK) } }
-    DisposableEffect(Unit) { onDispose { sound.release() } }
+    val feel = rememberWizFeel()
     var imageCapture by remember { mutableStateOf<ImageCapture?>(null) }
     var camera by remember { mutableStateOf<Camera?>(null) }
     var previewView by remember { mutableStateOf<PreviewView?>(null) }
@@ -262,6 +262,11 @@ fun CameraScreen(
             value = SystemClock.elapsedRealtime()
             delay(1000)
         }
+    }
+
+    // The update card must not appear during a capture, timer, sheet or dialog.
+    SideEffect {
+        GpsUi.cameraBusy = busy || countdown > 0 || showStampSheet || showNoteDialog || showProjectPicker || showExposure
     }
 
     // Keep the network time anchor fresh while the camera is open.
@@ -457,8 +462,7 @@ fun CameraScreen(
                         sensors.headingDeg, location.declination, newPhotoId(), project?.name ?: ""
                     )
                     val mapCopy = snapshotMap(mapView, null)
-                    if (s.vibrate) Haptics.shutter(context)
-                    if (s.shutterSound) sound.play(MediaActionSound.SHUTTER_CLICK)
+                    feel.shutter(s.shutterSound)
                     captureKey++
                     launch {
                         flash.snapTo(.85f)
@@ -479,6 +483,11 @@ fun CameraScreen(
                     if (i < s.burstCount - 1) delay(300)
                 }
                 if (saved == 1) status = "Saved to gallery" else if (saved > 1) status = "$saved photos saved"
+                if (saved > 0) {
+                    Stats.addPhotos(context, saved)
+                    QuickCaptureWidget.refresh(context)
+                    launch { askForReview(context, "photo_saved") }
+                }
             } finally {
                 busy = false
                 countdown = 0
@@ -615,6 +624,23 @@ fun CameraScreen(
                         }
                     }
 
+                    // Geotag-only mode: nothing is stamped, so a small pill says the GPS goes into the file.
+                    if (settings.template == StampTemplate.NONE) {
+                        Row(
+                            Modifier
+                                .align(if (settings.position == StampPosition.TOP) Alignment.TopStart else Alignment.BottomStart)
+                                .padding(12.dp)
+                                .clip(RoundedCornerShape(50))
+                                .background(GpsGlass)
+                                .border(1.dp, GpsTeal.copy(alpha = .5f), RoundedCornerShape(50))
+                                .padding(horizontal = 12.dp, vertical = 7.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Filled.MyLocation, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(15.dp))
+                            Spacer(Modifier.width(6.dp))
+                            Text(stringResource(R.string.gps_in_file), color = GpsSilver, style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
                     overlay?.let {
                         Image(
                             bitmap = it.asImageBitmap(),

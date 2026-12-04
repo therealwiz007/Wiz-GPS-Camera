@@ -7,6 +7,7 @@ import com.wizlabs.gpscamera.engine.Expression
 import com.wizlabs.gpscamera.engine.IrisBrain
 import com.wizlabs.gpscamera.engine.IrisEvent
 import com.wizlabs.gpscamera.ui.mascot.Iris
+import com.wizlabs.gpscamera.ui.mascot.irisText
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -26,7 +27,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -47,7 +47,11 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -230,6 +234,7 @@ private fun GateScreen(
         step == 1 -> IrisBrain.react(IrisEvent.GpsOff)
         else -> IrisBrain.react(IrisEvent.SearchingGps(accuracyM, waited))
     }
+    val irisLine = irisText(iris) ?: ""
     Box(
         Modifier
             .fillMaxSize()
@@ -245,7 +250,11 @@ private fun GateScreen(
         ) {
             Spacer(Modifier.weight(1f))
             SatelliteLockHero(searching = step == 2 && !locked, modifier = Modifier.enterRise(0)) {
-                Iris(iris.expression, iris.action, 120.dp)
+                Iris(iris.expression, iris.action, 120.dp, lookY = 1f)
+            }
+            if (step == 2 || locked) {
+                Spacer(Modifier.height(14.dp))
+                GateStatusPill(locked = locked, accuracyM = accuracyM)
             }
             Spacer(Modifier.height(24.dp))
             AnimatedContent(
@@ -272,10 +281,9 @@ private fun GateScreen(
             Spacer(Modifier.height(10.dp))
             Text(
                 when {
-                    locked -> iris.line ?: ""
-                    step == 0 -> "Every photo is stamped with the exact place, map and time. " + (iris.line ?: "")
-                    step == 1 -> iris.line ?: ""
-                    else -> iris.line ?: ""
+                    locked -> irisLine
+                    step == 0 -> "Every photo is stamped with the exact place, map and time. " + irisLine
+                    else -> irisLine
                 },
                 color = GpsMuted,
                 style = MaterialTheme.typography.bodyMedium,
@@ -335,6 +343,28 @@ private fun GateScreen(
                 else -> Spacer(Modifier.height(54.dp))
             }
         }
+    }
+}
+
+/** Hero status pill: SEARCHING (no usable fix) / LOCKING (within 30 m) / LOCKED, in semantic colours with a dot. */
+@Composable
+private fun GateStatusPill(locked: Boolean, accuracyM: Int?) {
+    val (label, color) = when {
+        locked -> stringResource(R.string.gate_pill_locked) to GpsSuccess
+        accuracyM != null && accuracyM <= IrisBrain.LOCKING_M -> stringResource(R.string.gate_pill_locking) to GpsWarning
+        else -> stringResource(R.string.gate_pill_searching) to GpsInfo
+    }
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = .14f))
+            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(7.dp).clip(CircleShape).background(color))
+        Spacer(Modifier.width(8.dp))
+        Text(label, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
     }
 }
 

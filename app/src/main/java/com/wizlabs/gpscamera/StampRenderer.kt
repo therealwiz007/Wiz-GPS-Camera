@@ -128,6 +128,7 @@ object StampRenderer {
             .build()
 
     fun draw(canvas: Canvas, w: Int, h: Int, d: StampData, s: AppSettings, map: Bitmap?, logo: Bitmap?) {
+        if (s.template == StampTemplate.NONE) return // geotag-only: nothing is drawn, EXIF + ledger unchanged
         val ref = min(w, h).toFloat()
         val scale = ref / 1080f
         val margin = 24f * scale

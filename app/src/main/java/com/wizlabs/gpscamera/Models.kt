@@ -11,7 +11,9 @@ import java.util.UUID
 enum class StampTemplate(val label: String) {
     FULL("Full with map"),
     COMPACT("Compact"),
-    TEXT_ONLY("Text only")
+    TEXT_ONLY("Text only"),
+    /** 4.0.0 (appended last, enum persistence): no stamp pixels; GPS, time and the integrity record still go in the file. */
+    NONE("Geotag only")
 }
 
 enum class StampPosition(val label: String) {

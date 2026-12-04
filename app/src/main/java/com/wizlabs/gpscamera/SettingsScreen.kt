@@ -68,6 +68,8 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.ui.motion.WizSettings
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -169,11 +171,83 @@ fun SettingsScreen(
                 modifier = Modifier.padding(top = 8.dp, start = 4.dp)
             )
 
+            GroupTitle(stringResource(R.string.settings_group_capture))
+            // ---- Camera ---------------------------------------------------------------------
+            SectionTitle("Camera", Icons.Filled.CameraAlt)
+            SettingsCard {
+                OptionGroup("Aspect ratio", AspectChoice.values().map { it.label to it }, s.aspect, Icons.Filled.AspectRatio) { v ->
+                    repo.update { it.copy(aspect = v) }
+                }
+                CardDivider()
+                OptionGroup(
+                    "Photo size",
+                    listOf("5 MP" to 5, "8 MP" to 8, "12 MP" to 12, "16 MP" to 16),
+                    s.megapixels,
+                    Icons.Filled.HighQuality
+                ) { v -> repo.update { it.copy(megapixels = v) } }
+                CardDivider()
+                OptionGroup("Self-timer", listOf("Off" to 0, "3 s" to 3, "10 s" to 10), s.timerSeconds, Icons.Filled.Timer) { v ->
+                    repo.update { it.copy(timerSeconds = v) }
+                }
+                CardDivider()
+                OptionGroup("Burst", listOf("Single" to 1, "3 photos" to 3, "5 photos" to 5), s.burstCount, Icons.Filled.BurstMode) { v ->
+                    repo.update { it.copy(burstCount = v) }
+                }
+                CardDivider()
+                SwitchRow(
+                    "Volume keys take a photo", s.volumeShutter, { v -> repo.update { it.copy(volumeShutter = v) } },
+                    icon = Icons.Filled.CameraAlt
+                )
+                SwitchRow(
+                    "Mirror front-camera photos", s.mirrorFront, { v -> repo.update { it.copy(mirrorFront = v) } },
+                    "Off saves selfies the way others see you", Icons.Filled.Flip
+                )
+                SwitchRow("Compass on the camera", s.showCompass, { v -> repo.update { it.copy(showCompass = v) } }, icon = Icons.Filled.Navigation)
+                SwitchRow("Grid lines", s.gridOn, { v -> repo.update { it.copy(gridOn = v) } }, icon = Icons.Filled.Grid3x3)
+                SwitchRow("Level indicator", s.levelOn, { v -> repo.update { it.copy(levelOn = v) } }, icon = Icons.Filled.Straighten)
+            }
+
+            // ---- Trust ----------------------------------------------------------------------
+            SectionTitle("Trust and proof", Icons.Filled.Shield)
+            SettingsCard {
+                OptionGroup(
+                    "If a fake (mock) location is detected",
+                    MockPolicy.values().map { it.label to it },
+                    s.mockPolicy,
+                    Icons.Filled.Warning
+                ) { v -> repo.update { it.copy(mockPolicy = v) } }
+                Text(
+                    "Photos are stamped with network-verified time when the phone has been online, and a " +
+                        "warning is printed if the phone’s clock is wrong. Each saved photo gets an integrity " +
+                        "record on this device; the gallery marks edited files. This can only be checked " +
+                        "inside this app, on this phone.",
+                    color = GpsMuted,
+                    style = MaterialTheme.typography.bodySmall,
+                    modifier = Modifier.padding(bottom = 10.dp)
+                )
+            }
+
+            GroupTitle(stringResource(R.string.settings_group_stamp))
             // ---- Stamp ----------------------------------------------------------------------
             SectionTitle("Stamp", Icons.Filled.Layers)
             SettingsCard {
-                OptionGroup("Layout", StampTemplate.values().map { it.label to it }, s.template, Icons.Filled.Layers) { v ->
-                    repo.update { it.copy(template = v) }
+                Column(Modifier.fillMaxWidth().padding(vertical = 8.dp)) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconTile(Icons.Filled.Layers)
+                        Spacer(Modifier.width(14.dp))
+                        Text(stringResource(R.string.layout_label), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
+                    }
+                    Spacer(Modifier.height(10.dp))
+                    StampLayoutPicker(
+                        options = listOf(
+                            StampTemplate.NONE to stringResource(R.string.stamp_none_chip),
+                            StampTemplate.FULL to StampTemplate.FULL.label,
+                            StampTemplate.COMPACT to StampTemplate.COMPACT.label,
+                            StampTemplate.TEXT_ONLY to StampTemplate.TEXT_ONLY.label
+                        ),
+                        settings = s,
+                        noneBadge = stringResource(R.string.gps_in_file)
+                    ) { v -> repo.update { it.copy(template = v) } }
                 }
                 CardDivider()
                 OptionGroup("Position", StampPosition.values().map { it.label to it }, s.position, Icons.Filled.VerticalAlignBottom) { v ->
@@ -212,23 +286,6 @@ fun SettingsScreen(
                 CardDivider()
                 LabeledSlider("Card opacity", Icons.Filled.Opacity, s.opacity, 30, 100) { v -> repo.update { it.copy(opacity = v) } }
                 LabeledSlider("Text size", Icons.Filled.FormatSize, s.textScale, 80, 140) { v -> repo.update { it.copy(textScale = v) } }
-            }
-
-            SectionTitle("Units and coordinates", Icons.Filled.SquareFoot)
-            SettingsCard {
-                OptionGroup("Coordinate format", CoordFormat.values().map { it.label to it }, s.coordFormat, Icons.Filled.GridOn) { v ->
-                    repo.update { it.copy(coordFormat = v) }
-                }
-                Text(
-                    "Example: " + Geo.format(28.6129, 77.2295, s.coordFormat),
-                    color = GpsMuted,
-                    style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(start = 48.dp, bottom = 6.dp)
-                )
-                CardDivider()
-                OptionGroup("Units", Units.values().map { it.label to it }, s.units, Icons.Filled.Straighten) { v ->
-                    repo.update { it.copy(units = v) }
-                }
             }
 
             SectionTitle("What the stamp shows", Icons.Filled.Place)
@@ -303,61 +360,6 @@ fun SettingsScreen(
                 }
             }
 
-            SectionTitle("Projects", Icons.Filled.Folder)
-            SettingsCard {
-                if (projects.projects.isEmpty()) {
-                    Text(
-                        "No projects yet. Create one from the Project pill on the camera screen.",
-                        color = GpsMuted,
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(vertical = 10.dp)
-                    )
-                }
-                projects.projects.sortedByDescending { it.createdMs }.forEachIndexed { i, p ->
-                    if (i > 0) CardDivider()
-                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                        IconTile(Icons.Filled.Folder, if (p.id == s.projectId) GpsTeal else GpsMuted)
-                        Spacer(Modifier.width(14.dp))
-                        Text(
-                            p.name,
-                            color = GpsSilver,
-                            style = MaterialTheme.typography.bodyLarge,
-                            fontWeight = if (p.id == s.projectId) FontWeight.SemiBold else FontWeight.Normal,
-                            modifier = Modifier.weight(1f)
-                        )
-                        IconButton(onClick = { renaming = p }) {
-                            Icon(Icons.Filled.Edit, contentDescription = "Rename ${p.name}", tint = GpsMuted)
-                        }
-                        IconButton(onClick = { deleting = p }) {
-                            Icon(Icons.Filled.Delete, contentDescription = "Delete ${p.name}", tint = GpsBad)
-                        }
-                    }
-                }
-            }
-
-            // ---- Date & time ----------------------------------------------------------------
-            SectionTitle("Date and time", Icons.Filled.Schedule)
-            SettingsCard {
-                val now = Date()
-                OptionGroup(
-                    "Date format",
-                    DATE_FORMATS.map { fmt -> SimpleDateFormat(fmt, Locale.getDefault()).format(now) to fmt },
-                    s.dateFormat,
-                    Icons.Filled.CalendarToday
-                ) { v -> repo.update { it.copy(dateFormat = v) } }
-                CardDivider()
-                OptionGroup("Clock", ClockFormat.values().map { it.label to it }, s.clockFormat, Icons.Filled.Schedule) { v ->
-                    repo.update { it.copy(clockFormat = v) }
-                }
-                CardDivider()
-                OptionGroup("Time zone", TIME_ZONES, s.timeZoneId, Icons.Filled.Public) { v ->
-                    repo.update { it.copy(timeZoneId = v) }
-                }
-                CardDivider()
-                SwitchRow("Show seconds", s.showSeconds, { v -> repo.update { it.copy(showSeconds = v) } })
-                SwitchRow("Show time zone (GMT offset)", s.showTimeZone, { v -> repo.update { it.copy(showTimeZone = v) } })
-            }
-
             // ---- Branding -------------------------------------------------------------------
             SectionTitle("Your brand", Icons.Filled.Palette)
             SettingsCard {
@@ -393,63 +395,104 @@ fun SettingsScreen(
                 )
             }
 
-            // ---- Camera ---------------------------------------------------------------------
-            SectionTitle("Camera", Icons.Filled.CameraAlt)
+            GroupTitle(stringResource(R.string.settings_group_location))
+            SectionTitle("Units and coordinates", Icons.Filled.SquareFoot)
             SettingsCard {
-                OptionGroup("Aspect ratio", AspectChoice.values().map { it.label to it }, s.aspect, Icons.Filled.AspectRatio) { v ->
-                    repo.update { it.copy(aspect = v) }
+                OptionGroup("Coordinate format", CoordFormat.values().map { it.label to it }, s.coordFormat, Icons.Filled.GridOn) { v ->
+                    repo.update { it.copy(coordFormat = v) }
                 }
-                CardDivider()
-                OptionGroup(
-                    "Photo size",
-                    listOf("5 MP" to 5, "8 MP" to 8, "12 MP" to 12, "16 MP" to 16),
-                    s.megapixels,
-                    Icons.Filled.HighQuality
-                ) { v -> repo.update { it.copy(megapixels = v) } }
-                CardDivider()
-                OptionGroup("Self-timer", listOf("Off" to 0, "3 s" to 3, "10 s" to 10), s.timerSeconds, Icons.Filled.Timer) { v ->
-                    repo.update { it.copy(timerSeconds = v) }
-                }
-                CardDivider()
-                OptionGroup("Burst", listOf("Single" to 1, "3 photos" to 3, "5 photos" to 5), s.burstCount, Icons.Filled.BurstMode) { v ->
-                    repo.update { it.copy(burstCount = v) }
-                }
-                CardDivider()
-                SwitchRow("Vibrate on capture", s.vibrate, { v -> repo.update { it.copy(vibrate = v) } }, icon = Icons.Filled.Vibration)
-                SwitchRow("Shutter sound", s.shutterSound, { v -> repo.update { it.copy(shutterSound = v) } }, icon = Icons.Filled.VolumeUp)
-                SwitchRow(
-                    "Volume keys take a photo", s.volumeShutter, { v -> repo.update { it.copy(volumeShutter = v) } },
-                    icon = Icons.Filled.CameraAlt
-                )
-                SwitchRow(
-                    "Mirror front-camera photos", s.mirrorFront, { v -> repo.update { it.copy(mirrorFront = v) } },
-                    "Off saves selfies the way others see you", Icons.Filled.Flip
-                )
-                SwitchRow("Compass on the camera", s.showCompass, { v -> repo.update { it.copy(showCompass = v) } }, icon = Icons.Filled.Navigation)
-                SwitchRow("Grid lines", s.gridOn, { v -> repo.update { it.copy(gridOn = v) } }, icon = Icons.Filled.Grid3x3)
-                SwitchRow("Level indicator", s.levelOn, { v -> repo.update { it.copy(levelOn = v) } }, icon = Icons.Filled.Straighten)
-            }
-
-            // ---- Trust ----------------------------------------------------------------------
-            SectionTitle("Trust and proof", Icons.Filled.Shield)
-            SettingsCard {
-                OptionGroup(
-                    "If a fake (mock) location is detected",
-                    MockPolicy.values().map { it.label to it },
-                    s.mockPolicy,
-                    Icons.Filled.Warning
-                ) { v -> repo.update { it.copy(mockPolicy = v) } }
                 Text(
-                    "Photos are stamped with network-verified time when the phone has been online, and a " +
-                        "warning is printed if the phone’s clock is wrong. Each saved photo gets an integrity " +
-                        "record on this device; the gallery marks edited files. This can only be checked " +
-                        "inside this app, on this phone.",
+                    "Example: " + Geo.format(28.6129, 77.2295, s.coordFormat),
                     color = GpsMuted,
                     style = MaterialTheme.typography.bodySmall,
-                    modifier = Modifier.padding(bottom = 10.dp)
+                    modifier = Modifier.padding(start = 48.dp, bottom = 6.dp)
+                )
+                CardDivider()
+                OptionGroup("Units", Units.values().map { it.label to it }, s.units, Icons.Filled.Straighten) { v ->
+                    repo.update { it.copy(units = v) }
+                }
+            }
+
+            // ---- Date & time ----------------------------------------------------------------
+            SectionTitle("Date and time", Icons.Filled.Schedule)
+            SettingsCard {
+                val now = Date()
+                OptionGroup(
+                    "Date format",
+                    DATE_FORMATS.map { fmt -> SimpleDateFormat(fmt, Locale.getDefault()).format(now) to fmt },
+                    s.dateFormat,
+                    Icons.Filled.CalendarToday
+                ) { v -> repo.update { it.copy(dateFormat = v) } }
+                CardDivider()
+                OptionGroup("Clock", ClockFormat.values().map { it.label to it }, s.clockFormat, Icons.Filled.Schedule) { v ->
+                    repo.update { it.copy(clockFormat = v) }
+                }
+                CardDivider()
+                OptionGroup("Time zone", TIME_ZONES, s.timeZoneId, Icons.Filled.Public) { v ->
+                    repo.update { it.copy(timeZoneId = v) }
+                }
+                CardDivider()
+                SwitchRow("Show seconds", s.showSeconds, { v -> repo.update { it.copy(showSeconds = v) } })
+                SwitchRow("Show time zone (GMT offset)", s.showTimeZone, { v -> repo.update { it.copy(showTimeZone = v) } })
+            }
+
+            GroupTitle(stringResource(R.string.settings_group_projects))
+            SectionTitle("Projects", Icons.Filled.Folder)
+            SettingsCard {
+                if (projects.projects.isEmpty()) {
+                    Text(
+                        "No projects yet. Create one from the Project pill on the camera screen.",
+                        color = GpsMuted,
+                        style = MaterialTheme.typography.bodySmall,
+                        modifier = Modifier.padding(vertical = 10.dp)
+                    )
+                }
+                projects.projects.sortedByDescending { it.createdMs }.forEachIndexed { i, p ->
+                    if (i > 0) CardDivider()
+                    Row(Modifier.fillMaxWidth().padding(vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+                        IconTile(Icons.Filled.Folder, if (p.id == s.projectId) GpsTeal else GpsMuted)
+                        Spacer(Modifier.width(14.dp))
+                        Text(
+                            p.name,
+                            color = GpsSilver,
+                            style = MaterialTheme.typography.bodyLarge,
+                            fontWeight = if (p.id == s.projectId) FontWeight.SemiBold else FontWeight.Normal,
+                            modifier = Modifier.weight(1f)
+                        )
+                        IconButton(onClick = { renaming = p }) {
+                            Icon(Icons.Filled.Edit, contentDescription = "Rename ${p.name}", tint = GpsMuted)
+                        }
+                        IconButton(onClick = { deleting = p }) {
+                            Icon(Icons.Filled.Delete, contentDescription = "Delete ${p.name}", tint = GpsBad)
+                        }
+                    }
+                }
+            }
+
+            // ---- Feel: Sounds (OFF by default), Vibration (ON), Shutter sound, Show Iris ----------------
+            GroupTitle(stringResource(R.string.settings_group_feel))
+            SettingsCard {
+                val feelCtx = LocalContext.current
+                SwitchRow(
+                    stringResource(R.string.sounds), WizSettings.sounds, { v -> WizSettings.setSounds(feelCtx, v) },
+                    stringResource(R.string.sounds_hint), Icons.Filled.VolumeUp
+                )
+                SwitchRow(
+                    stringResource(R.string.vibration), WizSettings.vibration,
+                    { v -> WizSettings.setVibration(feelCtx, v); repo.update { it.copy(vibrate = v) } },
+                    stringResource(R.string.vibration_hint), Icons.Filled.Vibration
+                )
+                SwitchRow(
+                    "Shutter sound", s.shutterSound, { v -> repo.update { it.copy(shutterSound = v) } },
+                    stringResource(R.string.shutter_sound_hint), Icons.Filled.CameraAlt
+                )
+                SwitchRow(
+                    stringResource(R.string.show_iris), WizSettings.showMascot, { v -> WizSettings.setShowMascot(feelCtx, v) },
+                    stringResource(R.string.show_iris_hint), Icons.Filled.Face
                 )
             }
 
+            GroupTitle(stringResource(R.string.settings_group_about))
             Spacer(Modifier.height(20.dp))
             OutlinedButton(
                 onClick = { repo.update { it.copy(onboardingDone = false) } },
@@ -467,7 +510,6 @@ fun SettingsScreen(
             }
             AdSlot("adfree")
             AdSlot("settings")
-            SectionTitle("About", Icons.Filled.Info)
             SettingsCard {
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
@@ -505,6 +547,15 @@ fun SettingsScreen(
                     IconTile(Icons.Filled.Shield)
                     Spacer(Modifier.width(14.dp))
                     Text("Privacy policy", color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
+                }
+                CardDivider()
+                Row(
+                    Modifier.fillMaxWidth().clickable { rateApp(context) }.padding(vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconTile(Icons.Filled.Star)
+                    Spacer(Modifier.width(14.dp))
+                    Text(stringResource(R.string.rate_app, stringResource(R.string.app_full_name)), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
                 }
             }
             Spacer(Modifier.height(28.dp))

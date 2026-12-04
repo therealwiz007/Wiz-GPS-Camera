@@ -3,4 +3,93 @@
     <string name="app_name">GPS Camera</string>
     <!-- Full product name for About, share text and the wordmark. -->
     <string name="app_full_name">Wiz GPS Camera</string>
+
+    <!-- Iris lines (each <= 50 characters, checked by IrisLinesTest) -->
+    <string name="iris_need_location">I need precise location to stamp photos.</string>
+    <string name="iris_denied">Allow precise location to continue.</string>
+    <string name="iris_searching">Finding your position…</string>
+    <string name="iris_searching_acc">Finding your position… ±%1$d m</string>
+    <string name="iris_locked">Locked: ±%1$d m.</string>
+    <string name="iris_gps_off">Turn on GPS to continue.</string>
+    <string name="iris_no_photos">No photos yet.</string>
+    <string name="iris_report_saved">Report saved to Downloads.</string>
+    <string name="iris_zip_done">Project packed. Ready to send.</string>
+    <string name="iris_first_photo">First proof captured.</string>
+    <string name="iris_milestone">%1$d photos stamped. Nice.</string>
+    <string name="iris_mock_on">Mock location is on.</string>
+    <string name="iris_onboard_1">Proof of place and time</string>
+    <string name="iris_onboard_2">Pick your style. Change it anytime.</string>
+    <string name="iris_onboard_3">Two quick permissions, then you\'re set.</string>
+
+    <!-- Settings groups and Feel -->
+    <string name="settings_group_capture">Capture</string>
+    <string name="settings_group_stamp">Stamp</string>
+    <string name="settings_group_location">Location &amp; time</string>
+    <string name="settings_group_projects">Projects &amp; export</string>
+    <string name="settings_group_feel">Feel</string>
+    <string name="settings_group_about">About</string>
+    <string name="sounds">Sounds</string>
+    <string name="sounds_hint">Short sounds for key moments. Off by default.</string>
+    <string name="vibration">Vibration</string>
+    <string name="vibration_hint">Soft haptics on capture and key moments.</string>
+    <string name="shutter_sound_hint">Plays on every photo while the phone is not silent.</string>
+    <string name="show_iris">Show Iris</string>
+    <string name="show_iris_hint">The little mascot on welcome, empty and done screens.</string>
+    <string name="rate_app">Rate %1$s</string>
+    <string name="gate_pill_searching">SEARCHING</string>
+    <string name="gate_pill_locking">LOCKING</string>
+    <string name="gate_pill_locked">LOCKED</string>
+
+    <!-- Share, ZIP export -->
+    <string name="share_title">Share with location</string>
+    <string name="share_note">The caption has the address, coordinates, a map link and the time.</string>
+    <string name="share_whatsapp">WhatsApp</string>
+    <string name="share_more">More apps</string>
+    <string name="share_generic">Share</string>
+    <string name="close">Close</string>
+    <plurals name="photos_count">
+        <item quantity="one">%d photo</item>
+        <item quantity="other">%d photos</item>
+    </plurals>
+    <string name="no_photos_to_export">No photos to export</string>
+    <string name="export_zip_project">Export ZIP</string>
+    <string name="zip_packing">Packing %1$d of %2$d</string>
+    <string name="zip_cancel">Cancel</string>
+    <string name="zip_cancelled">ZIP export cancelled</string>
+    <string name="zip_pdf_skipped">Large project: report.pdf was left out. Export the PDF separately.</string>
+    <string name="zip_error_storage_title">Couldn\'t pack the ZIP</string>
+    <string name="zip_error_storage_body">Storage is full. Free up about %1$s and try again.</string>
+    <string name="free_up_space">Free up space</string>
+
+    <!-- Geotag-only mode -->
+    <string name="layout_label">Layout</string>
+    <string name="stamp_none_chip">No stamp · GPS in file</string>
+    <string name="gps_in_file">GPS in file</string>
+    <string name="geotag_only_hint">GPS, time and the integrity record are saved in the photo file. No stamp is drawn.</string>
+
+    <!-- Onboarding -->
+    <string name="ob_skip">Skip</string>
+    <string name="ob_next">Next</string>
+    <string name="ob_allow">Allow location &amp; camera</string>
+    <string name="ob_not_now">Not now</string>
+    <string name="ob_sample_description">Example of a stamped photo</string>
+    <string name="ob1_title">Proof of place and time</string>
+    <string name="ob1_body">Every photo is stamped with the address, GPS coordinates, map and time, and the location is saved inside the file too.</string>
+    <string name="ob2_title">Choose your style</string>
+    <string name="ob2_body">Pick how your photos look. You can change it anytime in Settings.</string>
+    <string name="ob3_title">Two quick permissions</string>
+    <string name="ob3_body">To stamp where and when you shoot, Wiz GPS Camera needs the camera and your precise location.</string>
+    <string name="ob_perm_location">Precise location: for the address, coordinates and map</string>
+    <string name="ob_perm_camera">Camera: to take the photo</string>
+    <string name="ob_perm_private">Your photos stay on your phone. You choose what to share.</string>
+
+    <!-- Widget and shortcuts -->
+    <string name="widget_label">Quick capture</string>
+    <string name="widget_description">One tap from your home screen to a stamped photo.</string>
+    <string name="widget_new_photo">New photo</string>
+    <string name="widget_no_project">No project</string>
+    <string name="shortcut_new_photo">New photo</string>
+    <string name="shortcut_new_photo_long">Take a new stamped photo</string>
+    <string name="shortcut_export">Export project</string>
+    <string name="shortcut_export_long">Export the current project</string>
 </resources>

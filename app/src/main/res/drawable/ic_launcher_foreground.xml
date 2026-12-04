@@ -1,16 +1,20 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:aapt="http://schemas.android.com/aapt"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Electric-teal map pin whose head is a camera lens. No text, no letters. -->
+    <!-- 4.0.0: glossy teal pin whose head is a 6-blade camera aperture. No text, no letters. -->
+    <path android:fillColor="#3300E5C7" android:pathData="M36,88a18,4 0 1,0 36,0a18,4 0 1,0 -36,0z" />
     <path android:pathData="M54,84C54,84 31,64 31,47A23,23 0 0,1 77,47C77,64 54,84 54,84Z">
         <aapt:attr name="android:fillColor">
-            <gradient android:type="linear" android:startX="54" android:startY="24" android:endX="54" android:endY="84">
-                <item android:offset="0" android:color="#00E5C7" />
-                <item android:offset="1" android:color="#00B39C" />
+            <gradient android:type="linear" android:startX="38" android:startY="24" android:endX="70" android:endY="84">
+                <item android:offset="0" android:color="#5CFFE9" />
+                <item android:offset="0.45" android:color="#00E5C7" />
+                <item android:offset="1" android:color="#00A892" />
             </gradient>
         </aapt:attr>
     </path>
+    <path android:pathData="M34.5,41A19.5,19.5 0 0,1 46,28.5" android:strokeColor="#99FFFFFF" android:strokeWidth="1.6" android:strokeLineCap="round" />
     <path android:fillColor="#EAF2FF" android:pathData="M39,47a15,15 0 1,0 30,0a15,15 0 1,0 -30,0z" />
     <path android:fillColor="#060B18" android:pathData="M42.5,47a11.5,11.5 0 1,0 23,0a11.5,11.5 0 1,0 -23,0z" />
-    <path android:pathData="M47.6,44.4A7.6,7.6 0 0,1 53,40" android:strokeColor="#00E5C7" android:strokeWidth="2.4" android:strokeLineCap="round" />
+    <path android:pathData="M54,42 L62.83,40.1 M58.33,44.5 L64.38,51.2 M58.33,49.5 L55.56,58.09 M54,52 L45.17,53.9 M49.67,49.5 L43.62,42.8 M49.67,44.5 L52.44,35.91" android:strokeColor="#9CB4D8" android:strokeWidth="1.5" android:strokeLineCap="round" />
+    <path android:fillColor="#00E5C7" android:pathData="M54,42 L58.33,44.5 L58.33,49.5 L54,52 L49.67,49.5 L49.67,44.5Z" />
 </vector>

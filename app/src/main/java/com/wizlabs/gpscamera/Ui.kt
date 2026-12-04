@@ -46,8 +46,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import com.wizlabs.gpscamera.ui.motion.rememberWizFeel
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
@@ -87,11 +88,11 @@ fun GpsTheme(content: @Composable () -> Unit) {
     MaterialTheme(colorScheme = GpsColors, typography = GpsTypography, shapes = GpsShapes, content = content)
 }
 
-/** Light "tick" used on every toggle so the app feels responsive. */
+/** Light "tick" haptic (WizFeel; follows the Vibration switch and the system touch-feedback setting). No sound. */
 @Composable
 fun rememberTick(): () -> Unit {
-    val haptic = LocalHapticFeedback.current
-    return { haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove) }
+    val feel = rememberWizFeel()
+    return { feel.tick() }
 }
 
 // ---- Camera chrome --------------------------------------------------------------------------
@@ -206,6 +207,16 @@ fun SectionTitle(text: String, icon: ImageVector? = null) {
     }
 }
 
+/** Big group title of the 6-group Settings (Capture, Stamp, Location & time, Projects & export, Feel, About). */
+@Composable
+fun GroupTitle(text: String) {
+    Column(Modifier.padding(top = 34.dp, bottom = 2.dp, start = 4.dp).semantics { heading() }) {
+        Text(text, color = GpsSilver, style = MaterialTheme.typography.titleLarge)
+        Spacer(Modifier.size(6.dp))
+        Box(Modifier.width(28.dp).size(width = 28.dp, height = 3.dp).clip(RoundedCornerShape(50)).background(GpsTeal))
+    }
+}
+
 @Composable
 fun SettingsCard(content: @Composable () -> Unit) {
     Column(
@@ -242,12 +253,13 @@ fun SwitchRow(
     hint: String? = null,
     icon: ImageVector? = null
 ) {
+    val feel = rememberWizFeel()
+    // The whole row toggles, not just the switch. Toggles are one of the few moments with a sound (when Sounds is on).
     val tick = rememberTick()
-    // The whole row toggles, not just the switch.
     Row(
         Modifier
             .fillMaxWidth()
-            .toggleable(value = checked, role = Role.Switch, onValueChange = { tick(); onChange(it) })
+            .toggleable(value = checked, role = Role.Switch, onValueChange = { onChange(it); feel.toggle(it) })
             .padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
