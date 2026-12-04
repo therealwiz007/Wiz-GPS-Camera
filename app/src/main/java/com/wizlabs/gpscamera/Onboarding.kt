@@ -2,6 +2,7 @@ package com.wizlabs.gpscamera
 
 import com.wizlabs.gpscamera.ui.Icons
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -86,8 +87,11 @@ fun Onboarding(repo: SettingsRepo, onDone: () -> Unit) {
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.Center
             ) {
-                Iris(iris.expression, iris.action, 120.dp, lookY = 1f, staticFallback = false)
-                Spacer(Modifier.height(16.dp))
+                // The mascot appears on page 1 only (56 dp); later pages stay about the task.
+                if (index == 0) {
+                    Iris(iris.expression, iris.action, 56.dp, lookY = 1f, staticFallback = false)
+                    Spacer(Modifier.height(16.dp))
+                }
                 when (index) {
                     0 -> SampleStampPhoto(Modifier.padding(horizontal = 4.dp), description = stringResource(R.string.ob_sample_description))
                     1 -> StampLayoutPicker(
@@ -132,7 +136,8 @@ fun Onboarding(repo: SettingsRepo, onDone: () -> Unit) {
                 )
             }
         }
-        Button(
+        PrimaryButton(
+            text = if (last) stringResource(R.string.ob_allow) else stringResource(R.string.ob_next),
             onClick = {
                 if (last) permissions.launch(
                     arrayOf(
@@ -142,15 +147,8 @@ fun Onboarding(repo: SettingsRepo, onDone: () -> Unit) {
                     )
                 ) else scope.launch { pager.animateScrollToPage(pager.currentPage + 1) }
             },
-            shape = RoundedCornerShape(14.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = GpsTeal, contentColor = GpsOnTeal),
-            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp).height(54.dp)
-        ) {
-            Text(
-                if (last) stringResource(R.string.ob_allow) else stringResource(R.string.ob_next),
-                style = MaterialTheme.typography.titleSmall, fontSize = 16.sp
-            )
-        }
+            modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(top = 8.dp)
+        )
         if (last) {
             TextButton(onClick = onDone, modifier = Modifier.fillMaxWidth().padding(horizontal = 24.dp)) {
                 Text(stringResource(R.string.ob_not_now), color = GpsMuted)
@@ -164,21 +162,21 @@ fun Onboarding(repo: SettingsRepo, onDone: () -> Unit) {
 @Composable
 private fun OnboardPermissionDemo() {
     Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(22.dp)).background(GpsSurface).padding(18.dp),
+        Modifier.fillMaxWidth().clip(RoundedCornerShape(16.dp)).background(GpsSurface).border(1.dp, GpsLine, RoundedCornerShape(16.dp)).padding(18.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Place, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.Place, contentDescription = null, tint = GpsMuted, modifier = Modifier.size(22.dp))
             Spacer(Modifier.size(12.dp))
             Text(stringResource(R.string.ob_perm_location), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.CameraAlt, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.CameraAlt, contentDescription = null, tint = GpsMuted, modifier = Modifier.size(22.dp))
             Spacer(Modifier.size(12.dp))
             Text(stringResource(R.string.ob_perm_camera), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Icon(Icons.Filled.Shield, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(22.dp))
+            Icon(Icons.Filled.Shield, contentDescription = null, tint = GpsMuted, modifier = Modifier.size(22.dp))
             Spacer(Modifier.size(12.dp))
             Text(stringResource(R.string.ob_perm_private), color = GpsMuted, style = MaterialTheme.typography.bodyMedium)
         }

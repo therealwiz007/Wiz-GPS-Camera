@@ -440,7 +440,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     var idleSec by remember { mutableIntStateOf(0) }
                     LaunchedEffect(Unit) { while (true) { delay(1000); idleSec++ } }
                     val emptyIris = IrisBrain.react(IrisEvent.GalleryEmpty(idleSec))
-                    Box(Modifier.enterRise(0)) { Iris(emptyIris.expression, emptyIris.action, 140.dp, staticFallback = true) }
+                    Box(Modifier.enterRise(0)) { Iris(emptyIris.expression, emptyIris.action, 48.dp, staticFallback = true) }
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.no_photos_yet), color = GpsSilver, style = MaterialTheme.typography.titleLarge, modifier = Modifier.enterRise(1))
                     Spacer(Modifier.height(6.dp))
@@ -577,7 +577,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val doneIris = IrisBrain.react(if (kind == Export.Kind.ZIP) IrisEvent.ZipDone else IrisEvent.ExportDone)
-                    Iris(doneIris.expression, doneIris.action, 56.dp)
+                    Iris(doneIris.expression, doneIris.action, 40.dp)
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(irisText(doneIris) ?: "", color = GpsSilver, style = MaterialTheme.typography.titleSmall)
@@ -679,7 +679,7 @@ private fun ShareDialog(req: ShareRequest, onDismiss: () -> Unit) {
     )
 }
 
-/** One-time Iris moment in the gallery: first photo, then every 10th (Iris never sits on the camera screen). */
+/** One-time moment in the gallery: first photo, then every 10th (Iris never sits on the camera screen). */
 @Composable
 private fun MomentBanner(state: IrisState) {
     var visible by remember { mutableStateOf(true) }
@@ -695,7 +695,8 @@ private fun MomentBanner(state: IrisState) {
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Iris(state.expression, state.action, 44.dp)
+        // 5.0.0: a neutral check, not the mascot (no face on the work path).
+        Icon(Icons.Filled.Check, contentDescription = null, tint = GpsSuccess, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(12.dp))
         Text(irisText(state) ?: "", color = GpsSilver, style = MaterialTheme.typography.titleSmall)
     }

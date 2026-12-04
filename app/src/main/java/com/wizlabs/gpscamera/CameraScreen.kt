@@ -632,11 +632,11 @@ fun CameraScreen(
                                 .padding(12.dp)
                                 .clip(RoundedCornerShape(50))
                                 .background(GpsGlass)
-                                .border(1.dp, GpsTeal.copy(alpha = .5f), RoundedCornerShape(50))
+                                .border(1.dp, Color.White.copy(alpha = .10f), RoundedCornerShape(50))
                                 .padding(horizontal = 12.dp, vertical = 7.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Icon(Icons.Filled.MyLocation, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(15.dp))
+                            Icon(Icons.Filled.MyLocation, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
                             Spacer(Modifier.width(6.dp))
                             Text(stringResource(R.string.gps_in_file), color = GpsSilver, style = MaterialTheme.typography.labelMedium)
                         }

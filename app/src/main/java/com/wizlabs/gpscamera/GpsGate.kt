@@ -31,6 +31,7 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -238,7 +239,7 @@ private fun GateScreen(
     Box(
         Modifier
             .fillMaxSize()
-            .background(Brush.verticalGradient(listOf(GpsSurface, GpsBg, GpsBg)))
+            .background(GpsBg)
     ) {
         Column(
             Modifier
@@ -250,7 +251,9 @@ private fun GateScreen(
         ) {
             Spacer(Modifier.weight(1f))
             SatelliteLockHero(searching = step == 2 && !locked, modifier = Modifier.enterRise(0)) {
-                Iris(iris.expression, iris.action, 120.dp, lookY = 1f)
+                // 5.0.0: the radar's centre is the accuracy read-out, not a face.
+                val big = if (accuracyM != null) "±$accuracyM m" else "—"
+                Text(big, color = if (locked) GpsSuccess else GpsSilver, style = MonoBody.copy(fontSize = 28.sp, lineHeight = 34.sp, fontWeight = FontWeight.Medium))
             }
             if (step == 2 || locked) {
                 Spacer(Modifier.height(14.dp))
@@ -306,8 +309,9 @@ private fun GateScreen(
                 Modifier
                     .fillMaxWidth()
                     .enterRise(3)
-                    .clip(RoundedCornerShape(22.dp))
-                    .background(GpsSurface.copy(alpha = .9f))
+                    .clip(RoundedCornerShape(16.dp))
+                    .background(GpsSurface)
+                    .border(1.dp, GpsLine, RoundedCornerShape(16.dp))
                     .padding(horizontal = 16.dp, vertical = 6.dp)
             ) {
                 StepRow(1, stringResource(R.string.gate_step_loc), done = step > 0, current = step == 0)
@@ -319,23 +323,13 @@ private fun GateScreen(
 
             when (step) {
                 0 -> {
-                    Button(
-                        onClick = onAllow,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = GpsTeal, contentColor = GpsOnTeal),
-                        modifier = Modifier.fillMaxWidth().height(54.dp)
-                    ) { Text(stringResource(R.string.gate_allow_loc), style = MaterialTheme.typography.titleSmall) }
+                    PrimaryButton(stringResource(R.string.gate_allow_loc), onAllow, Modifier.fillMaxWidth())
                     TextButton(onClick = onAppSettings, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.gate_open_app_settings), color = GpsMuted)
                     }
                 }
                 1 -> {
-                    Button(
-                        onClick = onGps,
-                        shape = RoundedCornerShape(14.dp),
-                        colors = ButtonDefaults.buttonColors(containerColor = GpsTeal, contentColor = GpsOnTeal),
-                        modifier = Modifier.fillMaxWidth().height(54.dp)
-                    ) { Text(stringResource(R.string.gate_turn_on_gps), style = MaterialTheme.typography.titleSmall) }
+                    PrimaryButton(stringResource(R.string.gate_turn_on_gps), onGps, Modifier.fillMaxWidth())
                     TextButton(onClick = onLocationSettings, modifier = Modifier.fillMaxWidth()) {
                         Text(stringResource(R.string.gate_open_loc_settings), color = GpsMuted)
                     }
@@ -364,7 +358,7 @@ private fun GateStatusPill(locked: Boolean, accuracyM: Int?) {
     ) {
         Box(Modifier.size(7.dp).clip(CircleShape).background(color))
         Spacer(Modifier.width(8.dp))
-        Text(label, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
+        Text(label, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.SemiBold, letterSpacing = 1.2.sp)
     }
 }
 
@@ -391,25 +385,23 @@ private fun AccuracyMeter(accuracyM: Int?) {
 @Composable
 private fun StepRow(number: Int, label: String, done: Boolean, current: Boolean) {
     Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+        // Semantic check (success) when done, accent ring for the current step, hairline ring otherwise: no filled discs.
+        val ringColor = when {
+            done -> GpsSuccess.copy(alpha = .5f)
+            current -> GpsTeal.copy(alpha = .6f)
+            else -> GpsLine
+        }
         Box(
-            Modifier
-                .size(28.dp)
-                .clip(CircleShape)
-                .background(
-                    when {
-                        done -> GpsSuccess
-                        current -> GpsTeal
-                        else -> GpsSurfaceHi
-                    }
-                ),
+            Modifier.size(28.dp).clip(CircleShape).border(1.dp, ringColor, CircleShape)
+                .background(if (done) GpsSuccess.copy(alpha = .12f) else Color.Transparent),
             contentAlignment = Alignment.Center
         ) {
             if (done) {
-                Icon(Icons.Filled.Check, contentDescription = null, tint = GpsBg, modifier = Modifier.size(17.dp))
+                Icon(Icons.Filled.Check, contentDescription = null, tint = GpsSuccess, modifier = Modifier.size(17.dp))
             } else {
                 Text(
                     number.toString(),
-                    color = if (current) GpsBg else GpsMuted,
+                    color = if (current) GpsTeal else GpsMuted,
                     style = MaterialTheme.typography.labelLarge
                 )
             }
