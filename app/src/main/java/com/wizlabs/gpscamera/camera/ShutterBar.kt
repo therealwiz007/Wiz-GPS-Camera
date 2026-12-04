@@ -1,5 +1,6 @@
 package com.wizlabs.gpscamera
 
+import com.wizlabs.gpscamera.ui.Icons
 import androidx.camera.core.Camera
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -21,9 +22,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cameraswitch
-import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
