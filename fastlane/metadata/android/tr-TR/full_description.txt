@@ -1,0 +1,29 @@
+Wiz GPS Camera fotoğraflarınıza tam konumu, adresi, haritayı ve saati damgalar,
+böylece her görüntü nerede ve ne zaman çekildiğinin kanıtı olur.
+
+GÜVENEBİLECEĞİNİZ KANIT
+• Taze ve hassas GPS: kamera yalnızca yeni bir konum alındıktan sonra açılır (doğruluk gösterilir)
+• Ağ saati denetimi, telefon saati yanlışsa sizi uyarır
+• Sahte konum algılama: fotoğrafı işaretleyin veya çekimi engelleyin
+• Değişiklik kanıtı: kaydedilen her fotoğrafa parmak izi (SHA-256) eklenir ve galeri
+  düzenlenen dosyaları işaretler (aynı telefonda bu uygulamada doğrulanabilir)
+
+DAMGANIZ, TARZINIZ
+• Stiller: Cam, Klasik, Açık, Kalın, Minimal; haritalı, kompakt veya yalnızca metin şablonları
+• Adres, koordinatlar (ondalık, DMS, UTM, MGRS), rakım, pusula, hız,
+  plus code, hava durumu (isteğe bağlı), notlar, proje adı, logonuz
+• 21 saat dilimi, 12/24 saat, metrik veya imparatorluk birimleri
+
+PRO KAMERA
+• 16 MP'ye kadar, yüksek kaliteli çekim, flaş ve fener, pozlama, yakınlaştırma ön ayarları,
+  ızgara, su terazisi, zamanlayıcı, seri çekim, ses tuşuyla deklanşör
+
+SAHA ÇALIŞMASI
+• Projeler ve hızlı etiketler (Önce, Sonra, Hasar…)
+• Arama, filtre ve fotoğraflarınızın haritasıyla galeri
+• PDF raporları, CSV, KML (Google Earth) veya proje ZIP'i dışa aktarın
+
+Fotoğraflar telefonunuzda kalır ve hesap gerekmez. İnternet; harita karoları,
+adres arama, ağ saati, isteğe bağlı hava durumu ve Play güncellemeleri için kullanılır.
+
+Wiz Labs tarafından yapıldı.

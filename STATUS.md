@@ -1,4 +1,70 @@
-# STATUS — Wiz GPS Camera 3.0.0 (9) — branch `redesign/wiz-gps-camera-v3.0.0`
+# STATUS — Wiz GPS Camera 4.0.0 (10) — branch `redesign/wiz-gps-camera-v4.0.0`
+
+## Results
+- Baseline (main b7ead1a, offline): FAILED to resolve `material-icons-extended:1.7.8` (not in the offline cache). Fixed first by replacing it with an in-app line icon set (`ui/Icons.kt`), as PLAN §4 requires. Last 3.0.0 results were 56 tests.
+- Final: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease` **PASS**, **81 tests, 0 failures** (adds LocaleFiltersTest 5, StampTemplateTest 2).
+- Release APK (unsigned): **4,888,823 bytes (4.66 MiB)** (was 4,569,951; +15 locales of strings).
+- `Integrity.kt` and `PhotoPipeline.kt`: `git diff b7ead1a` empty. `StampRenderer.draw`: only the early return for `StampTemplate.NONE`. Enums append-last (`NONE`, `Action.WOBBLE/DIZZY`, `Kind.ZIP`). Settings keys unchanged. No `material-icons-extended`, no ad SDK.
+
+## What changed (screen briefs)
+- Camera: unchanged layout; "GPS in file" pill for Geotag only; WizFeel shutter sound/haptic; update card sits above the shutter bar and is hidden while capturing.
+- Gallery: ZIP export with progress and cancel, low-storage dialog, WhatsApp-first share dialog, moment banner (first photo, every 10th), Iris empty state, teal pin map markers.
+- Settings: 6 groups (Capture, Stamp, Location & time, Projects & export, Feel, About); Sounds (OFF), Vibration (ON), Shutter sound, Show Iris, Rate row; stamp layout picker with live previews.
+- Onboarding: 3 pages (sample photo, layout choice incl. Geotag only, permission explainer), Skip on every page.
+- Widget + shortcuts: `QuickCaptureWidget`, `res/xml/shortcuts.xml` (New photo, Export project).
+
+## Decisions
+1. Update card on the camera sits 176 dp above the bottom and is hidden while busy (`GpsUi.busy`).
+2. Iris is never on the camera, so first-photo and 10-photo moments show as a gallery banner.
+3. ZIP `report.pdf` only up to 40 photos (`ZIP_PDF_MAX`); the ZIP is streamed.
+4. The shutter sound plays when the user's "Shutter sound" option is ON even if Sounds is OFF; silent mode still wins.
+5. Gate "searching" = THINKING face; SEARCHING face is the LOCKING step (accuracy <= 30 m).
+6. New launcher icon: pin with aperture head (concept A of 3 in `store-assets/icon-concepts/v4/`).
+7. Sound kit: 18 clips in `res/raw/sfx_*.ogg` (89.8 KB) built with `wiz-labs-handoff/sound-kit` (commit 80507c4 there, local only, not pushed). Preset copy in `store-assets/sound/gpscamera.json`.
+8. wiz-update master v1.1 (bottom card) replaced the 1.0 popup; Play review gates via `askForReview`.
+9. Ads: `widget`, `share`, `zip_export` added as no-ad screens. `AdsSetup.ENABLED=false`.
+
+## Localisation (done)
+15 locales: en, hi, es (LatAm), pt-BR, in, ar, ru, tr, vi, fr, bn, de, ja, ko, th. `hi` and `ar` hand-checked; the rest carry `<!-- machine translated -->`. `localeFilters` and `locales_config.xml` match (LocaleFiltersTest). Pseudo-locales en-XA and Arabic RTL checked on the emulator. Fastlane title/short/full/changelog 10 exist for all 14 added locales.
+
+## Emulator QA (wiz35, API 35, debug build, 2026-12-05; evidence in `store-assets/qa/2026-12-05/`)
+| Check | Result | Evidence |
+|---|---|---|
+| Splash | PASS | 01-splash.png |
+| Onboarding (3 pages) | PASS | 02-04 |
+| GPS gate blocks camera until location granted | PASS | 26, 27, 28, 30 |
+| Capture Full / Compact / Text only | PASS | 07, 09-10, 13 |
+| Capture Geotag only (no stamp pixels) | PASS | 11, 12, 13 |
+| EXIF GPS in every saved JPEG | PASS | photos/ (Pillow read) |
+| Verified badge in gallery and viewer | PASS | 14, 18 |
+| ZIP export (5 photos: photos, index.csv SHA-256, KML, PDF) | PASS | 15-17, photos/export.zip |
+| Share dialog fallback when WhatsApp absent | PASS | 19, 20 |
+| Widget add and tap opens camera | PASS (title truncates at 2x1; tightened) | 22-25 |
+| Settings defaults (Sounds OFF, Vibration ON, Rate row, 4.0.0) | PASS | 37 |
+| en-XA pseudo-locale and ar RTL | PASS (GPS chip truncates under en-XA only) | 30-36 |
+| Crash in logcat | none | |
+| WhatsApp-installed share path | NOT TESTED (no WhatsApp on emulator) | |
+| ZIP of 20 photos | NOT TESTED (5 and 3 photo ZIPs run) | |
+| Fake update card, review prompt | NOT TESTED | |
+| Font scale, reduce motion | NOT TESTED | |
+| Upgrade from 3.0.0, cold start, idle CPU, 10 s recording | NOT TESTED | |
+| Sounds and haptics by ear | NOT TESTED | |
+Tally: 12 PASS, 0 FAIL, 6 NOT TESTED rows.
+
+## Store art (done)
+8 real 1080x2400 captures in `store-assets/raw/` (demo clock 10:00 worked), 8 framed 1080x1920 shots plus `feature-graphic-1024x500.png` in `store-assets/screenshots/`, copied into `fastlane/metadata/android/en-US/images/`. `CAPTIONS.md` updated. The stamp time inside the photos is the real emulator clock (not 10:00).
+
+## NOT DONE (reason)
+- NOT DONE: photo stamp text (StampRenderer), PDF/CSV/KML/ZIP report text, EXIF text, weather descriptions, time-zone city names stay English. Reason: evidentiary output, needs a product decision.
+- NOT DONE: updated Iris SVG/PNG and emotion sheet in `store-assets/mascot/`.
+- NOT DONE: `LISTING_COUNTS.md`, `ASO_NOTES.md` refresh; localised screenshot sets (ar, hi, ru, id) and fastlane localised images. Reason: out of budget.
+- NOT DONE: baseline profile entries for new screens; light theme; separate ar-XB pseudo-locale check beyond ar.
+- NOT DONE: widget title still shows "New pho..." at the smallest 2x1 size.
+- NOT TESTED: see the NOT TESTED rows above.
+
+---
+
+# Previous: STATUS — Wiz GPS Camera 3.0.0 (9) — branch `redesign/wiz-gps-camera-v3.0.0`
 
 ## Drift from the handoff (found 2026-11-26)
 - HEAD `0334f28` on `main`, only `.DS_Store` and `.gitignore` modified (left untouched, not committed). As planned.

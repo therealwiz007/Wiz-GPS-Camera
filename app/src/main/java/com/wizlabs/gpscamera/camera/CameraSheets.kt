@@ -2,6 +2,8 @@
 
 package com.wizlabs.gpscamera
 
+import com.wizlabs.gpscamera.ui.Icons
+import com.wizlabs.gpscamera.R
 import android.Manifest
 import android.content.Context
 import android.graphics.Bitmap
@@ -27,7 +29,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -70,29 +71,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Cameraswitch
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Exposure
-import androidx.compose.material.icons.filled.FlashAuto
-import androidx.compose.material.icons.filled.FlashOff
-import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.FlashlightOn
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Grid3x3
-import androidx.compose.material.icons.filled.GridOff
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Timer10
-import androidx.compose.material.icons.filled.Timer3
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
@@ -110,6 +88,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.StampLayoutPicker
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -181,7 +161,7 @@ fun ProjectPickerDialog(
     selectedId: String,
     onSelect: (String) -> Unit,
     onDismiss: () -> Unit,
-    title: String = "File new photos under",
+    title: String = stringResource(R.string.project_sheet_title),
     allowNone: Boolean = true
 ) {
     var newName by remember { mutableStateOf("") }
@@ -192,12 +172,12 @@ fun ProjectPickerDialog(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(
-                    "Photos are saved in a folder named after the project, and its name is printed on the stamp.",
+                    stringResource(R.string.project_sheet_hint),
                     color = GpsMuted,
                     style = MaterialTheme.typography.bodySmall
                 )
                 Spacer(Modifier.height(10.dp))
-                if (allowNone) ProjectRow("No project", selectedId.isEmpty()) { onSelect("") }
+                if (allowNone) ProjectRow(stringResource(R.string.no_project), selectedId.isEmpty()) { onSelect("") }
                 projects.projects.sortedByDescending { it.createdMs }.forEach { p ->
                     ProjectRow(p.name, p.id == selectedId) { onSelect(p.id) }
                 }
@@ -207,7 +187,7 @@ fun ProjectPickerDialog(
                         value = newName,
                         onValueChange = { newName = it.take(60) },
                         singleLine = true,
-                        placeholder = { Text("New project") },
+                        placeholder = { Text(stringResource(R.string.new_project)) },
                         shape = RoundedCornerShape(14.dp),
                         colors = OutlinedTextFieldDefaults.colors(
                             focusedBorderColor = GpsTeal,
@@ -219,7 +199,7 @@ fun ProjectPickerDialog(
                     Spacer(Modifier.width(8.dp))
                     GlassIconButton(
                         icon = Icons.Filled.Add,
-                        contentDescription = "Create project",
+                        contentDescription = stringResource(R.string.create_project),
                         enabled = newName.isNotBlank(),
                         active = newName.isNotBlank(),
                         onClick = { onSelect(projects.create(newName).id) }
@@ -227,7 +207,7 @@ fun ProjectPickerDialog(
                 }
             }
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Close", color = GpsMuted) } }
+        confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.close), color = GpsMuted) } }
     )
 }
 
@@ -259,46 +239,53 @@ internal fun StampSheet(settings: AppSettings, repo: SettingsRepo, onMore: () ->
             .navigationBarsPadding()
             .padding(start = 22.dp, end = 22.dp, bottom = 20.dp)
     ) {
-        Text("Stamp style", style = MaterialTheme.typography.titleLarge, color = GpsSilver)
-        Text("Changes appear live on the camera.", style = MaterialTheme.typography.bodySmall, color = GpsMuted)
+        Text(stringResource(R.string.stamp_style), style = MaterialTheme.typography.titleLarge, color = GpsSilver)
+        Text(stringResource(R.string.stamp_style_hint), style = MaterialTheme.typography.bodySmall, color = GpsMuted)
         Spacer(Modifier.height(8.dp))
-        OptionGroup(
-            label = "Layout",
-            icon = Icons.Filled.Layers,
-            options = StampTemplate.values().map { it.label to it },
-            selected = settings.template
+        Text(stringResource(R.string.layout_label), style = MaterialTheme.typography.bodyLarge, color = GpsSilver)
+        Spacer(Modifier.height(8.dp))
+        StampLayoutPicker(
+            options = listOf(
+                StampTemplate.NONE to stringResource(R.string.stamp_none_chip),
+                StampTemplate.FULL to stringResource(StampTemplate.FULL.labelRes),
+                StampTemplate.COMPACT to stringResource(StampTemplate.COMPACT.labelRes),
+                StampTemplate.TEXT_ONLY to stringResource(StampTemplate.TEXT_ONLY.labelRes)
+            ),
+            settings = settings,
+            noneBadge = stringResource(R.string.gps_in_file)
         ) { v -> repo.update { it.copy(template = v) } }
+        Spacer(Modifier.height(10.dp))
         OptionGroup(
-            label = "Position",
+            label = stringResource(R.string.position),
             icon = Icons.Filled.VerticalAlignBottom,
-            options = StampPosition.values().map { it.label to it },
+            options = StampPosition.values().map { stringResource(it.labelRes) to it },
             selected = settings.position
         ) { v -> repo.update { it.copy(position = v) } }
         OptionGroup(
-            label = "Style",
+            label = stringResource(R.string.style),
             icon = Icons.Filled.Palette,
-            options = StampStyle.values().map { it.label to it },
+            options = StampStyle.values().map { stringResource(it.labelRes) to it },
             selected = settings.style
         ) { v -> repo.update { it.copy(style = v) } }
 
         Spacer(Modifier.height(6.dp))
-        Text("Show on photo", style = MaterialTheme.typography.bodyLarge, color = GpsSilver)
+        Text(stringResource(R.string.show_on_photo), style = MaterialTheme.typography.bodyLarge, color = GpsSilver)
         Spacer(Modifier.height(10.dp))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            PillChip("Map", settings.showMap) { repo.update { it.copy(showMap = !it.showMap) } }
-            PillChip("Address", settings.showAddress) { repo.update { it.copy(showAddress = !it.showAddress) } }
-            PillChip("Coordinates", settings.showCoords) { repo.update { it.copy(showCoords = !it.showCoords) } }
-            PillChip("Date & time", settings.showDateTime) { repo.update { it.copy(showDateTime = !it.showDateTime) } }
-            PillChip("Weather", settings.showWeather) { repo.update { it.copy(showWeather = !it.showWeather) } }
-            PillChip("Altitude", settings.showAltitude) { repo.update { it.copy(showAltitude = !it.showAltitude) } }
-            PillChip("Compass", settings.showHeading) { repo.update { it.copy(showHeading = !it.showHeading) } }
-            PillChip("Accuracy", settings.showAccuracy) { repo.update { it.copy(showAccuracy = !it.showAccuracy) } }
-            PillChip("Speed", settings.showSpeed) { repo.update { it.copy(showSpeed = !it.showSpeed) } }
-            PillChip("Plus code", settings.showPlusCode) { repo.update { it.copy(showPlusCode = !it.showPlusCode) } }
-            PillChip("Logo", settings.showLogo) { repo.update { it.copy(showLogo = !it.showLogo) } }
+            PillChip(stringResource(R.string.map), settings.showMap) { repo.update { it.copy(showMap = !it.showMap) } }
+            PillChip(stringResource(R.string.address), settings.showAddress) { repo.update { it.copy(showAddress = !it.showAddress) } }
+            PillChip(stringResource(R.string.coordinates), settings.showCoords) { repo.update { it.copy(showCoords = !it.showCoords) } }
+            PillChip(stringResource(R.string.date_time_amp), settings.showDateTime) { repo.update { it.copy(showDateTime = !it.showDateTime) } }
+            PillChip(stringResource(R.string.weather), settings.showWeather) { repo.update { it.copy(showWeather = !it.showWeather) } }
+            PillChip(stringResource(R.string.altitude), settings.showAltitude) { repo.update { it.copy(showAltitude = !it.showAltitude) } }
+            PillChip(stringResource(R.string.compass), settings.showHeading) { repo.update { it.copy(showHeading = !it.showHeading) } }
+            PillChip(stringResource(R.string.accuracy), settings.showAccuracy) { repo.update { it.copy(showAccuracy = !it.showAccuracy) } }
+            PillChip(stringResource(R.string.speed), settings.showSpeed) { repo.update { it.copy(showSpeed = !it.showSpeed) } }
+            PillChip(stringResource(R.string.plus_code), settings.showPlusCode) { repo.update { it.copy(showPlusCode = !it.showPlusCode) } }
+            PillChip(stringResource(R.string.logo), settings.showLogo) { repo.update { it.copy(showLogo = !it.showLogo) } }
         }
 
         Spacer(Modifier.height(18.dp))
@@ -307,7 +294,7 @@ internal fun StampSheet(settings: AppSettings, repo: SettingsRepo, onMore: () ->
             colors = ButtonDefaults.textButtonColors(contentColor = GpsTeal),
             modifier = Modifier.align(Alignment.End)
         ) {
-            Text("All stamp settings")
+            Text(stringResource(R.string.all_stamp_settings))
             Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, contentDescription = null)
         }
     }

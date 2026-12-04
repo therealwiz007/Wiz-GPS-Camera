@@ -1,11 +1,13 @@
 package com.wizlabs.gpscamera
 
+import com.wizlabs.gpscamera.ui.Icons
 import androidx.compose.animation.Crossfade
 import com.wizlabs.gpscamera.engine.Action
 import com.wizlabs.gpscamera.engine.Expression
 import com.wizlabs.gpscamera.engine.IrisBrain
 import com.wizlabs.gpscamera.engine.IrisEvent
 import com.wizlabs.gpscamera.ui.mascot.Iris
+import com.wizlabs.gpscamera.ui.mascot.irisText
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -25,7 +27,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
@@ -44,11 +45,13 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Check
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -231,6 +234,7 @@ private fun GateScreen(
         step == 1 -> IrisBrain.react(IrisEvent.GpsOff)
         else -> IrisBrain.react(IrisEvent.SearchingGps(accuracyM, waited))
     }
+    val irisLine = irisText(iris) ?: ""
     Box(
         Modifier
             .fillMaxSize()
@@ -246,7 +250,11 @@ private fun GateScreen(
         ) {
             Spacer(Modifier.weight(1f))
             SatelliteLockHero(searching = step == 2 && !locked, modifier = Modifier.enterRise(0)) {
-                Iris(iris.expression, iris.action, 120.dp)
+                Iris(iris.expression, iris.action, 120.dp, lookY = 1f)
+            }
+            if (step == 2 || locked) {
+                Spacer(Modifier.height(14.dp))
+                GateStatusPill(locked = locked, accuracyM = accuracyM)
             }
             Spacer(Modifier.height(24.dp))
             AnimatedContent(
@@ -259,10 +267,10 @@ private fun GateScreen(
             ) { s ->
                 Text(
                     when (s) {
-                        0 -> "Photos that prove\nwhere you were"
-                        1 -> "Switch on GPS"
-                        2 -> "Getting a fix"
-                        else -> "Locked"
+                        0 -> stringResource(R.string.gate_t_welcome)
+                        1 -> stringResource(R.string.gate_t_gps)
+                        2 -> stringResource(R.string.gate_t_fix)
+                        else -> stringResource(R.string.gate_t_locked)
                     },
                     color = GpsSilver,
                     style = MaterialTheme.typography.headlineSmall,
@@ -273,10 +281,9 @@ private fun GateScreen(
             Spacer(Modifier.height(10.dp))
             Text(
                 when {
-                    locked -> iris.line ?: ""
-                    step == 0 -> "Every photo is stamped with the exact place, map and time. " + (iris.line ?: "")
-                    step == 1 -> iris.line ?: ""
-                    else -> iris.line ?: ""
+                    locked -> irisLine
+                    step == 0 -> stringResource(R.string.gate_welcome_body) + " " + irisLine
+                    else -> irisLine
                 },
                 color = GpsMuted,
                 style = MaterialTheme.typography.bodyMedium,
@@ -285,7 +292,7 @@ private fun GateScreen(
             if (step == 2 && !locked && waited >= 20) {
                 Spacer(Modifier.height(8.dp))
                 Text(
-                    "Taking a while? Step near a window or outside for a clearer view of the sky.",
+                    stringResource(R.string.gate_slow_hint),
                     color = GpsAmber,
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center
@@ -303,9 +310,9 @@ private fun GateScreen(
                     .background(GpsSurface.copy(alpha = .9f))
                     .padding(horizontal = 16.dp, vertical = 6.dp)
             ) {
-                StepRow(1, "Precise location", done = step > 0, current = step == 0)
-                StepRow(2, "GPS on", done = step > 1, current = step == 1)
-                StepRow(3, "Getting a fix", done = locked, current = step == 2 && !locked)
+                StepRow(1, stringResource(R.string.gate_step_loc), done = step > 0, current = step == 0)
+                StepRow(2, stringResource(R.string.gate_step_gps), done = step > 1, current = step == 1)
+                StepRow(3, stringResource(R.string.gate_t_fix), done = locked, current = step == 2 && !locked)
                 if (step == 2 && !locked) AccuracyMeter(accuracyM)
             }
             Spacer(Modifier.height(18.dp))
@@ -317,9 +324,9 @@ private fun GateScreen(
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = GpsTeal, contentColor = GpsOnTeal),
                         modifier = Modifier.fillMaxWidth().height(54.dp)
-                    ) { Text("Allow location", style = MaterialTheme.typography.titleSmall) }
+                    ) { Text(stringResource(R.string.gate_allow_loc), style = MaterialTheme.typography.titleSmall) }
                     TextButton(onClick = onAppSettings, modifier = Modifier.fillMaxWidth()) {
-                        Text("Open app settings", color = GpsMuted)
+                        Text(stringResource(R.string.gate_open_app_settings), color = GpsMuted)
                     }
                 }
                 1 -> {
@@ -328,14 +335,36 @@ private fun GateScreen(
                         shape = RoundedCornerShape(14.dp),
                         colors = ButtonDefaults.buttonColors(containerColor = GpsTeal, contentColor = GpsOnTeal),
                         modifier = Modifier.fillMaxWidth().height(54.dp)
-                    ) { Text("Turn on GPS", style = MaterialTheme.typography.titleSmall) }
+                    ) { Text(stringResource(R.string.gate_turn_on_gps), style = MaterialTheme.typography.titleSmall) }
                     TextButton(onClick = onLocationSettings, modifier = Modifier.fillMaxWidth()) {
-                        Text("Open location settings", color = GpsMuted)
+                        Text(stringResource(R.string.gate_open_loc_settings), color = GpsMuted)
                     }
                 }
                 else -> Spacer(Modifier.height(54.dp))
             }
         }
+    }
+}
+
+/** Hero status pill: SEARCHING (no usable fix) / LOCKING (within 30 m) / LOCKED, in semantic colours with a dot. */
+@Composable
+private fun GateStatusPill(locked: Boolean, accuracyM: Int?) {
+    val (label, color) = when {
+        locked -> stringResource(R.string.gate_pill_locked) to GpsSuccess
+        accuracyM != null && accuracyM <= IrisBrain.LOCKING_M -> stringResource(R.string.gate_pill_locking) to GpsWarning
+        else -> stringResource(R.string.gate_pill_searching) to GpsInfo
+    }
+    Row(
+        Modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = .14f))
+            .padding(horizontal = 14.dp, vertical = 6.dp)
+            .semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(7.dp).clip(CircleShape).background(color))
+        Spacer(Modifier.width(8.dp))
+        Text(label, color = color, style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, letterSpacing = 1.2.sp)
     }
 }
 
@@ -345,11 +374,12 @@ private fun AccuracyMeter(accuracyM: Int?) {
     val progress = if (accuracyM == null) 0.06f else (1f - (accuracyM - 5f) / 55f).coerceIn(0.08f, 1f)
     val shown by androidx.compose.animation.core.animateFloatAsState(progress, tween(400), label = "acc")
     Column(Modifier.fillMaxWidth().padding(start = 42.dp, bottom = 12.dp, end = 4.dp)) {
+        val accDesc = if (accuracyM != null) stringResource(R.string.gate_acc_cd, accuracyM) else stringResource(R.string.gate_waiting_sat)
         Text(
-            if (accuracyM != null) "±$accuracyM m" else "Waiting for satellites",
+            if (accuracyM != null) "±$accuracyM m" else stringResource(R.string.gate_waiting_sat),
             color = GpsTeal,
             style = MonoBody,
-            modifier = Modifier.semantics { contentDescription = if (accuracyM != null) "Accuracy $accuracyM metres" else "Waiting for satellites" }
+            modifier = Modifier.semantics { contentDescription = accDesc }
         )
         Spacer(Modifier.height(6.dp))
         Box(Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(50)).background(GpsSurfaceHi)) {

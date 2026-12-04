@@ -1,5 +1,8 @@
 package com.wizlabs.gpscamera
 
+import com.wizlabs.gpscamera.ui.Icons
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.R
 import androidx.camera.core.Camera
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
@@ -21,9 +24,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Cameraswitch
-import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -92,9 +92,9 @@ fun CameraShutterBar(
                 contentAlignment = Alignment.Center
             ) {
                 if (thumb != null) {
-                    Image(thumb, contentDescription = "Open gallery", modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
+                    Image(thumb, contentDescription = stringResource(R.string.open_gallery), modifier = Modifier.fillMaxSize(), contentScale = ContentScale.Crop)
                 } else {
-                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = "Open gallery", tint = GpsSilver)
+                    Icon(Icons.Outlined.PhotoLibrary, contentDescription = stringResource(R.string.open_gallery), tint = GpsSilver)
                 }
             }
 
@@ -107,7 +107,7 @@ fun CameraShutterBar(
             )
             GlassIconButton(
                 icon = Icons.Filled.Cameraswitch,
-                contentDescription = "Switch camera",
+                contentDescription = stringResource(R.string.switch_camera),
                 size = 52.dp,
                 iconSize = 26.dp,
                 modifier = Modifier.rotate(flipAngle),

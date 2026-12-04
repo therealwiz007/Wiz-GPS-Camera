@@ -12,13 +12,21 @@ android {
         applicationId = "com.wizlabs.gpscamera"
         minSdk = 29
         targetSdk = 36
-        versionCode = 9
-        versionName = "3.0.0"
-        // Ship only English resources (drops dozens of unused library translations).
-        resourceConfigurations += listOf("en")
+        versionCode = 10
+        versionName = "4.0.0"
+    }
+
+    // Ship only the app's own locales (drops dozens of unused library translations).
+    // Keep in step with res/xml/locales_config.xml and the values-<lang> folders (LocaleFiltersTest).
+    androidResources {
+        localeFilters += listOf("en", "hi", "es", "pt-rBR", "in", "ar", "ru", "tr", "vi", "fr", "bn", "de", "ja", "ko", "th")
     }
 
     buildTypes {
+        debug {
+            // en-XA / ar-XB pseudo-locales for the truncation and RTL check (PLAN 5.5); debug only.
+            isPseudoLocalesEnabled = true
+        }
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -54,7 +62,6 @@ dependencies {
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
     implementation("androidx.compose.material3:material3")
-    implementation("androidx.compose.material:material-icons-extended")
     debugImplementation("androidx.compose.ui:ui-tooling")
 
     // Pulled in transitively at an old version (1.1.0) by other libraries; Play flags that as

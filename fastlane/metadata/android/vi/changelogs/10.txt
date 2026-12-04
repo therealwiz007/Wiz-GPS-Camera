@@ -1,0 +1,8 @@
+Wiz GPS Camera 4.0.0:
+• Chỉ gắn thẻ vị trí: vị trí nằm trong tệp ảnh, không đóng dấu lên hình
+• Xuất dự án ZIP: ảnh, chỉ mục CSV, bản đồ KML và PDF
+• Chia sẻ nhanh qua WhatsApp kèm địa điểm, tọa độ và liên kết bản đồ
+• Widget chụp nhanh trên màn hình chính và lối tắt ứng dụng
+• Màn chào 3 trang rõ ràng hơn, biểu tượng mới, Iris với 10 tâm trạng
+• Âm thanh và rung tùy chọn (âm thanh tắt theo mặc định)
+Ảnh, EXIF và sổ bằng chứng của bạn hoạt động như trước.

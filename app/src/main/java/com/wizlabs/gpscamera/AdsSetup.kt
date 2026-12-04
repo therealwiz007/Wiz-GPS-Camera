@@ -17,14 +17,14 @@ object AdsSetup {
     /** Every screen name the app uses. */
     val allScreens = setOf(
         "camera", "gate", "stamp_sheet", "viewer", "select", "search", "map", "export_sheet", "onboarding",
-        "gallery", "settings"
+        "gallery", "settings", "widget", "share", "zip_export"
     )
 
     /** Screens where a slot may appear at all. */
     val screens = setOf("gallery", "settings")
 
     /** Never any ad here (handoff §16A). */
-    val noAdScreens = setOf("camera", "gate", "stamp_sheet", "viewer", "select", "search", "map", "export_sheet", "onboarding")
+    val noAdScreens = setOf("camera", "gate", "stamp_sheet", "viewer", "select", "search", "map", "export_sheet", "onboarding", "widget", "share", "zip_export")
 
     enum class Format { NATIVE, BANNER, REWARDED_ROW }
     data class Slot(val id: String, val format: Format, val screen: String)

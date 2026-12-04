@@ -2,6 +2,9 @@
 
 package com.wizlabs.gpscamera
 
+import com.wizlabs.gpscamera.ui.Icons
+import androidx.compose.ui.res.stringResource
+import com.wizlabs.gpscamera.R
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 
@@ -30,7 +33,6 @@ import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -73,29 +75,6 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.Add
-import androidx.compose.material.icons.filled.Cameraswitch
-import androidx.compose.material.icons.filled.Edit
-import androidx.compose.material.icons.filled.Exposure
-import androidx.compose.material.icons.filled.FlashAuto
-import androidx.compose.material.icons.filled.FlashOff
-import androidx.compose.material.icons.filled.FlashOn
-import androidx.compose.material.icons.filled.FlashlightOn
-import androidx.compose.material.icons.filled.Folder
-import androidx.compose.material.icons.filled.Navigation
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.Grid3x3
-import androidx.compose.material.icons.filled.GridOff
-import androidx.compose.material.icons.filled.Layers
-import androidx.compose.material.icons.filled.Settings
-import androidx.compose.material.icons.filled.Straighten
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Timer10
-import androidx.compose.material.icons.filled.Timer3
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.BottomSheetDefaults
 import androidx.compose.material3.Button
@@ -208,19 +187,20 @@ internal fun GpsChip(
     val locked = hasLocation && fix != null && !fix.isMock && fix.ageSeconds() <= 10
     val border by animateColorAsState(color.copy(alpha = .5f), tween(400), label = "gpsBorder")
     val text = when {
-        !hasLocation -> "Location off"
-        fix == null -> "Searching…"
-        fix.isMock -> "Mock location"
+        !hasLocation -> stringResource(R.string.gps_chip_off)
+        fix == null -> stringResource(R.string.gps_chip_searching)
+        fix.isMock -> stringResource(R.string.gps_chip_mock)
         else -> {
-            val acc = fix.accuracyM?.let { "±${it.toInt()} m" } ?: "GPS"
-            "$acc · ${fix.ageSeconds()} s"
+            fix.accuracyM?.let { stringResource(R.string.gps_chip_acc, it.toInt(), fix.ageSeconds().toInt()) }
+                ?: stringResource(R.string.gps_chip_noacc, fix.ageSeconds().toInt())
         }
     }
     val described = when {
-        !hasLocation -> "Location is off"
-        fix == null -> "Searching for GPS"
-        fix.isMock -> "Mock location detected"
-        else -> "Location accuracy " + (fix.accuracyM?.let { "${it.toInt()} metres, " } ?: "") + "${fix.ageSeconds()} seconds old"
+        !hasLocation -> stringResource(R.string.gps_cd_off)
+        fix == null -> stringResource(R.string.gps_cd_searching)
+        fix.isMock -> stringResource(R.string.mock_detected)
+        else -> fix.accuracyM?.let { stringResource(R.string.gps_cd_acc, it.toInt(), fix.ageSeconds().toInt()) }
+            ?: stringResource(R.string.gps_cd_age, fix.ageSeconds().toInt())
     }
     val tickHaptic = rememberTick()
     androidx.compose.material3.Surface(
@@ -331,7 +311,7 @@ internal fun CameraQuickRow(
                 FlashChoice.ON -> Icons.Filled.FlashOn
                 FlashChoice.TORCH -> Icons.Filled.FlashlightOn
             },
-            contentDescription = "Flash ${settings.flash.label}",
+            contentDescription = stringResource(R.string.flash_cd, stringResource(settings.flash.labelRes)),
             active = settings.flash != FlashChoice.OFF && backLens,
             enabled = backLens,
             size = 40.dp, iconSize = 20.dp,
@@ -343,7 +323,7 @@ internal fun CameraQuickRow(
                 10 -> Icons.Filled.Timer10
                 else -> Icons.Filled.Timer
             },
-            contentDescription = "Self-timer",
+            contentDescription = stringResource(R.string.self_timer),
             active = settings.timerSeconds > 0,
             size = 40.dp, iconSize = 20.dp,
             onClick = onTimer
@@ -352,14 +332,14 @@ internal fun CameraQuickRow(
         gpsChip()
         GlassIconButton(
             icon = if (settings.gridOn) Icons.Filled.Grid3x3 else Icons.Filled.GridOff,
-            contentDescription = "Grid",
+            contentDescription = stringResource(R.string.grid),
             active = settings.gridOn,
             size = 40.dp, iconSize = 20.dp,
             onClick = onGrid
         )
         GlassIconButton(
             icon = Icons.Filled.Exposure,
-            contentDescription = "Exposure",
+            contentDescription = stringResource(R.string.exposure),
             active = exposureActive,
             size = 40.dp, iconSize = 20.dp,
             onClick = onExposure

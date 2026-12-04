@@ -1,6 +1,7 @@
 package com.wizlabs.gpscamera
 
 import android.content.Context
+import androidx.annotation.StringRes
 import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -8,49 +9,51 @@ import androidx.compose.runtime.setValue
 import java.util.Locale
 import java.util.UUID
 
-enum class StampTemplate(val label: String) {
-    FULL("Full with map"),
-    COMPACT("Compact"),
-    TEXT_ONLY("Text only")
+enum class StampTemplate(@StringRes val labelRes: Int) {
+    FULL(R.string.tpl_full),
+    COMPACT(R.string.tpl_compact),
+    TEXT_ONLY(R.string.tpl_text_only),
+    /** 4.0.0 (appended last, enum persistence): no stamp pixels; GPS, time and the integrity record still go in the file. */
+    NONE(R.string.tpl_none)
 }
 
-enum class StampPosition(val label: String) {
-    BOTTOM("Bottom"),
-    TOP("Top"),
-    LEFT("Left")
+enum class StampPosition(@StringRes val labelRes: Int) {
+    BOTTOM(R.string.pos_bottom),
+    TOP(R.string.pos_top),
+    LEFT(R.string.pos_left)
 }
 
-enum class ClockFormat(val label: String) {
-    H12("12-hour"),
-    H24("24-hour")
+enum class ClockFormat(@StringRes val labelRes: Int) {
+    H12(R.string.clock_12),
+    H24(R.string.clock_24)
 }
 
 /** Visual style of the stamp card. */
-enum class StampStyle(val label: String) {
-    GLASS("Glass"),
-    CLASSIC("Classic"),
-    LIGHT("Light"),
-    BOLD("Bold"),
-    MINIMAL("Minimal")
+enum class StampStyle(@StringRes val labelRes: Int) {
+    GLASS(R.string.style_glass),
+    CLASSIC(R.string.style_classic),
+    LIGHT(R.string.style_light),
+    BOLD(R.string.style_bold),
+    MINIMAL(R.string.style_minimal)
 }
 
-enum class CoordFormat(val label: String) {
-    DECIMAL("Decimal"),
-    DMS("Deg/min/sec"),
-    UTM("UTM"),
-    MGRS("MGRS")
+enum class CoordFormat(@StringRes val labelRes: Int) {
+    DECIMAL(R.string.coord_decimal),
+    DMS(R.string.coord_dms),
+    UTM(R.string.coord_utm),
+    MGRS(R.string.coord_mgrs)
 }
 
-enum class Units(val label: String) {
-    METRIC("Metric"),
-    IMPERIAL("Imperial")
+enum class Units(@StringRes val labelRes: Int) {
+    METRIC(R.string.units_metric),
+    IMPERIAL(R.string.units_imperial)
 }
 
-enum class FlashChoice(val label: String) {
-    OFF("Off"),
-    AUTO("Auto"),
-    ON("On"),
-    TORCH("Torch");
+enum class FlashChoice(@StringRes val labelRes: Int) {
+    OFF(R.string.off),
+    AUTO(R.string.auto),
+    ON(R.string.on),
+    TORCH(R.string.torch);
 
     fun next(): FlashChoice {
         val all = values()
@@ -63,21 +66,21 @@ const val LEGACY_YELLOW_ARGB = -15360
 
 /** Accent colours offered for the stamp (ARGB). */
 val STAMP_ACCENTS = listOf(
-    "Electric Teal" to 0xFF00E5C7.toInt(),
-    "Aqua" to 0xFF70DCE8.toInt(),
-    "Amber" to 0xFFFFC107.toInt(),
-    "Lime" to 0xFF9CCC65.toInt(),
-    "Coral" to 0xFFFF7043.toInt(),
-    "Sky" to 0xFF64B5F6.toInt(),
-    "Gold" to 0xFFFFD166.toInt(),
-    "White" to 0xFFFFFFFF.toInt()
+    R.string.accent_teal to 0xFF00E5C7.toInt(),
+    R.string.accent_aqua to 0xFF70DCE8.toInt(),
+    R.string.accent_amber to 0xFFFFC107.toInt(),
+    R.string.accent_lime to 0xFF9CCC65.toInt(),
+    R.string.accent_coral to 0xFFFF7043.toInt(),
+    R.string.accent_sky to 0xFF64B5F6.toInt(),
+    R.string.accent_gold to 0xFFFFD166.toInt(),
+    R.string.accent_white to 0xFFFFFFFF.toInt()
 )
 
 val DEFAULT_TAGS = listOf("Before", "After", "Damage", "Inspection", "Delivery", "Site visit")
 
-enum class MockPolicy(val label: String) {
-    FLAG("Flag on photo"),
-    BLOCK("Block capture")
+enum class MockPolicy(@StringRes val labelRes: Int) {
+    FLAG(R.string.mock_flag),
+    BLOCK(R.string.mock_block)
 }
 
 /** Photo shape. [ratio] is long side / short side. 1:1 is cropped from a 4:3 capture. */

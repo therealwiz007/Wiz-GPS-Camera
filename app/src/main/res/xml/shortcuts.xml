@@ -1,0 +1,24 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="new_photo"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_camera"
+        android:shortcutShortLabel="@string/shortcut_new_photo"
+        android:shortcutLongLabel="@string/shortcut_new_photo_long">
+        <intent
+            android:action="com.wizlabs.gpscamera.action.NEW_PHOTO"
+            android:targetClass="com.wizlabs.gpscamera.MainActivity"
+            android:targetPackage="com.wizlabs.gpscamera" />
+    </shortcut>
+    <shortcut
+        android:shortcutId="export_project"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_export"
+        android:shortcutShortLabel="@string/shortcut_export"
+        android:shortcutLongLabel="@string/shortcut_export_long">
+        <intent
+            android:action="com.wizlabs.gpscamera.action.EXPORT_PROJECT"
+            android:targetClass="com.wizlabs.gpscamera.MainActivity"
+            android:targetPackage="com.wizlabs.gpscamera" />
+    </shortcut>
+</shortcuts>

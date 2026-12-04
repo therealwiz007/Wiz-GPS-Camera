@@ -4,11 +4,21 @@ Wiz Labs Android GPS camera starter project.
 
 ## Identity
 - Application ID: `com.wizlabs.gpscamera`
-- Version: 3.0.0 (versionCode 9)
+- Version: 4.0.0 (versionCode 10)
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
 
-## New in 3.0.0 — Midnight Survey redesign
+## New in 4.0.0
+
+- **Geotag only** stamp layout (`StampTemplate.NONE`): the image stays clean, EXIF GPS is still written on every photo; the stamp pixels for Full, Compact and Text only are unchanged
+- **Project ZIP export**: `<Project>_<date>.zip` with `photos/`, `index.csv` (with SHA-256), `photos.kml` and `report.pdf` (up to 40 photos); streamed, cancellable, low-storage check
+- **Quick share to WhatsApp** (consumer and Business) with a caption of place, coordinates, map link and time; falls back to the system chooser
+- **Quick-capture widget** (2x1) and app shortcuts (New photo, Export project); opens the camera, the GPS gate still applies
+- **Clearer onboarding**: sample photo, pick a layout, permission explainer; Skip everywhere
+- Iris v2: 10 emotions, alive loop, tap reactions, "Show Iris" toggle. WizFeel sounds and haptics (sounds off by default). Settings in 6 groups, Rate row, update card and Play review gates (wiz-update 1.1)
+- `material-icons-extended` replaced by an in-app line icon set (APK size)
+
+## Previously: 3.0.0 — Midnight Survey redesign
 
 - New identity: midnight navy + electric-teal GPS pin on every screen (`GpsTokens.kt`, `GpsType.kt`), Sora + Roboto Mono (Latin subset, OFL, 80 KB)
 - Text-free vector launcher icon + monochrome (themed) layer, animated splash with the full wordmark, new Play icon; launcher label is now "GPS Camera"

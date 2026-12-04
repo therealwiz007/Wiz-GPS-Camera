@@ -1,0 +1,77 @@
+{
+  "app": "gpscamera",
+  "mascot": "Iris",
+  "key": "Eb",
+  "material": "lens click + glass",
+  "voice": "rare, low, single tones",
+  "mood": "professional",
+  "signature": "aperture click (six blade ticks, one glass ping)",
+  "seed": "gpscamera-4.0.0",
+  "slots": {
+    "toggle_on": {
+      "recipe": "g_toggle_on",
+      "kind": "ui"
+    },
+    "toggle_off": {
+      "recipe": "g_toggle_off",
+      "kind": "ui"
+    },
+    "delete": {
+      "recipe": "g_delete",
+      "kind": "ui"
+    },
+    "pop": {
+      "recipe": "g_pop",
+      "kind": "ui"
+    },
+    "error": {
+      "recipe": "g_error",
+      "kind": "ui"
+    },
+    "success": {
+      "recipe": "g_success",
+      "kind": "success"
+    },
+    "shutter": {
+      "recipe": "g_shutter",
+      "kind": "ui"
+    },
+    "gps_lock": {
+      "recipe": "g_gps_lock",
+      "kind": "success"
+    },
+    "export_done": {
+      "recipe": "g_export_done",
+      "kind": "success"
+    },
+    "mascot_voice": {
+      "recipe": "g_voice",
+      "kind": "mascot",
+      "variants": 3
+    },
+    "mascot_happy": {
+      "recipe": "g_happy",
+      "kind": "mascot"
+    },
+    "mascot_surprised": {
+      "recipe": "g_surprised",
+      "kind": "mascot"
+    },
+    "mascot_worried": {
+      "recipe": "g_worried",
+      "kind": "mascot"
+    },
+    "mascot_sleepy": {
+      "recipe": "g_sleepy",
+      "kind": "mascot"
+    },
+    "mascot_dizzy": {
+      "recipe": "g_dizzy",
+      "kind": "mascot"
+    },
+    "mascot_signature": {
+      "recipe": "g_signature",
+      "kind": "mascot"
+    }
+  }
+}
