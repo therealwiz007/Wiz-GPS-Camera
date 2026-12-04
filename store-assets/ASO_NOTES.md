@@ -33,3 +33,10 @@ head terms (location, address, map, timestamp, geotag).
 MT flag: every locale except en-US is machine translated (no native review). Ask a native reader before relying on it.
 Counts: see LISTING_COUNTS.md (all within title 30, short 80, full 4000, changelog 500).
 Re-check ranking and competitor titles on 2027-01-05.
+
+## Competitor pass detail (2026-12-05, Play search en-US/en-IN)
+- Top result for 'gps map camera': GPS Map Camera - Job Timestamp, 3.8 stars, 100M+ installs, ads + IAP; rest of top 8 are clones titled 'GPS Map Camera[: Geotag ...]'.
+- 'timestamp camera': Timestamp Camera (4.7 stars, 50M+); Timemark: Photo Proof for Work (4.7).
+- All top 4 use bright listings, saturated colours, cartoon pin icons; none uses a calm graphite pro look (our gap).
+- Repeated 1-2 star complaints: unclosable ads, wrong or lagging address, photos saved without location, battery/heat, paywalled reports.
+- Keywords: gps map camera, timestamp camera, geotag photo, geo stamp, photo location, proof of work, site photos.
