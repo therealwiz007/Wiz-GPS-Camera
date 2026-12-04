@@ -1,29 +1,20 @@
-Wiz GPS Camera stempelt genauen Standort, Adresse, Karte und Uhrzeit auf deine Fotos,
-sodass jedes Bild belegt, wo und wann es aufgenommen wurde.
+GPS Kamera mit Karte: stempelt Standort, Adresse, Karte und Zeitstempel auf jedes Foto und speichert den GPS-Geotag in der Datei.
 
-BEWEIS, DEM MAN VERTRAUEN KANN
-• Frisches, genaues GPS: Die Kamera öffnet erst nach einer aktuellen Ortung (Genauigkeit wird angezeigt)
-• Die Netzwerkzeit-Prüfung warnt, wenn die Handyuhr falsch geht
-• Erkennung simulierter Standorte: Foto markieren oder Aufnahme blockieren
-• Manipulationsnachweis: Jedes gespeicherte Foto erhält einen Fingerabdruck (SHA-256), und die Galerie
-  markiert bearbeitete Dateien (in dieser App auf demselben Handy überprüfbar)
+NEU in 5.0: ruhigeres, klareres Design mit hellem und dunklem Theme, neues Symbol und schärfere GPS-Anzeige.
 
-DEIN STEMPEL, DEIN STIL
-• Stile: Glas, Klassisch, Hell, Fett, Minimal; Vorlagen mit Karte, kompakt oder nur Text
-• Adresse, Koordinaten (dezimal, DMS, UTM, MGRS), Höhe, Kompass, Geschwindigkeit,
-  Plus Code, Wetter (optional), Notizen, Projektname, dein Logo
-• 21 Zeitzonen, 12/24-Stunden-Uhr, metrisch oder imperial
+NACHWEIS, AUF DEN SIE SICH VERLASSEN KÖNNEN
+• Die Kamera öffnet erst mit frischem, genauem GPS-Fix (Genauigkeit sichtbar)
+• Netzwerkzeit-Prüfung und Erkennung gefälschter Standorte
+• Manipulationsschutz: jedes Foto erhält einen SHA-256-Fingerabdruck, bearbeitete Dateien werden markiert
 
-PRO-KAMERA
-• Bis zu 16 MP, hochwertige Aufnahme, Blitz und Taschenlampe, Belichtung, Zoom-Voreinstellungen,
-  Raster, Wasserwaage, Timer, Serienbild, Auslöser per Lautstärketaste
+IHR STEMPEL, IHR STIL
+• Stile Glas, Klassisch, Hell, Fett und Minimal; Layouts mit Karte, kompakt oder Text
+• Adresse, Koordinaten (dezimal, DMS, UTM, MGRS), Höhe, Kompass, Tempo, Plus Code, Notizen, Projektname, Ihr Logo
 
-FELDARBEIT
-• Projekte und Schnell-Tags (Vorher, Nachher, Schaden…)
-• Galerie mit Suche, Filtern und einer Karte deiner Fotos
-• PDF-Berichte, CSV, KML (Google Earth) oder Projekt-ZIP exportieren
+ARBEIT VOR ORT
+• Projekte und Schnell-Tags; Galerie mit Suche, Filtern und Karte Ihrer Fotos
+• Export als PDF-Bericht, CSV, KML oder Projekt-ZIP; Teilen mit Standortlink
 
-Die Fotos bleiben auf deinem Handy, ein Konto ist nicht nötig. Das Internet wird für
-Kartenkacheln, Adresssuche, Netzwerkzeit, optionales Wetter und Play-Updates genutzt.
+Fotos bleiben auf Ihrem Telefon, ein Konto ist nicht nötig. Das Internet dient für Kartenkacheln, Adresssuche, Netzwerkzeit, optionales Wetter und Play-Updates.
 
 Von Wiz Labs.

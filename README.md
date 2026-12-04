@@ -4,11 +4,21 @@ Wiz Labs Android GPS camera starter project.
 
 ## Identity
 - Application ID: `com.wizlabs.gpscamera`
-- Version: 4.0.0 (versionCode 10)
+- Version: 5.0.0 (versionCode 11)
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
 
-## New in 4.0.0
+## New in 5.0.0 - Survey Graphite design overhaul
+
+- **Survey Graphite** identity: graphite neutrals, one calm accent (`#3CC8B0` dark / `#0B7A69` light), IBM Plex Sans SemiBold + Bold (OFL), Roboto Mono for data; the neon teal and Sora are gone
+- **Light and dark themes** with a System / Light / Dark switch in Settings; camera, map and photo viewer stay dark
+- **New icon**: survey reticle (launcher, monochrome, splash, widget, map pins in per-project data colours)
+- **Sharper GPS status**: accuracy-based colour on the camera chip, quiet radar on the GPS gate with the accuracy read-out
+- **Iris** redrawn as a minimal instrument character; fewer placements, no mascot on store art
+- **Real sample photo** in the stamp preview instead of the cartoon; contrast tests for both palettes and a theme guard test
+- Store listing rewritten for 15 locales (title, short, full), new real-photo screenshots and feature graphic
+- Unchanged by design: `Integrity.kt`, `PhotoPipeline.kt`, `StampRenderer.kt` (proof stamps and the SHA-256 ledger), permissions, data collection
+## Previously: 4.0.0
 
 - **Geotag only** stamp layout (`StampTemplate.NONE`): the image stays clean, EXIF GPS is still written on every photo; the stamp pixels for Full, Compact and Text only are unchanged
 - **Project ZIP export**: `<Project>_<date>.zip` with `photos/`, `index.csv` (with SHA-256), `photos.kml` and `report.pdf` (up to 40 photos); streamed, cancellable, low-storage check

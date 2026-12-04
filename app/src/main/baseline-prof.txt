@@ -1,3 +1,7 @@
 # Ahead-of-time compile the app's own code on install (startup + first frames).
 HSPLcom/wizlabs/gpscamera/**;->**(**)**
 Lcom/wizlabs/gpscamera/**;
+HSPLcom/wizlabs/gpscamera/GpsPalette;->**(**)**
+HSPLcom/wizlabs/gpscamera/UiKt;->**(**)**
+HSPLcom/wizlabs/gpscamera/GpsGateKt;->**(**)**
+HSPLcom/wizlabs/gpscamera/ui/mascot/IrisArt;->**(**)**
