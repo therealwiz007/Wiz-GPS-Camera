@@ -460,7 +460,7 @@ fun SettingsScreen(
                             Icon(Icons.Filled.Edit, contentDescription = stringResource(R.string.rename_cd, p.name), tint = GpsMuted)
                         }
                         IconButton(onClick = { deleting = p }) {
-                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete_cd, p.name), tint = GpsBad)
+                            Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete_cd, p.name), tint = GpsError)
                         }
                     }
                 }
@@ -470,6 +470,10 @@ fun SettingsScreen(
             GroupTitle(stringResource(R.string.settings_group_feel))
             SettingsCard {
                 val feelCtx = LocalContext.current
+                OptionGroup(stringResource(R.string.settings_theme), ThemeMode.values().map { stringResource(it.labelRes) to it }, s.themeMode, Icons.Filled.Style) { v ->
+                    repo.update { it.copy(themeMode = v) }
+                }
+                CardDivider()
                 SwitchRow(
                     stringResource(R.string.sounds), WizSettings.sounds, { v -> WizSettings.setSounds(feelCtx, v) },
                     stringResource(R.string.sounds_hint), Icons.Filled.VolumeUp
@@ -510,16 +514,15 @@ fun SettingsScreen(
             SettingsCard {
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                     Column(Modifier.weight(1f)) {
-                        // Wordmark: "Wiz" 700 + product word 500, GPS in teal (handoff family layer).
+                        // Wordmark (PLAN 6): "Wiz" bold + product word, white, no accent colour.
                         Text(
                             androidx.compose.ui.text.buildAnnotatedString {
                                 withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Bold)) { append("Wiz ") }
-                                withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Medium, color = GpsTeal)) { append("GPS") }
-                                withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.Medium)) { append(" Camera") }
+                                withStyle(androidx.compose.ui.text.SpanStyle(fontWeight = FontWeight.SemiBold)) { append("GPS Camera") }
                             },
                             color = GpsSilver,
-                            fontFamily = SoraFamily,
-                            fontSize = 22.sp
+                            fontFamily = PlexFamily,
+                            fontSize = 21.sp
                         )
                         Text(stringResource(R.string.version_made_by, version), color = GpsMuted, style = MonoSmall)
                     }
@@ -595,7 +598,7 @@ fun SettingsScreen(
                     projects.delete(p.id)
                     if (repo.settings.projectId == p.id) repo.update { it.copy(projectId = "") }
                     deleting = null
-                }) { Text(stringResource(R.string.delete), color = GpsBad) }
+                }) { Text(stringResource(R.string.delete), color = GpsError) }
             },
             dismissButton = { TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.cancel), color = GpsMuted) } }
         )

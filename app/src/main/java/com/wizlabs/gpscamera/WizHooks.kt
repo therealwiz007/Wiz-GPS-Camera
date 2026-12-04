@@ -18,7 +18,9 @@ internal object GpsUi {
 
 internal fun createWizUpdate(activity: Activity): WizUpdate = WizUpdate(activity, object : WizUpdate.Host {
     override fun palette() = UpdatePalette(
-        GpsSurface.toArgb(), GpsLine.toArgb(), GpsSilver.toArgb(), GpsMuted.toArgb(), GpsTeal.toArgb(), GpsOnTeal.toArgb(), 20
+        // The card only shows on the camera (home), which is always dark.
+        GpsDarkPalette.surface.toArgb(), GpsDarkPalette.line.toArgb(), GpsDarkPalette.text.toArgb(), GpsDarkPalette.textSecondary.toArgb(),
+        GpsDarkPalette.accent.toArgb(), GpsDarkPalette.onAccent.toArgb(), 20
     )
     /** PLAN §10: never during onboarding, the gate, a capture/timer, an open sheet or dialog, or while the keyboard is up. */
     override fun mayPromptNow(): Boolean {

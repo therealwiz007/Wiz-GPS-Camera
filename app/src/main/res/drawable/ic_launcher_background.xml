@@ -6,11 +6,11 @@
         <aapt:attr name="android:fillColor">
             <gradient android:type="radial" android:centerX="54" android:centerY="48" android:gradientRadius="70">
                 <item android:offset="0" android:color="#14284A" />
-                <item android:offset="1" android:color="#060B18" />
+                <item android:offset="1" android:color="#0B0F12" />
             </gradient>
         </aapt:attr>
     </path>
-    <path android:pathData="M23,56a31,31 0 1,0 62,0a31,31 0 1,0 -62,0z" android:strokeColor="#2200E5C7" android:strokeWidth="1" />
-    <path android:pathData="M8,56a46,46 0 1,0 92,0a46,46 0 1,0 -92,0z" android:strokeColor="#1400E5C7" android:strokeWidth="1" />
+    <path android:pathData="M23,56a31,31 0 1,0 62,0a31,31 0 1,0 -62,0z" android:strokeColor="#223CC8B0" android:strokeWidth="1" />
+    <path android:pathData="M8,56a46,46 0 1,0 92,0a46,46 0 1,0 -92,0z" android:strokeColor="#143CC8B0" android:strokeWidth="1" />
     <path android:fillColor="#5CFFE9" android:pathData="M79,25a2.6,2.6 0 1,0 5.2,0a2.6,2.6 0 1,0 -5.2,0z" />
 </vector>

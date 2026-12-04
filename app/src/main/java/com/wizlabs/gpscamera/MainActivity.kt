@@ -70,8 +70,8 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+            statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
         Configuration.getInstance().userAgentValue = packageName
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
@@ -164,7 +164,7 @@ private fun WizApp() {
     // Once the back transition has played, drop the peek so the next visit starts full size.
     LaunchedEffect(screen) { kotlinx.coroutines.delay(650); if (peek != null && !peek.dragging) peek.reset() }
 
-    GpsTheme {
+    GpsTheme(repo.settings.themeMode) {
         if (!repo.settings.onboardingDone) {
             Onboarding(repo = repo, onDone = { repo.update { it.copy(onboardingDone = true) } })
         } else {
@@ -183,14 +183,14 @@ private fun WizApp() {
                     label = "screen"
                 ) { current ->
                     when (current) {
-                        Screen.CAMERA -> CameraScreen(
+                        Screen.CAMERA -> GpsDarkScope { CameraScreen(
                             repo = repo,
                             projects = projects,
                             location = location,
                             sensors = sensors,
                             onGallery = { screen = Screen.GALLERY },
                             onSettings = { screen = Screen.SETTINGS }
-                        )
+                        ) }
                         Screen.GALLERY -> GalleryScreen(repo = repo, projects = projects, onBack = { screen = Screen.CAMERA }, openExport = LaunchIntents.openExport)
                         Screen.SETTINGS -> Box(Modifier.fillMaxSize().backPeek("SETTINGS")) {
                             SettingsScreen(

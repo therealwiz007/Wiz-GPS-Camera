@@ -548,7 +548,7 @@ fun CameraScreen(
                     .onGloballyPositioned { previewBounds = it.boundsInRoot() }
                     .clip(RoundedCornerShape(if (portrait) 22.dp else 0.dp))
                     .clipToBounds()
-                    .background(Color(0xFF060B18))
+                    .background(Color(0xFF0B0F12))
             ) {
                 if (hasCamera) {
                     AndroidView(
@@ -673,10 +673,11 @@ fun CameraScreen(
                 }
 
                 if (settings.levelOn && sensors.levelValid) {
+                    val levelGood = GpsSuccess
                     Canvas(Modifier.fillMaxSize()) {
                         val dev = sensors.levelDeg
                         val level = abs(dev) < 1f
-                        val color = if (level) GpsGood else Color.White.copy(alpha = .85f)
+                        val color = if (level) levelGood else Color.White.copy(alpha = .85f)
                         val cy = size.height / 2f
                         drawLine(color.copy(alpha = .5f), Offset(size.width * .40f, cy), Offset(size.width * .45f, cy), 3f)
                         drawLine(color.copy(alpha = .5f), Offset(size.width * .55f, cy), Offset(size.width * .60f, cy), 3f)
@@ -830,7 +831,7 @@ fun CameraScreen(
                         color = Color.White,
                         style = MaterialTheme.typography.labelLarge,
                         modifier = Modifier
-                            .background(Color(0xD9060B18), RoundedCornerShape(14.dp))
+                            .background(Color(0xD90B0F12), RoundedCornerShape(14.dp))
                             .padding(horizontal = 14.dp, vertical = 9.dp)
                     )
                 }
@@ -843,7 +844,7 @@ fun CameraScreen(
                         fontSize = 22.sp,
                         modifier = Modifier
                             .align(Alignment.Center)
-                            .background(Color(0x99060B18), RoundedCornerShape(16.dp))
+                            .background(Color(0x990B0F12), RoundedCornerShape(16.dp))
                             .padding(horizontal = 16.dp, vertical = 8.dp)
                     )
                 }
@@ -1012,7 +1013,7 @@ fun CameraScreen(
                         TextButton(onClick = {
                             repo.update { it.copy(note = "") }
                             showNoteDialog = false
-                        }) { Text(stringResource(R.string.clear), color = GpsBad) }
+                        }) { Text(stringResource(R.string.clear), color = GpsError) }
                     }
                     TextButton(onClick = { showNoteDialog = false }) { Text(stringResource(R.string.cancel), color = GpsMuted) }
                 }

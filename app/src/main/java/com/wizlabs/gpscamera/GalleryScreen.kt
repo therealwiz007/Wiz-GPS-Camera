@@ -387,7 +387,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_title), tint = GpsTeal)
                     }
                     IconButton(onClick = { confirmDelete = items.filter { it.id in selected } }) {
-                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete), tint = GpsBad)
+                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete), tint = GpsError)
                     }
                 }
             }
@@ -848,12 +848,12 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
 private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
         Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited))
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.modified))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsWarning, stringResource(R.string.edited))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsError, stringResource(R.string.modified))
         else -> return
     }
     Box(
-        modifier.size(22.dp).clip(CircleShape).background(Color(0xB3060B18)),
+        modifier.size(22.dp).clip(CircleShape).background(Color(0xB30B0F12)),
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(15.dp))
@@ -865,14 +865,14 @@ private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier
 private fun VerifyChip(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
         Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited_after_capture))
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.record_tampered))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsWarning, stringResource(R.string.edited_after_capture))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsError, stringResource(R.string.record_tampered))
         else -> return
     }
     Row(
         modifier
             .clip(RoundedCornerShape(50))
-            .background(Color(0xB3060B18))
+            .background(Color(0xB30B0F12))
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -973,7 +973,7 @@ private fun Viewer(
         ) {
             ViewerAction(Icons.Filled.Share, stringResource(R.string.share_generic)) { onShare(current) }
             ViewerAction(Icons.Filled.Info, stringResource(R.string.details)) { onInfo(current) }
-            ViewerAction(Icons.Filled.Delete, stringResource(R.string.delete), tint = GpsBad) { onDelete(current) }
+            ViewerAction(Icons.Filled.Delete, stringResource(R.string.delete), tint = GpsError) { onDelete(current) }
         }
     }
 }
@@ -1024,7 +1024,7 @@ private fun InfoDialog(item: PhotoItem, s: AppSettings, projects: ProjectStore, 
                         Text(Geo.format(meta.lat, meta.lon, s.coordFormat))
                         meta.accuracyM?.let { Text(stringResource(R.string.accuracy_fmt, Geo.distance(it.toDouble(), s.units))) }
                     }
-                    if (meta.mock) Text(stringResource(R.string.mock_detected), color = GpsAmber)
+                    if (meta.mock) Text(stringResource(R.string.mock_detected), color = GpsWarning)
                     if (meta.note.isNotBlank()) Text(stringResource(R.string.note_fmt, meta.note))
                 } else if (record != null) {
                     Text(stringResource(R.string.photo_id_fmt, record.id))

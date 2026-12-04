@@ -105,6 +105,8 @@ fun GpsLockGlyph(color: Color, locked: Boolean, clock: State<Float>, modifier: M
 /** Small compass rose whose needle points to true north; turns along the shortest way. */
 @Composable
 fun CompassRose(heading: Float, modifier: Modifier = Modifier) {
+    val hubColor = GpsBg
+    val northColor = GpsTeal
     val angle = remember { Animatable(-heading) }
     LaunchedEffect(heading) {
         var delta = (-heading - angle.value) % 360f
@@ -147,9 +149,9 @@ fun CompassRose(heading: Float, modifier: Modifier = Modifier) {
                             }
                         }
                         drawPath(south, Color.White.copy(alpha = .7f))
-                        drawPath(north, GpsTeal)
+                        drawPath(north, northColor)
                     }
-                    drawCircle(GpsBg, hub)
+                    drawCircle(hubColor, hub)
                 }
             }
     )
@@ -176,9 +178,10 @@ fun ViewfinderCorners(appearKey: Any, modifier: Modifier = Modifier) {
                 val v = p.value
                 val inset = 14.dp.toPx() - (1f - v) * 10.dp.toPx()
                 val len = 22.dp.toPx() + (1f - v) * 14.dp.toPx()
-                val sw = 2.4.dp.toPx()
+                val sw = 1.dp.toPx()
                 val glow = sin(v * PI).toFloat()
-                val c = (if (glow > .05f) GpsTeal else Color.White).copy(alpha = .38f + .5f * glow)
+                // 1 dp white 40 % brackets (quiet); they brighten for a moment when the view settles.
+                val c = Color.White.copy(alpha = .40f + .35f * glow)
                 val w = size.width
                 val h = size.height
                 fun corner(x: Float, y: Float, dx: Float, dy: Float) {
@@ -192,13 +195,16 @@ fun ViewfinderCorners(appearKey: Any, modifier: Modifier = Modifier) {
             }
     )
 }
-
 /**
  * Shutter: inner disc presses in with a springy release; each capture fires a teal ring burst;
  * while saving a short arc orbits the rim (that's progress, not decoration).
  */
 @Composable
 fun ShutterButton(ready: Boolean, busy: Boolean, burst: Int, captureKey: Int, onClick: () -> Unit) {
+    val accent = GpsTeal
+    val spinColor = GpsSilver
+    val discOff = GpsMuted
+    val burstText = GpsBg
     val tick = rememberTick()
     val system = rememberSystemMotion()
     val interaction = remember { MutableInteractionSource() }
@@ -224,7 +230,7 @@ fun ShutterButton(ready: Boolean, busy: Boolean, burst: Int, captureKey: Int, on
                 val b = burstRing.value
                 if (b < 1f) {
                     drawCircle(
-                        GpsTeal.copy(alpha = (1f - b) * .9f),
+                        accent.copy(alpha = (1f - b) * .9f),
                         radius = size.minDimension / 2f + b * 24.dp.toPx(),
                         style = Stroke((1f + 3f * (1f - b)) * density)
                     )
@@ -243,13 +249,14 @@ fun ShutterButton(ready: Boolean, busy: Boolean, burst: Int, captureKey: Int, on
             Modifier
                 .fillMaxSize()
                 .drawBehind {
-                    val sw = 3.dp.toPx()
+                    val sw = 2.dp.toPx()
                     val inset = 4.dp.toPx()
-                    drawCircle(GpsTeal.copy(alpha = rimAlpha), size.minDimension / 2f - inset - sw / 2f, style = Stroke(sw))
+                    // 2 dp neutral ring; it turns accent only while the fix is fresh (ready = state, not decoration).
+                    drawCircle((if (ready) accent else Color.White.copy(alpha = .55f)).copy(alpha = rimAlpha), size.minDimension / 2f - inset - sw / 2f, style = Stroke(sw))
                     if (busy) {
                         val start = if (system) (spin.value * 420f) % 360f else -90f
                         drawArc(
-                            GpsSilver, start, 110f, false,
+                            spinColor, start, 110f, false,
                             topLeft = Offset(inset + sw / 2f, inset + sw / 2f),
                             size = Size(size.width - 2 * inset - sw, size.height - 2 * inset - sw),
                             style = Stroke(sw, cap = StrokeCap.Round)
@@ -265,78 +272,59 @@ fun ShutterButton(ready: Boolean, busy: Boolean, burst: Int, captureKey: Int, on
                     scaleY = inner
                 }
                 .clip(CircleShape)
-                .background(if (ready || busy) GpsSilver else GpsMuted)
+                .background(if (ready || busy) Color.White else discOff)
         )
         if (burst > 1 && !busy) {
-            Text("×$burst", color = GpsBg, style = MaterialTheme.typography.titleSmall)
+            Text("×$burst", color = burstText, style = MaterialTheme.typography.titleSmall)
         }
     }
 }
 
 /**
- * Hero for the "waiting for GPS" screen: three satellites orbit the app icon on dashed tracks,
- * a sweep beam turns and sonar rings ripple out until a fix arrives. 30 fps max, still frame
- * when motion is off.
+ * Hero for the GPS gate: a quiet instrument radar. Three hairline rings, one sweep arc (accent, 35 %, <= 15 fps),
+ * satellites as small neutral dots on the rings. The centre slot holds the accuracy read-out. Still frame when
+ * motion is off (reduce motion, Battery Saver, idle).
  */
 @Composable
 fun SatelliteLockHero(searching: Boolean, modifier: Modifier = Modifier, center: @Composable () -> Unit) {
     val motion = rememberMotionAllowed()
-    val clock = rememberThrottledClock(running = motion, settle = !searching)
+    val clock = rememberThrottledClock(running = motion, fps = 15, settle = !searching)
+    val ringColor = GpsLineStrong
+    val accent = GpsTeal
+    val dotColor = GpsMuted
+    val bg = GpsBg
     Box(modifier.size(230.dp), contentAlignment = Alignment.Center) {
         Spacer(
             Modifier
                 .fillMaxSize()
                 .drawWithCache {
                     val maxR = size.minDimension / 2f
-                    val center = Offset(size.width / 2f, size.height / 2f)
-                    val glow = Brush.radialGradient(
-                        listOf(GpsTeal.copy(alpha = .20f), GpsTeal.copy(alpha = .04f), Color.Transparent),
-                        center = center, radius = maxR
-                    )
+                    val c0 = Offset(size.width / 2f, size.height / 2f)
                     val sweep = Brush.sweepGradient(
-                        listOf(Color.Transparent, Color.Transparent, GpsTeal.copy(alpha = .0f), GpsTeal.copy(alpha = .30f)),
-                        center = center
+                        listOf(Color.Transparent, Color.Transparent, accent.copy(alpha = 0f), accent.copy(alpha = .35f)),
+                        center = c0
                     )
-                    val dash = PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 6.dp.toPx()))
-                    val trackStroke = Stroke(1.2.dp.toPx(), pathEffect = dash)
-                    val ringStroke = Stroke(2.dp.toPx())
-                    val orbits = floatArrayOf(.56f, .74f, .92f)
-                    val speeds = floatArrayOf(.11f, -.07f, .05f)
+                    val hair = Stroke(1.dp.toPx())
+                    val orbits = floatArrayOf(.38f, .66f, .94f)
+                    val speeds = floatArrayOf(.09f, -.06f, .04f)
                     val offsets = floatArrayOf(.10f, .55f, .82f)
                     onDrawBehind {
                         val t = clock.value
-                        drawCircle(glow, maxR)
-                        for (o in orbits) drawCircle(GpsTeal.copy(alpha = .22f), maxR * o, style = trackStroke)
-                        if (searching) {
-                            rotate((t * 70f) % 360f) { drawCircle(sweep, maxR * .92f) }
-                            for (i in 0 until 3) {
-                                val p = (t / 2.4f + i / 3f) % 1f
-                                drawCircle(
-                                    GpsTeal.copy(alpha = (1f - p) * .45f),
-                                    radius = maxR * (0.32f + 0.68f * p),
-                                    style = ringStroke
-                                )
-                            }
+                        for (o in orbits) drawCircle(ringColor, maxR * o, style = hair)
+                        for (k in 0 until 4) rotate(k * 90f, c0) {
+                            drawLine(ringColor, Offset(c0.x, c0.y - maxR), Offset(c0.x, c0.y - maxR + 6.dp.toPx()), 1.dp.toPx())
                         }
+                        if (searching) rotate((t * 60f) % 360f, c0) { drawCircle(sweep, maxR * .94f) }
                         for (i in orbits.indices) {
                             val a = 2f * PI.toFloat() * (offsets[i] + t * speeds[i])
                             val r = maxR * orbits[i]
-                            satellite(Offset(center.x + r * cos(a), center.y + r * sin(a)), a, searching)
+                            val at = Offset(c0.x + r * cos(a), c0.y + r * sin(a))
+                            drawCircle(bg, 4.2.dp.toPx(), at)
+                            drawCircle(dotColor, 2.8.dp.toPx(), at)
                         }
                     }
                 }
         )
         center()
-    }
-}
-
-private fun DrawScope.satellite(at: Offset, angle: Float, searching: Boolean) {
-    val d = density
-    val body = 3.4f * d
-    val c = if (searching) GpsTeal else GpsGood
-    rotate(Math.toDegrees(angle.toDouble()).toFloat() + 90f, at) {
-        drawLine(c.copy(alpha = .7f), Offset(at.x - 9f * d, at.y), Offset(at.x + 9f * d, at.y), 2.6f * d)
-        drawCircle(GpsBg, body + 1.4f * d, at)
-        drawCircle(c, body, at)
     }
 }

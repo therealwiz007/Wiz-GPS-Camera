@@ -309,4 +309,8 @@
     <string name="delete_project_title">حذف «%1$s»؟</string>
     <string name="tz_device">الجهاز</string>
     <string name="gate_t_welcome">صور تثبت\nأين كنت</string>
+    <string name="settings_theme">المظهر</string>
+    <string name="theme_system">النظام</string>
+    <string name="theme_light">فاتح</string>
+    <string name="theme_dark">داكن</string>
 </resources>

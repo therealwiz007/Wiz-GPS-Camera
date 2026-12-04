@@ -66,7 +66,8 @@ const val LEGACY_YELLOW_ARGB = -15360
 
 /** Accent colours offered for the stamp (ARGB). */
 val STAMP_ACCENTS = listOf(
-    R.string.accent_teal to 0xFF00E5C7.toInt(),
+    // Stamp palette entry (user-chosen evidence colour stored as ARGB; value unchanged since 3.0.0).
+    R.string.accent_teal to 0xFF_00_E5_C7.toInt(),
     R.string.accent_aqua to 0xFF70DCE8.toInt(),
     R.string.accent_amber to 0xFFFFC107.toInt(),
     R.string.accent_lime to 0xFF9CCC65.toInt(),
@@ -77,6 +78,13 @@ val STAMP_ACCENTS = listOf(
 )
 
 val DEFAULT_TAGS = listOf("Before", "After", "Damage", "Inspection", "Delivery", "Site visit")
+
+/** App theme. SYSTEM follows the phone; camera, viewer and map stay dark in every mode. */
+enum class ThemeMode(@StringRes val labelRes: Int) {
+    SYSTEM(R.string.theme_system),
+    LIGHT(R.string.theme_light),
+    DARK(R.string.theme_dark)
+}
 
 enum class MockPolicy(@StringRes val labelRes: Int) {
     FLAG(R.string.mock_flag),
@@ -146,7 +154,9 @@ data class AppSettings(
     val tags: List<String> = DEFAULT_TAGS,
     /** Empty string means "no project". */
     val projectId: String = "",
-    val onboardingDone: Boolean = false
+    val onboardingDone: Boolean = false,
+    /** 5.0.0: appended key. */
+    val themeMode: ThemeMode = ThemeMode.SYSTEM
 )
 
 class SettingsRepo(context: Context) {
@@ -220,7 +230,8 @@ class SettingsRepo(context: Context) {
             shutterSound = b("shutterSound", d.shutterSound),
             tags = prefs.getString("tags", null)?.split('\n')?.filter { it.isNotBlank() } ?: d.tags,
             projectId = s("projectId", d.projectId),
-            onboardingDone = b("onboardingDone", d.onboardingDone)
+            onboardingDone = b("onboardingDone", d.onboardingDone),
+            themeMode = enumOf(prefs.getString("themeMode", null), d.themeMode)
         )
     }
 
@@ -271,6 +282,7 @@ class SettingsRepo(context: Context) {
             .putString("tags", n.tags.joinToString("\n"))
             .putString("projectId", n.projectId)
             .putBoolean("onboardingDone", n.onboardingDone)
+            .putString("themeMode", n.themeMode.name)
             .apply()
     }
 }

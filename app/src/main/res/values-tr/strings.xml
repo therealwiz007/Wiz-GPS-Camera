@@ -313,4 +313,8 @@
     <string name="delete_project_title">“%1$s” silinsin mi?</string>
     <string name="tz_device">Cihaz</string>
     <string name="gate_t_welcome">Nerede olduğunuzu\nkanıtlayan fotoğraflar</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Açık</string>
+    <string name="theme_dark">Koyu</string>
 </resources>

@@ -13,10 +13,10 @@ import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.graphics.drawscope.translate
 
-private val Teal = Color(0xFF00E5C7)
+private val Teal = Color(0xFF3CC8B0)
 private val TealDeep = Color(0xFF00B39C)
-private val Silver = Color(0xFFEAF2FF)
-private val Glass = Color(0xFF060B18)
+private val Silver = Color(0xFFE9EEF1)
+private val Glass = Color(0xFF0B0F12)
 private val Info = Color(0xFF6CB6FF)
 private val Warm = Color(0xFFFFB547)
 

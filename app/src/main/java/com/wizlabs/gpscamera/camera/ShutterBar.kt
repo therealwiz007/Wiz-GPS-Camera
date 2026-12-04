@@ -67,7 +67,7 @@ fun CameraShutterBar(
     Column(
         modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6060B18), GpsBg)))
+            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE60B0F12), GpsBg)))
             .navigationBarsPadding()
             .padding(top = 26.dp, bottom = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally

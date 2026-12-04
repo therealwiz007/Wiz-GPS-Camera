@@ -293,7 +293,7 @@ private fun GateScreen(
                 Spacer(Modifier.height(8.dp))
                 Text(
                     stringResource(R.string.gate_slow_hint),
-                    color = GpsAmber,
+                    color = GpsWarning,
                     style = MaterialTheme.typography.bodySmall,
                     textAlign = TextAlign.Center
                 )
@@ -397,7 +397,7 @@ private fun StepRow(number: Int, label: String, done: Boolean, current: Boolean)
                 .clip(CircleShape)
                 .background(
                     when {
-                        done -> GpsGood
+                        done -> GpsSuccess
                         current -> GpsTeal
                         else -> GpsSurfaceHi
                     }

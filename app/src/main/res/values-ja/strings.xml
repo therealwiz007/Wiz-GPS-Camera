@@ -309,4 +309,8 @@
     <string name="delete_project_title">「%1$s」を削除しますか？</string>
     <string name="tz_device">端末</string>
     <string name="gate_t_welcome">あなたがどこにいたかを\n証明する写真</string>
+    <string name="settings_theme">テーマ</string>
+    <string name="theme_system">システム</string>
+    <string name="theme_light">ライト</string>
+    <string name="theme_dark">ダーク</string>
 </resources>

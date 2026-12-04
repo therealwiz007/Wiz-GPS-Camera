@@ -13,6 +13,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,37 +59,67 @@ import androidx.compose.ui.unit.sp
 
 // ---- Theme (tokens live in GpsTokens.kt, type in GpsType.kt) ----------------------------------
 
-private val GpsColors = darkColorScheme(
-    primary = GpsTeal,
-    onPrimary = GpsOnTeal,
-    primaryContainer = GpsTealDeep,
-    onPrimaryContainer = GpsOnTeal,
-    secondary = GpsTeal,
-    background = GpsBg,
-    onBackground = GpsSilver,
-    surface = GpsSurface,
-    onSurface = GpsSilver,
-    surfaceVariant = GpsSurfaceHi,
-    onSurfaceVariant = GpsMuted,
-    surfaceContainer = GpsSurface,
-    surfaceContainerHigh = GpsSurfaceHi,
-    surfaceContainerLow = GpsBg,
-    outline = GpsLine,
-    error = GpsBad
-)
+private fun schemeOf(p: GpsPalette): androidx.compose.material3.ColorScheme {
+    val base = if (p.dark) darkColorScheme() else androidx.compose.material3.lightColorScheme()
+    return base.copy(
+        primary = p.accent,
+        onPrimary = p.onAccent,
+        primaryContainer = p.accentDeep,
+        onPrimaryContainer = p.onAccent,
+        secondary = p.accent,
+        background = p.bg,
+        onBackground = p.text,
+        surface = p.surface,
+        onSurface = p.text,
+        surfaceVariant = p.surfaceHi,
+        onSurfaceVariant = p.textSecondary,
+        surfaceContainer = p.surface,
+        surfaceContainerHigh = p.surfaceHi,
+        surfaceContainerLow = p.bg,
+        outline = p.line,
+        outlineVariant = p.line,
+        error = p.error
+    )
+}
 
 private val GpsShapes = Shapes(
     small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(22.dp),
-    extraLarge = RoundedCornerShape(24.dp)
+    medium = RoundedCornerShape(16.dp),
+    large = RoundedCornerShape(24.dp),
+    extraLarge = RoundedCornerShape(28.dp)
 )
 
+/** Applies [palette] to Material and [LocalGpsColors], and tells the system bars which icon colour to use. */
 @Composable
-fun GpsTheme(content: @Composable () -> Unit) {
-    MaterialTheme(colorScheme = GpsColors, typography = GpsTypography, shapes = GpsShapes, content = content)
+private fun GpsThemeHost(palette: GpsPalette, content: @Composable () -> Unit) {
+    val view = androidx.compose.ui.platform.LocalView.current
+    if (!view.isInEditMode) {
+        androidx.compose.runtime.SideEffect {
+            val window = (view.context as? android.app.Activity)?.window ?: return@SideEffect
+            val c = androidx.core.view.WindowCompat.getInsetsController(window, view)
+            c.isAppearanceLightStatusBars = !palette.dark
+            c.isAppearanceLightNavigationBars = !palette.dark
+        }
+    }
+    androidx.compose.runtime.CompositionLocalProvider(LocalGpsColors provides palette) {
+        MaterialTheme(colorScheme = schemeOf(palette), typography = GpsTypography, shapes = GpsShapes, content = content)
+    }
 }
 
+/** Follows the user's Theme setting (System / Light / Dark). */
+@Composable
+fun GpsTheme(mode: ThemeMode = ThemeMode.SYSTEM, content: @Composable () -> Unit) {
+    val dark = when (mode) {
+        ThemeMode.SYSTEM -> androidx.compose.foundation.isSystemInDarkTheme()
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+    }
+    GpsThemeHost(if (dark) GpsDarkPalette else GpsLightPalette, content)
+}
+
+/** Camera, viewer and map are photo work: always the dark palette, whatever the theme setting is. */
+@Composable
+fun GpsDarkScope(content: @Composable () -> Unit) = GpsThemeHost(GpsDarkPalette, content)
 /** Light "tick" haptic (WizFeel; follows the Vibration switch and the system touch-feedback setting). No sound. */
 @Composable
 fun rememberTick(): () -> Unit {
@@ -111,11 +143,12 @@ fun GlassIconButton(
     badge: String? = null
 ) {
     val tick = rememberTick()
-    val bg by animateColorAsState(if (active) GpsTeal else GpsGlass, tween(180), label = "glassBg")
+    // Glass control: dark translucent disc + 1 dp white edge; only the icon turns accent when active (state, not decoration).
+    val accent = GpsTeal
     val fg by animateColorAsState(
         when {
             !enabled -> Color.White.copy(alpha = .35f)
-            active -> GpsBg
+            active -> accent
             else -> Color.White
         },
         tween(180), label = "glassFg"
@@ -125,9 +158,9 @@ fun GlassIconButton(
         onClick = { tick(); onClick() },
         enabled = enabled,
         shape = CircleShape,
-        color = bg,
+        color = GpsGlass,
         contentColor = fg,
-        border = if (active) null else BorderStroke(1.dp, Color.White.copy(alpha = .10f)),
+        border = BorderStroke(1.dp, Color.White.copy(alpha = .10f)),
         interactionSource = interaction,
         modifier = modifier.pressScale(interaction).size(size)
     ) {
@@ -136,9 +169,9 @@ fun GlassIconButton(
             if (badge != null) {
                 Text(
                     badge,
-                    color = if (active) GpsBg else GpsTeal,
+                    color = accent,
                     fontSize = 9.sp,
-                    fontWeight = FontWeight.Bold,
+                    fontWeight = FontWeight.SemiBold,
                     modifier = Modifier.align(Alignment.BottomEnd).padding(end = 5.dp, bottom = 4.dp)
                 )
             }
@@ -158,14 +191,14 @@ fun GlassPill(
 ) {
     val tick = rememberTick()
     val interaction = remember { MutableInteractionSource() }
-    val bg by animateColorAsState(if (active) GpsTeal else GpsGlass, tween(180), label = "pillBg")
-    val fg by animateColorAsState(if (active) GpsBg else Color.White, tween(180), label = "pillFg")
+    val accent = GpsTeal
+    val fg by animateColorAsState(if (active) accent else Color.White, tween(180), label = "pillFg")
     Surface(
         onClick = { tick(); onClick() },
         shape = RoundedCornerShape(50),
-        color = bg,
+        color = GpsGlass,
         contentColor = fg,
-        border = if (active) null else BorderStroke(1.dp, Color.White.copy(alpha = .10f)),
+        border = BorderStroke(1.dp, if (active) accent.copy(alpha = .45f) else Color.White.copy(alpha = .10f)),
         interactionSource = interaction,
         modifier = modifier.pressScale(interaction, 0.94f)
     ) {
@@ -191,40 +224,35 @@ fun GlassPill(
 @Composable
 fun SectionTitle(text: String, icon: ImageVector? = null) {
     Row(
-        Modifier.padding(start = 4.dp, top = 26.dp, bottom = 10.dp),
+        Modifier.padding(start = 4.dp, top = 24.dp, bottom = 8.dp).semantics { heading() },
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
-            Icon(icon, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(16.dp))
+            Icon(icon, contentDescription = null, tint = GpsMuted, modifier = Modifier.size(16.dp))
             Spacer(Modifier.width(8.dp))
         }
-        Text(
-            text.uppercase(),
-            color = GpsTeal,
-            style = MaterialTheme.typography.labelMedium,
-            fontWeight = FontWeight.Bold
-        )
+        Text(text, color = GpsMuted, style = MaterialTheme.typography.labelMedium)
     }
 }
 
-/** Big group title of the 6-group Settings (Capture, Stamp, Location & time, Projects & export, Feel, About). */
+/** Group title of the 6-group Settings (Capture, Stamp, Location & time, Projects & export, Feel, About). */
 @Composable
 fun GroupTitle(text: String) {
-    Column(Modifier.padding(top = 34.dp, bottom = 2.dp, start = 4.dp).semantics { heading() }) {
+    Column(Modifier.padding(top = 28.dp, bottom = 8.dp, start = 4.dp).semantics { heading() }) {
         Text(text, color = GpsSilver, style = MaterialTheme.typography.titleLarge)
-        Spacer(Modifier.size(6.dp))
-        Box(Modifier.width(28.dp).size(width = 28.dp, height = 3.dp).clip(RoundedCornerShape(50)).background(GpsTeal))
     }
 }
 
+/** Solid surface + 1 dp hairline, radius 16. */
 @Composable
 fun SettingsCard(content: @Composable () -> Unit) {
     Column(
         Modifier
             .fillMaxWidth()
             .enterRise(0)
-            .clip(RoundedCornerShape(20.dp))
+            .clip(RoundedCornerShape(16.dp))
             .background(GpsSurface)
+            .border(1.dp, GpsLine, RoundedCornerShape(16.dp))
             .padding(horizontal = 16.dp, vertical = 8.dp)
     ) { content() }
 }
@@ -234,17 +262,89 @@ fun CardDivider() {
     HorizontalDivider(color = GpsLine, thickness = 1.dp, modifier = Modifier.padding(vertical = 4.dp))
 }
 
-/** Small rounded square holding an icon, used at the start of settings rows. */
+/** Neutral rounded tile holding an icon, used at the start of settings rows. Accent only for an active state. */
 @Composable
-fun IconTile(icon: ImageVector, tint: Color = GpsTeal) {
+fun IconTile(icon: ImageVector, tint: Color = GpsMuted, active: Boolean = false) {
+    val fg = if (active) GpsTeal else tint
     Box(
-        Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(tint.copy(alpha = .14f)),
+        Modifier.size(34.dp).clip(RoundedCornerShape(10.dp)).background(GpsSurfaceHi),
         contentAlignment = Alignment.Center
     ) {
-        Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(19.dp))
+        Icon(icon, contentDescription = null, tint = fg, modifier = Modifier.size(19.dp))
     }
 }
 
+/** The one main action of a screen: solid accent pill, 48 dp minimum height. */
+@Composable
+fun PrimaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null, enabled: Boolean = true) {
+    val tick = rememberTick()
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
+        onClick = { tick(); onClick() },
+        enabled = enabled,
+        shape = RoundedCornerShape(50),
+        color = if (enabled) GpsTeal else GpsSurfaceHi,
+        contentColor = if (enabled) GpsOnTeal else GpsMuted,
+        interactionSource = interaction,
+        modifier = modifier.pressScale(interaction, 0.97f).defaultMinSize(minHeight = 48.dp)
+    ) {
+        Row(
+            Modifier.padding(horizontal = 24.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        }
+    }
+}
+
+/** Neutral outline button for the second action. */
+@Composable
+fun SecondaryButton(text: String, onClick: () -> Unit, modifier: Modifier = Modifier, icon: ImageVector? = null) {
+    val tick = rememberTick()
+    val interaction = remember { MutableInteractionSource() }
+    Surface(
+        onClick = { tick(); onClick() },
+        shape = RoundedCornerShape(50),
+        color = androidx.compose.ui.graphics.Color.Transparent,
+        contentColor = GpsSilver,
+        border = BorderStroke(1.dp, GpsLineStrong),
+        interactionSource = interaction,
+        modifier = modifier.pressScale(interaction, 0.97f).defaultMinSize(minHeight = 48.dp)
+    ) {
+        Row(
+            Modifier.padding(horizontal = 20.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.Center,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            if (icon != null) {
+                Icon(icon, contentDescription = null, modifier = Modifier.size(18.dp))
+                Spacer(Modifier.width(8.dp))
+            }
+            Text(text, style = MaterialTheme.typography.labelLarge, maxLines = 1)
+        }
+    }
+}
+
+/** Uppercase letter-spaced status pill: semantic colour at 14 % fill, semantic text, dot (PLAN 9). */
+@Composable
+fun StatusPill(text: String, color: Color, modifier: Modifier = Modifier) {
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(color.copy(alpha = .14f))
+            .padding(horizontal = 10.dp, vertical = 5.dp),
+        verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(6.dp).clip(CircleShape).background(color))
+        Spacer(Modifier.width(6.dp))
+        Text(text.uppercase(), color = color, fontSize = 11.sp, fontWeight = FontWeight.SemiBold, letterSpacing = 1.1.sp, maxLines = 1)
+    }
+}
 @Composable
 fun SwitchRow(
     label: String,
@@ -278,11 +378,12 @@ fun SwitchRow(
             checked = checked,
             onCheckedChange = null,
             colors = SwitchDefaults.colors(
-                checkedThumbColor = GpsBg,
+                checkedThumbColor = GpsOnTeal,
                 checkedTrackColor = GpsTeal,
+                checkedBorderColor = GpsTeal,
                 uncheckedThumbColor = GpsMuted,
                 uncheckedTrackColor = GpsSurfaceHi,
-                uncheckedBorderColor = GpsLine
+                uncheckedBorderColor = GpsLineStrong
             )
         )
     }
@@ -322,16 +423,18 @@ fun <T> ChipRow(options: List<Pair<String, T>>, selected: T, onSelect: (T) -> Un
     }
 }
 
+/** Selected = accent 12 % fill + 1 dp accent 45 % border + accent text + check. Unselected = surfaceHi + hairline. Never solid. */
 @Composable
 fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
     val tick = rememberTick()
-    val bg by animateColorAsState(if (selected) GpsTeal else GpsSurfaceHi, tween(160), label = "chipBg")
-    val fg by animateColorAsState(if (selected) GpsBg else GpsSilver, tween(160), label = "chipFg")
+    val accent = GpsTeal
+    val bg by animateColorAsState(if (selected) accent.copy(alpha = .12f) else GpsSurfaceHi, tween(160), label = "chipBg")
+    val fg by animateColorAsState(if (selected) accent else GpsMuted, tween(160), label = "chipFg")
+    val edge by animateColorAsState(if (selected) accent.copy(alpha = .45f) else GpsLine, tween(160), label = "chipEdge")
     val interaction = remember { MutableInteractionSource() }
-    // Selection pops a check in with a little overshoot.
     val check by animateFloatAsState(
         if (selected) 1f else 0f,
-        spring(dampingRatio = 0.45f, stiffness = Spring.StiffnessMediumLow),
+        spring(dampingRatio = 0.55f, stiffness = Spring.StiffnessMediumLow),
         label = "chipCheck"
     )
     Surface(
@@ -339,9 +442,9 @@ fun PillChip(label: String, selected: Boolean, onClick: () -> Unit) {
         shape = RoundedCornerShape(50),
         color = bg,
         contentColor = fg,
-        border = if (selected) null else BorderStroke(1.dp, GpsLine),
+        border = BorderStroke(1.dp, edge),
         interactionSource = interaction,
-        modifier = Modifier.pressScale(interaction, 0.93f)
+        modifier = Modifier.pressScale(interaction, 0.95f).defaultMinSize(minHeight = 40.dp)
     ) {
         Row(
             Modifier.padding(start = if (selected) 10.dp else 14.dp, end = 14.dp, top = 9.dp, bottom = 9.dp),

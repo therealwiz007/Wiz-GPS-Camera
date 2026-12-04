@@ -309,4 +309,8 @@
     <string name="delete_project_title">Удалить «%1$s»?</string>
     <string name="tz_device">Устройство</string>
     <string name="gate_t_welcome">Фото, которые доказывают,\nгде вы были</string>
+    <string name="settings_theme">Тема</string>
+    <string name="theme_system">Системная</string>
+    <string name="theme_light">Светлая</string>
+    <string name="theme_dark">Тёмная</string>
 </resources>

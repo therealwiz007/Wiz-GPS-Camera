@@ -41,9 +41,9 @@ object MapPin {
         p.shader = LinearGradient(0f, 0f, 0f, 37f, 0xFF5CFFE9.toInt(), 0xFF00A892.toInt(), Shader.TileMode.CLAMP)
         c.drawPath(path, p)
         p.shader = null
-        p.color = 0xFFEAF2FF.toInt(); c.drawCircle(15f, 14.5f, 8.2f, p)
-        p.color = 0xFF060B18.toInt(); c.drawCircle(15f, 14.5f, 6.2f, p)
-        p.color = 0xFF00E5C7.toInt(); c.drawCircle(15f, 14.5f, 2.4f, p)
+        p.color = 0xFFE9EEF1.toInt(); c.drawCircle(15f, 14.5f, 8.2f, p)
+        p.color = 0xFF0B0F12.toInt(); c.drawCircle(15f, 14.5f, 6.2f, p)
+        p.color = 0xFF3CC8B0.toInt(); c.drawCircle(15f, 14.5f, 2.4f, p)
         return bmp
     }
 }
