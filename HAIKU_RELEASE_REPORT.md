@@ -1,79 +1,75 @@
-# HAIKU release report: Wiz GPS Camera 3.0.0 (9)
+# HAIKU release report: Wiz GPS Camera 4.0.0 (10)
 
-Date: 2026-11-26. Branch: `redesign/wiz-gps-camera-v3.0.0`. Release commit `7ab2267` is an ancestor of the branch tip.
+Date: 2026-12-05. App: `com.wizlabs.gpscamera`. Play developer account 5669646636695105274, app id 4974976863500707040.
 
 ## Status summary
-- Code merged into `main` (merge commit `94680f5`, pushed). CI production build succeeded.
-- Play: 9 (3.0.0) uploaded to **Closed testing – Alpha** (the track holding 2.2.0 (8)).
-- **SUBMITTED for review** (2026-11-26, user approved): release 9 (3.0.0) and Data safety questionnaire. Publishing overview shows "Changes in review". Google review typically within 7 days. Not verified as approved.
-- Production: not touched.
+- Branch `redesign/wiz-gps-camera-v4.0.0` (tip 4ad7ca6) merged into `main` as merge commit `ad36237` (`--no-ff`), pushed to origin (`b7ead1a..ad36237`).
+- CI `Wiz GPS Camera - Production APK and AAB` run `47411566342` on `main`: success.
+- Play: release `10 (4.0.0)` created on **Production**, 178 countries/regions, rollout **Start full rollout** (100 %), sent for review.
+- Publishing overview status text after sending: **"Changes in review"** with "Running quick checks for commonly found issues ... Up to 14 minutes remaining. Changes will be sent for review as soon as checks complete successfully." Google review typically up to 7 days. Not yet approved.
+- Hard stops hit: none.
 
-## Final version
-- applicationId `com.wizlabs.gpscamera`, versionCode **9**, versionName **3.0.0**, minSdk 29, targetSdk 36, compileSdk 36 (`app/build.gradle.kts`).
+## Version
+- applicationId `com.wizlabs.gpscamera`, versionName `4.0.0`, versionCode `10`, minSdk 29, targetSdk 36 (`app/build.gradle.kts`).
 
-## Build and tests (re-run locally, offline)
-- `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease`: BUILD SUCCESSFUL.
-- Unit tests: 56 run, 0 failures, 0 errors, 0 skipped (from JUnit XML reports).
-- Release APK (unsigned, local): 4,382,059 bytes.
+## Build and tests (local, offline, branch tip 4ad7ca6)
+- `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease`: BUILD SUCCESSFUL (1m 35s).
+- Unit tests: 81 run, 0 failures, 0 errors, 0 skipped (JUnit XML in `app/build/test-results/testDebugUnitTest`).
+- Release APK (unsigned, local): 4,888,823 bytes.
+- Gradle used: 8.11.1 from the user-profile wrapper cache (no `gradlew` in repo; `gradle` not on PATH).
+- Environment note: the tracked-ignored `local.properties` points at a Mac SDK path (`/Users/aashish/...`). For the local build it was temporarily set to `C\:/Users/theaa/tools/sdk` and then restored byte-for-byte from a backup. Not committed.
 
 ## CI build and signing
-- Workflow `Wiz GPS Camera - Production APK and AAB`, run `45770335400` on `main`: all steps success.
+- Run `47411566342` (`Build Signed Production APK and AAB`): success.
 - Artifacts downloaded to `dist/ci/` (gitignored):
-  - `Wiz GPS Camera (3.0.0).aab`: 5,326,659 bytes (under 10 MB, no split needed).
-  - `Wiz GPS Camera (3.0.0).apk`: 4,390,251 bytes.
-- Signing: `jarsigner -verify -certs` on the AAB reports `CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN`, jar verified. APK `apksigner` reports the same signer.
-- APK metadata: versionCode 9, versionName 3.0.0, minSdk 29, targetSdk 36.
-- AAB versionCode: not parsed directly (aapt2 could not read the AAB). Play Console reads `9 (3.0.0)` and target SDK 36 from the uploaded bundle.
-- Secrets: GitHub secret names only (`KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS`, `KEY_PASSWORD`) confirmed present. No values were read or printed.
+  - `dist/ci/Wiz GPS Camera (4.0.0).aab`: 5,592,904 bytes (under 10 MB, uploaded directly, no split).
+  - `dist/ci/Wiz GPS Camera (4.0.0).apk`: 4,897,007 bytes.
+- `jarsigner -verify -certs` on the AAB: `jar verified.` Signer `CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN`.
+- AAB manifest carries versionCode `10`. Play Console reads `10 (4.0.0)`, API levels 29+, target SDK 36, 4 ABIs.
+- Secret values were never read or printed.
 
-## Acceptance spot-check (code read, not device tested)
-Confirmed in source: `AdsSetup.ENABLED = false`; `engine/IrisBrain.kt`; `ui/mascot/Iris*.kt`; `GpsTokens.kt` (Midnight tokens); `camera/{TopBar,QuickRow,ShutterBar,CameraSheets,Viewfinder}.kt`; `WizHooks.mayPromptNow() = !GpsUi.busy`; `update/WizUpdate.java`.
+## Play Console: Production
+- Production access: no "Apply for production" form or blocker appeared on the Production track page or in release creation. Production was used directly. `PRODUCTION_ACCESS_DRAFT.md` was NOT written (not needed).
+- Release name `10 (4.0.0)`. Release notes en-US from `fastlane/metadata/android/en-US/changelogs/10.txt` (the notes field requires the `<en-US>...</en-US>` wrapper; it was added).
+- Saved as draft, then Next, then Save. Preview showed one warning only: "native code, no debug symbols uploaded" (non-blocking; a symbol file could be uploaded later).
+- Countries/regions: 178 added (the first Next attempt failed with "No countries or regions have been selected"; fixed by selecting all).
+- Publishing overview change list: `10 (4.0.0) Start full rollout`, plus two country-availability changes ("Add 177 countries/regions" and "Add rest of world"). "Submit 3 changes for review", then "Send changes for review" (confirmed).
 
-## Store assets
-- Icon `icon-512.png` (512x512, text-free): replaced. Feature graphic 1024x500: replaced. Both match repo files byte-for-byte.
-- Phone screenshots: 7 old removed, 8 new uploaded in order 1.png–8.png (8/8 shown in Play). Repo copies match.
-- Old assets removed from the repo (not tracked in git any more). `tools/StoreArt.java` deleted.
-- Tablet and other-locale screenshots: none in repo, none added.
+## Play Console: 3.0.0 (9) status (step 5)
+- Submission activity: submissions 12 (`Closed testing - Alpha, App Content`, Nov 26) and 13 (`Store Listing`, Nov 26) both show **Published**. No 3.0.0 change is pending. Closed testing Alpha shows the 3.0.0 (9) review as finished, but I did not open the track page to confirm the current Alpha version label (NOT VERIFIED beyond submission status).
 
-## Listing text (en-US)
-- Title: `Wiz GPS Camera: Geotag Photos`, 29 chars (limit 30).
-- Short: 70 chars (limit 80). Full: about 1,272 chars (limit 4,000). Changelog: under 500.
-- Promo-word fix committed (`63b3722`): "best-quality" → "high-quality"; "glass top bar" → "glass header bar" in changelog. Both are in `main` now.
-- Listing text and graphics saved as draft in Play (default listing).
+## Store listing (step 7)
+- Default listing (en-US) phone screenshots: 7 old 3.0.0 screenshots were removed one by one; the 8 new ones uploaded from `store-assets/screenshots/1.png` to `8.png`. Console shows "8 of 8 assets" (all Dec 5 2026, 1080x1920).
+- **Order issue:** the grid order after upload is 2, 7, 5, 6, 3, 4, 1, 8 (parallel upload did not keep sequence). The set is correct; the order needs a manual drag reorder to 1-8 in Console (NOT DONE).
+- Feature graphic: old removed; new `store-assets/screenshots/feature-graphic-1024x500.png` (1024x500) uploaded. Console shows 1 of 1, Dec 5 2026.
+- App icon (512): NOT re-uploaded. The `fastlane/metadata/android/en-US/images/icon.png` file is unchanged since Nov 26 and the Play icon was not part of this release's art set (NOT CHANGED).
+- Default listing draft saved ("Draft saved").
+- Store-listing text (title, short, full description) for en-US: NOT re-entered. It was not in the change queue; the 3.0.0 text is still live (NOT VERIFIED whether the 4.0.0 `fastlane` text differs; it was not compared).
+- **Store-listing changes are not in the Publishing overview change queue**; the queue held only Production items. So the default-listing graphic changes may still be a draft and not part of this submission. NOT VERIFIED: needs a check in Store presence > Store listings after the review finishes or on the Publishing overview page.
+- Translated listings (14 locales: hi, es-419, pt-BR, in, ar, ru, tr, vi, fr, bn, de, ja, ko, th): NOT DONE. Reason: time-bounded run; the per-locale text import (zip of .md files) and per-locale screenshot sets were not attempted. Localised fastlane images were not made either (per the Sonnet handover).
 
-## Manifest and ads checks
-- Permissions (merged manifest): CAMERA, VIBRATE, ACCESS_FINE_LOCATION, ACCESS_COARSE_LOCATION, INTERNET, ACCESS_NETWORK_STATE. AD_ID and ADSERVICES permissions removed with `tools:node="remove"`.
-- No ad SDK: 0 matches for `com.google.android.libraries.ads|ump` in `app/src`; no ads or UMP dependency in `app/build.gradle.kts`. Ads slots zero height.
-- Play "Contains ads": **No** (keep until AdMob is enabled in a later release).
+## App content (step 8)
+- Not re-opened in Console this run. Per `SONNET_TO_HAIKU.md`: Ads = No, Data safety unchanged (ZIP and share are local and user-initiated, the widget reads no location and makes no network call), Permissions diff vs 3.0.0: none (new `<queries>` for WhatsApp packages is package visibility, not a data use). Recorded as NOT VERIFIED in Console.
 
-## Privacy policy
-- Live URL returned HTTP 200 before the merge. A Pages rebuild was started by the merge; the new text is not verified live yet.
-- Contact email set to `blazewizofficial@gmail.com` (user-provided); "Release note" paragraph removed. Live Pages copy verified (2026-11-26). The in-app copy in `app/src/main/assets` is updated in the repo but ships only in the next AAB.
+## Compliance and manifest
+- Permissions vs 3.0.0: none added (per Sonnet handover; not re-diffed here).
+- Privacy policy: `privacy-policy.html` (v1.3) in repo root and `app/src/main/assets`. Live Pages copy after merge: NOT VERIFIED in this run.
 
-## Data safety (saved and submitted)
-- Was "No" (carried from 2.2.0). Changed to **Yes**, because weather lookup sends coordinates to Open-Meteo and the address lookup uses the platform Geocoder.
-- Saved answers: Location, Approximate and Precise: collected, not shared, not ephemeral, users can choose (optional), purpose App functionality. Encrypted in transit: Yes. Account creation: app does not allow account creation; login with outside accounts: No.
-- Not answered: data-deletion question (optional). Play services Device or other IDs: not declared (not verified from code).
+## Track status after sending
+- Production: 10 (4.0.0), "Start full rollout", 178 countries/regions, **Changes in review** (quick checks running, then Google review).
+- The earlier wish for a staged 20 % was overridden by the user's instruction of 100 %; the release is full rollout as requested.
 
-## App content declarations (Play)
-- 10 declarations actioned (Nov 1, 2026): Health apps, Advertising ID, Financial features, Government apps, Data safety, Target audience, Content ratings, Ads, Sign-in details, plus one more. Not re-checked one by one; Data safety is the open item above. "Need attention" tab empty.
+## Not done / not verified (summary)
+- Translated store listings (14 locales): NOT DONE.
+- Screenshot order 1-8 in Console: NOT DONE (order scrambled, set correct).
+- en-US listing text re-entry and comparison with `fastlane` text: NOT VERIFIED.
+- Store-listing changes absent from the review queue: NOT VERIFIED.
+- App content page check: NOT VERIFIED.
+- Google review outcome: pending (not approved).
+- Debug symbols not uploaded (warning only).
+- Production track showed "23 installs" in the track summary before this release. Not investigated.
+- On-device QA items from STATUS.md (WhatsApp share path, 20-photo ZIP, update card, font scale, cold start, sounds and haptics) were not run in this release step.
 
-## Testing track
-- Closed testing – Alpha: 2.2.0 (8) full rollout (178 countries, 96% install base). 9 (3.0.0) uploaded and saved as draft release, name `9 (3.0.0)`, en-US notes from `changelogs/9.txt`.
-- Publishing overview shows 1 change ("Start full rollout") plus listing changes, not submitted.
-
-## Production approval
-- NOT requested. Dashboard shows production access not yet eligible: needs 12 testers opted in for 14 days (12 tester opt-ins currently, active for 7 days). Production needs an explicit user yes later.
-
-## Outstanding issues
-1. Data safety "No" conflicts with code. Decide and update before submit.
-2. Privacy contact email updated (see above); in-app asset copy ships next build.
-3. N7 CPU target (≤8%) not met on the emulator; needs a real phone check.
-4. Not tested: upgrade over 2.2.0 (ledger), CSV/KML re-test, accessibility, font scale, RTL, and the update popup on screens other than camera (per STATUS.md).
-5. Dark-only UI; Settings not regrouped; screenshots use the emulator's low-res virtual camera scene.
-6. Tracked `.DS_Store` shows as modified in the working tree; left unstaged, not committed.
-
-## Next steps for the user
-1. Decide the Data safety answers (see proposal above).
-2. Confirm the privacy-policy contact email.
-3. Then submit: Publishing overview → Submit 1 change for review.
+## Files
+- Report: `HAIKU_RELEASE_REPORT.md` (this file; it replaces the 3.0.0 report from the previous release, which remains in git history).
+- AAB: `D:\Claude Code\Wiz-GPS-Camera\dist\ci\Wiz GPS Camera (4.0.0).aab`
