@@ -1,0 +1,29 @@
+O Wiz GPS Camera carimba local exato, endereço, mapa e hora nas suas fotos,
+para que cada imagem seja a prova de onde e quando foi feita.
+
+PROVA EM QUE VOCÊ PODE CONFIAR
+• GPS recente e preciso: a câmera só abre após um sinal novo (a precisão é exibida)
+• A checagem de hora pela rede avisa se o relógio do celular estiver errado
+• Detecção de localização simulada: sinalize a foto ou bloqueie a captura
+• Evidência de adulteração: cada foto salva recebe uma impressão digital (SHA-256) e a galeria
+  marca os arquivos editados (verificável neste app, no mesmo celular)
+
+SEU CARIMBO, DO SEU JEITO
+• Estilos: Vidro, Clássico, Claro, Negrito, Minimalista; modelos com mapa, compacto ou só texto
+• Endereço, coordenadas (decimal, DMS, UTM, MGRS), altitude, bússola, velocidade,
+  plus code, clima (opcional), notas, nome do projeto, seu logotipo
+• 21 fusos horários, relógio de 12/24 horas, métrico ou imperial
+
+CÂMERA PRO
+• Até 16 MP, captura de alta qualidade, flash e lanterna, exposição, zoom predefinido,
+  grade, nível, temporizador, rajada, obturador pelas teclas de volume
+
+TRABALHO DE CAMPO
+• Projetos e tags rápidas (Antes, Depois, Dano…)
+• Galeria com busca, filtros e um mapa das suas fotos
+• Exporte relatórios em PDF, CSV, KML (Google Earth) ou ZIP do projeto
+
+As fotos ficam no seu celular e não é preciso conta. A internet é usada para
+blocos de mapa, busca de endereço, hora da rede, clima opcional e atualizações do Play.
+
+Feito pela Wiz Labs.

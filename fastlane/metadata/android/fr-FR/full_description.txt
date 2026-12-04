@@ -1,0 +1,29 @@
+Wiz GPS Camera tamponne la position exacte, l’adresse, la carte et l’heure sur vos photos,
+pour que chaque image prouve où et quand elle a été prise.
+
+UNE PREUVE FIABLE
+• GPS récent et précis : l’appareil photo ne s’ouvre qu’après une position fraîche (précision affichée)
+• La vérification de l’heure réseau vous avertit si l’horloge du téléphone est fausse
+• Détection de position simulée : signaler la photo ou bloquer la prise de vue
+• Preuve d’altération : chaque photo enregistrée reçoit une empreinte (SHA-256) et la galerie
+  signale les fichiers modifiés (vérifiable dans cette appli, sur le même téléphone)
+
+VOTRE TAMPON, À VOTRE FAÇON
+• Styles : Verre, Classique, Clair, Gras, Minimal ; modèles avec carte, compact ou texte seul
+• Adresse, coordonnées (décimal, DMS, UTM, MGRS), altitude, boussole, vitesse,
+  plus code, météo (facultatif), notes, nom du projet, votre logo
+• 21 fuseaux horaires, horloge 12/24 h, métrique ou impérial
+
+APPAREIL PHOTO PRO
+• Jusqu’à 16 Mpx, capture haute qualité, flash et lampe, exposition, zooms prédéfinis,
+  grille, niveau, retardateur, rafale, déclencheur par touches de volume
+
+TRAVAIL SUR LE TERRAIN
+• Projets et étiquettes rapides (Avant, Après, Dommage…)
+• Galerie avec recherche, filtres et carte de vos photos
+• Exportez des rapports PDF, CSV, KML (Google Earth) ou le ZIP du projet
+
+Les photos restent sur votre téléphone et aucun compte n’est requis. Internet sert aux
+tuiles de carte, à la recherche d’adresse, à l’heure réseau, à la météo facultative et aux mises à jour Play.
+
+Créé par Wiz Labs.

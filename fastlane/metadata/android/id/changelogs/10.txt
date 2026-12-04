@@ -1,0 +1,8 @@
+Wiz GPS Camera 4.0.0:
+• Hanya geotag: lokasi disimpan di file foto, tanpa cap pada gambar
+• Ekspor ZIP proyek: foto, indeks CSV, peta KML, dan PDF
+• Bagikan cepat ke WhatsApp dengan lokasi, koordinat, dan tautan peta
+• Widget ambil cepat di layar utama dan pintasan aplikasi
+• Sambutan 3 halaman yang lebih jelas, ikon baru, Iris dengan 10 suasana hati
+• Suara dan getar opsional (suara nonaktif secara default)
+Foto, EXIF, dan catatan bukti Anda berfungsi seperti sebelumnya.

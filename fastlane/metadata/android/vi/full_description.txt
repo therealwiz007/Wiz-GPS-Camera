@@ -1,0 +1,29 @@
+Wiz GPS Camera đóng dấu vị trí chính xác, địa chỉ, bản đồ và thời gian lên ảnh,
+để mỗi bức ảnh là bằng chứng về nơi và thời điểm chụp.
+
+BẰNG CHỨNG ĐÁNG TIN CẬY
+• GPS mới và chính xác: camera chỉ mở sau khi có vị trí mới (hiển thị độ chính xác)
+• Kiểm tra giờ qua mạng cảnh báo nếu đồng hồ điện thoại sai
+• Phát hiện vị trí giả: đánh dấu ảnh hoặc chặn chụp
+• Dấu vết can thiệp: mỗi ảnh lưu có dấu vân tay (SHA-256) và thư viện
+  đánh dấu tệp đã chỉnh sửa (xác minh được trong ứng dụng này trên cùng điện thoại)
+
+DẤU ẢNH THEO Ý BẠN
+• Kiểu: Kính, Cổ điển, Sáng, Đậm, Tối giản; mẫu có bản đồ, gọn hoặc chỉ văn bản
+• Địa chỉ, tọa độ (thập phân, DMS, UTM, MGRS), độ cao, la bàn, tốc độ,
+  plus code, thời tiết (tùy chọn), ghi chú, tên dự án, logo của bạn
+• 21 múi giờ, đồng hồ 12/24 giờ, hệ mét hoặc hệ Anh
+
+CAMERA CHUYÊN NGHIỆP
+• Tối đa 16 MP, chụp chất lượng cao, flash và đèn pin, phơi sáng, mức zoom cài sẵn,
+  lưới, cân bằng, hẹn giờ, chụp liên tiếp, màn trập bằng phím âm lượng
+
+LÀM VIỆC HIỆN TRƯỜNG
+• Dự án và thẻ nhanh (Trước, Sau, Hư hỏng…)
+• Thư viện có tìm kiếm, bộ lọc và bản đồ ảnh của bạn
+• Xuất báo cáo PDF, CSV, KML (Google Earth) hoặc ZIP dự án
+
+Ảnh ở lại trên điện thoại và không cần tài khoản. Internet dùng cho
+ô bản đồ, tra địa chỉ, giờ mạng, thời tiết tùy chọn và cập nhật Play.
+
+Tạo bởi Wiz Labs.

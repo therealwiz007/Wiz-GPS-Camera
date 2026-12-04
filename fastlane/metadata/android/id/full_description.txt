@@ -1,0 +1,29 @@
+Wiz GPS Camera mencap lokasi tepat, alamat, peta, dan waktu pada foto Anda,
+sehingga setiap gambar menjadi bukti di mana dan kapan foto diambil.
+
+BUKTI YANG DAPAT DIPERCAYA
+• GPS baru dan presisi: kamera baru terbuka setelah posisi segar didapat (akurasi ditampilkan)
+• Pemeriksaan waktu jaringan memperingatkan jika jam ponsel salah
+• Deteksi lokasi palsu: tandai foto atau blokir pengambilan
+• Bukti manipulasi: setiap foto tersimpan diberi sidik jari (SHA-256) dan galeri
+  menandai file yang diedit (dapat diverifikasi di aplikasi ini pada ponsel yang sama)
+
+CAP ANDA, GAYA ANDA
+• Gaya: Kaca, Klasik, Terang, Tebal, Minimal; templat dengan peta, ringkas, atau hanya teks
+• Alamat, koordinat (desimal, DMS, UTM, MGRS), ketinggian, kompas, kecepatan,
+  plus code, cuaca (opsional), catatan, nama proyek, logo Anda
+• 21 zona waktu, jam 12/24 jam, metrik atau imperial
+
+KAMERA PRO
+• Hingga 16 MP, hasil berkualitas tinggi, flash dan senter, eksposur, preset zoom,
+  kisi, level, timer, beruntun, rana dengan tombol volume
+
+KERJA LAPANGAN
+• Proyek dan tag cepat (Sebelum, Sesudah, Kerusakan…)
+• Galeri dengan pencarian, filter, dan peta foto Anda
+• Ekspor laporan PDF, CSV, KML (Google Earth), atau ZIP proyek
+
+Foto tetap di ponsel Anda dan tidak perlu akun. Internet dipakai untuk
+ubin peta, pencarian alamat, waktu jaringan, cuaca opsional, dan pembaruan Play.
+
+Dibuat oleh Wiz Labs.

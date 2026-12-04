@@ -1,0 +1,8 @@
+Wiz GPS Camera 4.0.0:
+• Solo geoetiqueta: la ubicación queda en el archivo, sin sello en la imagen
+• Exportación ZIP del proyecto: fotos, índice CSV, mapa KML y PDF
+• Envío rápido a WhatsApp con lugar, coordenadas y enlace al mapa
+• Widget de captura rápida y atajos de la app
+• Bienvenida de 3 páginas, nuevo ícono, Iris con 10 estados de ánimo
+• Sonidos y vibración opcionales (los sonidos vienen apagados)
+Tus fotos, EXIF y registro de pruebas funcionan como antes.

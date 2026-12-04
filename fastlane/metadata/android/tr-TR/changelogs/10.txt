@@ -1,0 +1,8 @@
+Wiz GPS Camera 4.0.0:
+• Yalnızca konum etiketi: konum fotoğraf dosyasında kalır, görüntüde damga olmaz
+• Proje ZIP dışa aktarma: fotoğraflar, CSV dizini, KML haritası ve PDF
+• WhatsApp'a yer, koordinat ve harita bağlantısıyla hızlı paylaşım
+• Ana ekran hızlı çekim widget'ı ve uygulama kısayolları
+• Daha net 3 sayfalık karşılama, yeni simge, 10 ruh halli Iris
+• İsteğe bağlı sesler ve titreşim (sesler varsayılan olarak kapalı)
+Fotoğraflarınız, EXIF ve kanıt defteri eskisi gibi çalışır.
