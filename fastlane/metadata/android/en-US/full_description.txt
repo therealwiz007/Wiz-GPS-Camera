@@ -1,29 +1,20 @@
-Wiz GPS Camera stamps exact location, address, map and time on your photos,
-so every picture is proof of where and when it was taken.
+GPS map camera that stamps location, address, map and timestamp on every photo, with GPS geotag saved in the file.
+
+NEW IN 5.0: a calmer, clearer design with light and dark themes, a new icon and sharper GPS status.
 
 PROOF YOU CAN TRUST
-• Fresh, precise GPS: the camera opens only after a fresh fix (accuracy shown)
-• Network time check warns you if the phone clock is wrong
-• Mock-location detection: flag the photo or block capture
-• Tamper evidence: each saved photo is fingerprinted (SHA-256) and the gallery
-  marks edited files (verifiable in this app on the same phone)
+• Camera opens only after a fresh, precise GPS fix (accuracy shown)
+• Network time check and mock-location detection
+• Tamper evidence: each photo is fingerprinted (SHA-256) and edited files are marked (verifiable in this app on the same phone)
 
 YOUR STAMP, YOUR WAY
-• Styles: Glass, Classic, Light, Bold, Minimal; templates with map, compact or text
-• Address, coordinates (decimal, DMS, UTM, MGRS), altitude, compass, speed,
-  plus code, weather (optional), notes, project name, your logo
-• 21 time zones, 12/24-hour clock, metric or imperial
-
-PRO CAMERA
-• Up to 16 MP, high-quality capture, flash and torch, exposure, zoom presets,
-  grid, level, timer, burst, volume-key shutter
+• Glass, Classic, Light, Bold and Minimal styles; map, compact or text layouts
+• Address, coordinates (decimal, DMS, UTM, MGRS), altitude, compass, speed, plus code, notes, project name, your logo
 
 FIELD WORK
-• Projects and quick tags (Before, After, Damage…)
-• Gallery with search, filters and a map of your photos
-• Export PDF reports, CSV or KML (Google Earth)
+• Projects and quick tags; gallery with search, filters and a map of your photos
+• Export a PDF report, CSV, KML or a Project ZIP; share with a location link
 
-Photos stay on your phone and no account is needed. The internet is used for
-map tiles, address lookup, network time, optional weather and Play updates.
+Photos stay on your phone and no account is needed. The internet is used for map tiles, address lookup, network time, optional weather and Play updates.
 
 Made by Wiz Labs.

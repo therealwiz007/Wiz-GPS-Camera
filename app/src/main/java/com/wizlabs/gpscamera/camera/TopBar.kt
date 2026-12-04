@@ -39,7 +39,7 @@ fun CameraTopBar(
             .fillMaxWidth()
             .height(56.dp)
             .background(GpsGlass, RoundedCornerShape(22.dp))
-            .border(1.dp, GpsLine, RoundedCornerShape(22.dp))
+            .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = .10f), RoundedCornerShape(22.dp))
             .padding(horizontal = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
@@ -47,7 +47,7 @@ fun CameraTopBar(
         GlassPill(
             text = projectName ?: stringResource(R.string.project),
             icon = Icons.Filled.Folder,
-            active = projectName != null,
+            dotColor = if (projectName != null) GpsTeal else null,
             onClick = onProject,
             modifier = Modifier.widthIn(max = 136.dp)
         )

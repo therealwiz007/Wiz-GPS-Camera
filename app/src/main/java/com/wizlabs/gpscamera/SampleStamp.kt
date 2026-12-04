@@ -28,30 +28,22 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-/** A landscape "photo" drawn in code (no bitmap asset), used behind sample stamps. */
+/** The bundled sample site photo (Pexels, see STATUS.md), used behind sample stamps. Cropped to fill. */
 @Composable
 fun SampleScene(modifier: Modifier = Modifier) {
-    Canvas(modifier.fillMaxSize().background(Brush.verticalGradient(listOf(Color(0xFFF7C46C), Color(0xFFD9774A), Color(0xFF4A2632))))) {
-        drawCircle(Color(0x55FFF4C2), radius = size.minDimension * .10f, center = Offset(size.width * .78f, size.height * .22f))
-        val far = Path().apply {
-            moveTo(0f, size.height * .62f); lineTo(size.width * .22f, size.height * .42f); lineTo(size.width * .40f, size.height * .58f)
-            lineTo(size.width * .62f, size.height * .36f); lineTo(size.width, size.height * .60f)
-            lineTo(size.width, size.height); lineTo(0f, size.height); close()
-        }
-        drawPath(far, Color(0xFF8A4448))
-        val near = Path().apply {
-            moveTo(0f, size.height * .78f); lineTo(size.width * .35f, size.height * .64f); lineTo(size.width * .70f, size.height * .76f)
-            lineTo(size.width, size.height * .68f); lineTo(size.width, size.height); lineTo(0f, size.height); close()
-        }
-        drawPath(near, Color(0xFF3A2029))
-    }
+    Image(
+        painterResource(R.drawable.sample_site),
+        contentDescription = null,
+        modifier = modifier.fillMaxSize(),
+        contentScale = ContentScale.Crop
+    )
 }
-
 /** Demo data for onboarding and store art. A made-up public place, not the user's. */
 fun demoStampData(): StampData = StampData(
     lat = 12.97565, lon = 77.60712, accuracyM = 4f, fixAgeS = 2, altitudeM = 913.0, speedKmh = 0f,
@@ -110,8 +102,8 @@ fun StampLayoutPicker(
                 Modifier
                     .weight(1f)
                     .clip(RoundedCornerShape(14.dp))
-                    .border(if (picked) 2.dp else 1.dp, if (picked) GpsTeal else GpsLine, RoundedCornerShape(14.dp))
-                    .background(if (picked) GpsTeal.copy(alpha = .08f) else GpsSurface)
+                    .border(1.dp, if (picked) GpsTeal.copy(alpha = .45f) else GpsLine, RoundedCornerShape(14.dp))
+                    .background(if (picked) GpsTeal.copy(alpha = .12f) else GpsSurface)
                     .selectable(selected = picked, role = androidx.compose.ui.semantics.Role.RadioButton) { tick(); onSelect(template) }
                     .padding(6.dp),
                 horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally
@@ -120,9 +112,9 @@ fun StampLayoutPicker(
                     SampleStampPhoto(corner = 8.dp, settings = settings.copy(template = template), ratio = 4f / 5f)
                     if (template == StampTemplate.NONE) {
                         androidx.compose.material3.Text(
-                            noneBadge, color = GpsOnTeal, fontSize = 9.sp,
+                            noneBadge, color = Color.White, fontSize = 9.sp,
                             modifier = Modifier.align(androidx.compose.ui.Alignment.BottomCenter).padding(bottom = 6.dp)
-                                .clip(RoundedCornerShape(50)).background(GpsTeal).padding(horizontal = 6.dp, vertical = 2.dp)
+                                .clip(RoundedCornerShape(50)).background(Color(0xB30B0F12)).padding(horizontal = 6.dp, vertical = 2.dp)
                         )
                     }
                 }

@@ -1,16 +1,20 @@
-# Screenshot captions (en-US) — frames 1080x1920, real emulator captures in raw/
+﻿# Screenshot captions (en-US), frames 1080x1920, real emulator captures in raw/
 
-| # | Headline (≤32 chars) | Screen (real app capture) | Mascot |
-|---|---|---|---|
-| 1 | Location & time on every photo | Camera with Glass stamp | none |
-| 2 | Exact GPS, fresh fix | GPS gate, fix locked | Iris happy |
-| 3 | Proof photos can't fake | Gallery with verified badges | none |
-| 4 | Stamp styles for every job | Stamp style sheet | none |
-| 5 | Projects for field work | Gallery filtered by project | none (see note) |
-| 6 | Every photo verified | Photo viewer with Verified original badge | none |
-| 7 | Project ZIP in one tap | Project ZIP export done card | Iris proud |
-| 8 | Pro camera controls | Camera with EV slider and 2x zoom | none |
+| # | Headline | Subline | Screen (real app capture) | Mascot |
+|---|---|---|---|---|
+| 1 | GPS map stamp. / On every photo. | Address, map, coordinates and time on every photo | Camera, live stamp over a real site photo | none |
+| 2 | Proof that holds. / Tamper check built in. | Verified originals with a built-in tamper check | Photo viewer, Verified original badge | none |
+| 3 | Fresh GPS fix. / Every shot. | Shoot only once the GPS lock is fresh | GPS gate (Switch on GPS step) | none |
+| 4 | Your stamp. / Your format. | Choose layout, style and what shows on the photo | Stamp style sheet with the real photo | none |
+| 5 | Sorted by site. / Ready to hand over. | Projects keep every site photo in one place | Gallery, project filters, Verified ticks | none |
+| 6 | Every photo. / On the map. | See where each photo was taken, on the map | Photo map, one pin colour per project | none |
+| 7 | One project. / One report. | PDF, CSV, KML or ZIP in one tap | Export menu (done card shows Iris, so the menu is used) | none |
+| 8 | Send with / location link. | Address, coordinates and a map link in one caption | Share with location dialog | none |
 
-Capture setup: debug build on the `wiz35` emulator (API 35), demo-mode status bar (10:00, full battery),
-mock GPS fix 12.97565, 77.60712 via `adb emu geo fix`, projects "Depot 7" and "Site audit" created in the app UI (3 photos each). The emulator's virtual camera scene is a low-resolution wall; the stamp, UI, verification
-badges, map and PDF export are real app output. Frame HTML: `_src/frame.html?n=<1-8>`; feature graphic: `_src/feature.html`.
+Capture setup: debug build on the wiz35 emulator (API 35), mock GPS fix 12.9716, 77.5946 via `adb emu geo fix`.
+Six real Pexels site photos were pushed to the app and run through the production PhotoPipeline by a temporary,
+uncommitted seeding patch, so the stamp, ledger (Verified), projects, map and export are real app output.
+Shot 1 uses a Pexels photo as a viewfinder overlay (the emulator virtual camera cannot be repositioned); the stamp
+and chrome are the live app. The status bar shows the real emulator clock (demo mode not applied).
+Frame HTML: `_src/frame.html?n=<1-8>&l=<locale>`; feature graphic: `_src/feature.html`.
+Localized sets (hi, ar RTL, id, pt-BR, es-419, ru) reuse the English captures with machine-translated headline and subline.

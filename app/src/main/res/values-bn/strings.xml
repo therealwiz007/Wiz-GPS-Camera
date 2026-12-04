@@ -309,4 +309,9 @@
     <string name="delete_project_title">“%1$s” মুছবেন?</string>
     <string name="tz_device">ডিভাইস</string>
     <string name="gate_t_welcome">যে ছবি প্রমাণ করে\nআপনি কোথায় ছিলেন</string>
+    <string name="settings_theme">থিম</string>
+    <string name="theme_system">সিস্টেম</string>
+    <string name="theme_light">হালকা</string>
+    <string name="theme_dark">গাঢ়</string>
+    <string name="widget_title_short">ছবি</string>
 </resources>

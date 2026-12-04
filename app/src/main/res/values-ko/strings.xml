@@ -309,4 +309,9 @@
     <string name="delete_project_title">“%1$s”을(를) 삭제할까요?</string>
     <string name="tz_device">기기</string>
     <string name="gate_t_welcome">어디에 있었는지\n증명하는 사진</string>
+    <string name="settings_theme">테마</string>
+    <string name="theme_system">시스템</string>
+    <string name="theme_light">라이트</string>
+    <string name="theme_dark">다크</string>
+    <string name="widget_title_short">사진</string>
 </resources>

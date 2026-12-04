@@ -313,4 +313,9 @@
     <string name="delete_project_title">“%1$s” हटाएँ?</string>
     <string name="tz_device">डिवाइस</string>
     <string name="gate_t_welcome">वो फ़ोटो जो साबित करें\nआप कहाँ थे</string>
+    <string name="settings_theme">थीम</string>
+    <string name="theme_system">सिस्टम</string>
+    <string name="theme_light">हल्की</string>
+    <string name="theme_dark">गहरी</string>
+    <string name="widget_title_short">फ़ोटो</string>
 </resources>

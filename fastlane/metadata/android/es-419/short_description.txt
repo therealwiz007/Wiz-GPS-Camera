@@ -1,1 +1,1 @@
-Cámara GPS: sella ubicación, dirección, mapa y hora en tus fotos
+Fotos con ubicación, dirección, mapa y hora. Prueba para trabajo en obra.

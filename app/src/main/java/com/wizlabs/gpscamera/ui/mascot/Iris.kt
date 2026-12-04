@@ -51,7 +51,8 @@ fun Iris(
     val show = WizSettings.showMascot
     if (!show && !staticFallback) return
 
-    val art = remember { IrisArt() }
+    val dark = com.wizlabs.gpscamera.LocalGpsColors.current.dark
+    val art = remember(dark) { IrisArt(dark) }
     val target = remember { IrisPose() }
     val prev = remember { IrisPose() }
     val shown = remember { IrisPose() }

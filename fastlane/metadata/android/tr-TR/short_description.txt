@@ -1,1 +1,1 @@
-GPS kamera: fotoğraflara konum, adres, harita ve saat damgası
+Konum, adres, harita ve saat damgalı fotoğraflar. Saha işi için kanıt.

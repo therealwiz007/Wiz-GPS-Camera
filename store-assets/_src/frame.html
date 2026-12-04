@@ -1,14 +1,54 @@
 <!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:Sora;src:url("../../app/src/main/res/font/gps_sora.ttf");font-weight:100 800}
-html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#060B18;font-family:Sora}
-.bg{position:absolute;inset:0;background:radial-gradient(ellipse 70% 38% at 50% 98%,rgba(0,229,199,.38),rgba(0,229,199,0) 70%),radial-gradient(ellipse 80% 40% at 50% 0%,#0D1528,#060B18 70%)}
-h1{position:absolute;top:44px;left:0;right:0;margin:0;text-align:center;color:#EAF2FF;font-weight:700;font-size:68px;line-height:76px;letter-spacing:-1px;padding:0 70px;box-sizing:border-box}
-h1 b{color:#00E5C7;font-weight:700}
-.dev{position:absolute;left:160px;top:230px;width:760px;height:1689px;border-radius:44px 44px 0 0;overflow:hidden;box-shadow:0 0 0 3px #1B2742,0 30px 90px rgba(0,0,0,.6)}
-.dev img{width:760px;height:1689px;display:block}
-</style></head><body><div class="bg"></div><h1 id="h"></h1><div class="dev"><img id="i"></div>
+@font-face{font-family:Plex;src:url("../../app/src/main/res/font/gps_plex_semibold.ttf");font-weight:600}
+@font-face{font-family:Plex;src:url("../../app/src/main/res/font/gps_plex_bold.ttf");font-weight:700}
+html,body{margin:0;width:1080px;height:1920px;overflow:hidden;background:#0B0F12;font-family:Plex,"Segoe UI","Nirmala UI","Segoe UI Historic",sans-serif}
+.cut{position:absolute;left:40px;top:60px;width:1000px;height:410px;--c:64px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:rgba(60,200,176,.35)}
+.cut i{position:absolute;inset:1px;display:block;--c:63px;clip-path:polygon(var(--c) 0,100% 0,100% calc(100% - var(--c)),calc(100% - var(--c)) 100%,0 100%,0 var(--c));background:#0F2A2B}
+.txt{position:absolute;left:100px;right:100px;top:100px}
+h1{margin:0;color:#fff;font-weight:600;font-size:76px;line-height:90px;letter-spacing:-1px}
+p{margin:30px 0 0;color:#9AA6AF;font-size:36px;line-height:46px;font-weight:600}
+.dev{position:absolute;left:330px;top:570px;width:700px;height:1556px;border-radius:64px;box-sizing:border-box;border:12px solid #1A2026;background:#000;overflow:hidden;box-shadow:0 0 0 1px #36414B}
+.dev img{width:100%;height:100%;display:block;object-fit:cover;object-position:top}
+.bar{position:absolute;left:60px;bottom:90px;width:200px;height:12px;background:#3CC8B0}
+body.rtl .txt{text-align:right;direction:rtl}
+body.rtl .dev{left:50px}
+body.rtl .bar{left:auto;right:60px}
+.sb{position:absolute;left:0;right:0;top:0;direction:ltr}.sb .bg2{position:absolute;left:0;right:0;top:0}.sb .tm{position:absolute;left:51px;top:0;color:#fff;font:600 24px/1 "Segoe UI",Roboto,sans-serif;letter-spacing:.3px}.sb .ic{position:absolute;right:46px;display:flex;gap:12px;align-items:center}
+</style></head><body><div class="cut"><i></i></div><div class="txt"><h1 id="h"></h1><p id="s"></p></div><div class="dev"><img id="i"></div><div class="bar"></div>
 <script>
-const H={1:'Location &amp; time on every photo',2:'Exact <b>GPS</b>, fresh fix',3:'Proof photos can’t fake',4:'Stamp styles for every job',5:'Projects for field work',6:'Every photo <b>verified</b>',7:'Project <b>ZIP</b> in one tap',8:'Pro camera controls'};
-const n=new URLSearchParams(location.search).get('n');
-document.getElementById('h').innerHTML=H[n];document.getElementById('i').src='../raw/'+n+'.png';
+const T={
+en:[["GPS map stamp.","On every photo."],["Proof that holds.","Tamper check built in."],["Fresh GPS fix.","Every shot."],["Your stamp.","Your format."],["Sorted by site.","Ready to hand over."],["Every photo.","On the map."],["One project.","One report."],["Send with","location link."]],
+ s:["Address, map, coordinates and time on every photo","Verified originals with a built-in tamper check","Shoot only once the GPS lock is fresh","Choose layout, style and what shows on the photo","Projects keep every site photo in one place","See where each photo was taken, on the map","PDF, CSV, KML or ZIP in one tap","Address, coordinates and a map link in one caption"]};
+const L={
+hi:{h:[["GPS मैप स्टैम्प।","हर फ़ोटो पर।"],["भरोसेमंद सबूत।","छेड़छाड़ जाँच साथ।"],["ताज़ा GPS फ़िक्स।","हर शॉट में।"],["आपका स्टैम्प।","आपका फ़ॉर्मैट।"],["साइट के हिसाब से।","सौंपने को तैयार।"],["हर फ़ोटो।","मैप पर।"],["एक प्रोजेक्ट।","एक रिपोर्ट।"],["लोकेशन लिंक के","साथ भेजें।"]],
+ s:["हर फ़ोटो पर पता, मैप, निर्देशांक और समय","छेड़छाड़ जाँच के साथ सत्यापित मूल फ़ोटो","GPS लॉक ताज़ा होने पर ही शूट करें","लेआउट और स्टाइल चुनें, जो चाहें दिखाएँ","प्रोजेक्ट में हर साइट की फ़ोटो एक जगह","देखें हर फ़ोटो कहाँ ली गई, मैप पर","PDF, CSV, KML या ZIP, एक टैप में","एक कैप्शन में पता, निर्देशांक और मैप लिंक"]},
+ar:{h:[["ختم خريطة GPS","على كل صورة"],["دليل موثوق","وفحص تلاعب مدمج"],["إشارة GPS حديثة","في كل لقطة"],["ختمك","بتنسيقك"],["مرتبة حسب الموقع","جاهزة للتسليم"],["كل صورة","على الخريطة"],["مشروع واحد","تقرير واحد"],["أرسل مع","رابط الموقع"]],
+ s:["العنوان والخريطة والإحداثيات والوقت على كل صورة","نسخ أصلية موثقة مع فحص تلاعب مدمج","صوّر فقط عندما تكون إشارة GPS حديثة","اختر التخطيط والنمط وما يظهر على الصورة","المشاريع تجمع صور كل موقع في مكان واحد","اعرف أين التُقطت كل صورة على الخريطة","PDF أو CSV أو KML أو ZIP بنقرة واحدة","العنوان والإحداثيات ورابط الخريطة في تعليق واحد"]},
+id:{h:[["Stempel peta GPS.","Di setiap foto."],["Bukti yang kuat.","Cek manipulasi bawaan."],["Sinyal GPS segar.","Di setiap jepretan."],["Stempel Anda.","Format Anda."],["Urut per lokasi.","Siap diserahkan."],["Setiap foto.","Ada di peta."],["Satu proyek.","Satu laporan."],["Kirim dengan","tautan lokasi."]],
+ s:["Alamat, peta, koordinat, dan waktu di setiap foto","Foto asli terverifikasi dengan cek manipulasi","Foto hanya saat kunci GPS masih segar","Pilih tata letak, gaya, dan isi stempel","Proyek menyimpan semua foto lokasi di satu tempat","Lihat di peta di mana setiap foto diambil","PDF, CSV, KML, atau ZIP dalam satu ketukan","Alamat, koordinat, dan tautan peta dalam satu teks"]},
+"pt-BR":{h:[["Carimbo de mapa GPS.","Em toda foto."],["Prova que vale.","Verificação embutida."],["Sinal GPS novo.","Em cada foto."],["Seu carimbo.","Seu formato."],["Por obra.","Pronto para entregar."],["Toda foto.","No mapa."],["Um projeto.","Um relatório."],["Envie com","link do local."]],
+ s:["Endereço, mapa, coordenadas e hora em toda foto","Originais verificados com checagem de adulteração","Fotografe só com o sinal GPS atualizado","Escolha layout, estilo e o que aparece na foto","Projetos guardam as fotos da obra em um só lugar","Veja no mapa onde cada foto foi tirada","PDF, CSV, KML ou ZIP em um toque","Endereço, coordenadas e link do mapa em uma legenda"]},
+"es-419":{h:[["Sello de mapa GPS.","En cada foto."],["Prueba que vale.","Verificación integrada."],["GPS recién fijado.","En cada toma."],["Tu sello.","Tu formato."],["Por obra.","Listo para entregar."],["Cada foto.","En el mapa."],["Un proyecto.","Un informe."],["Envía con","enlace de ubicación."]],
+ s:["Dirección, mapa, coordenadas y hora en cada foto","Originales verificados con control de alteración","Toma fotos solo con la señal GPS reciente","Elige diseño, estilo y qué se muestra en la foto","Los proyectos reúnen las fotos de cada obra","Mira en el mapa dónde se tomó cada foto","PDF, CSV, KML o ZIP en un toque","Dirección, coordenadas y enlace al mapa en un texto"]},
+ru:{h:[["Штамп с картой GPS.","На каждом фото."],["Доказательство.","С проверкой."],["Свежий GPS-фикс.","В каждом кадре."],["Ваш штамп.","Ваш формат."],["По объектам.","Готово к сдаче."],["Каждое фото.","На карте."],["Один проект.","Один отчёт."],["Отправляйте со","ссылкой на место."]],
+ s:["Адрес, карта, координаты и время на каждом фото","Оригиналы со встроенной проверкой","Снимайте только при свежем сигнале GPS","Выберите макет, стиль и данные на фото","Проекты хранят все фото объекта в одном месте","Смотрите на карте, где сделано каждое фото","PDF, CSV, KML или ZIP одним касанием","Адрес, координаты и ссылка на карту в подписи"]}};
+const q=new URLSearchParams(location.search),n=+q.get('n'),loc=q.get('l')||'en';
+const d=loc==='en'?{h:T.en,s:T.s}:L[loc];
+if(loc==='ar'){document.body.className='rtl';document.documentElement.lang='ar'}
+document.getElementById('h').innerHTML=d.h[n-1][0]+'<br>'+d.h[n-1][1];
+document.getElementById('s').textContent=d.s[n-1];
+(()=>{const h=document.getElementById('h');let f=76;while(h.scrollWidth>h.clientWidth+1||Array.from(h.childNodes).some(x=>0)){break}const r=document.createRange();const w=()=>Math.max(...[...h.childNodes].filter(x=>x.nodeType==3).map(x=>{r.selectNodeContents(x);return r.getBoundingClientRect().width}));while(w()>880&&f>56){f-=2;h.style.fontSize=f+'px';h.style.lineHeight=(f+14)+'px'}})();document.getElementById('i').src='../raw/'+n+'.png';
+const SB={1:['#000',74],2:['#000',74],3:['#0B0F12',74],4:['#000',53,'#12171B'],5:['#0B0F12',74],6:['#0B0F12',74],7:['#0B0F12',74],8:['#000',74]};
+(()=>{const [bg,h,sheet]=SB[n];const d=document.querySelector('.dev');const s=document.createElement('div');s.className='sb';
+const k=.6259;
+s.innerHTML='<div class="bg2" style="height:'+h+'px;background:'+bg+'"></div>'+(sheet?'<div class="bg2" style="top:'+(30*k)+'px;height:'+(h-30*k)+'px;background:'+sheet+';border-radius:'+(60*k)+'px '+(60*k)+'px 0 0"></div>':'')+
+'<div class="tm" style="top:'+(h*0.36)+'px">10:00</div><div class="ic" style="top:'+(h*0.34)+'px">'+
+'<svg width="20" height="26" viewBox="0 0 20 26" fill="#fff"><path d="M10 1C5.6 1 2.5 4.2 2.5 8.4c0 5.3 7.5 15.6 7.5 15.6s7.5-10.300 7.500-15.600C17.500 4.200 14.400 1 10 1zm0 10.500a3.100 3.100 0 110-6.200 3.100 3.100 0 010 6.200z"/></svg>'+
+'<svg width="30" height="24" viewBox="0 0 30 24" fill="#fff"><path d="M15 21L1.500 7.500a19 19 0 0127 0z"/></svg>'+
+'<svg width="30" height="24" viewBox="0 0 30 24" fill="#fff"><path d="M28 21H4L28 3z"/></svg>'+
+'<svg width="16" height="26" viewBox="0 0 16 26" fill="#fff"><rect x="5" y="0" width="6" height="3" rx="1"/><rect x="1" y="3" width="14" height="22" rx="3"/></svg></div>';
+d.appendChild(s)})();
 </script></body></html>
+
+
+

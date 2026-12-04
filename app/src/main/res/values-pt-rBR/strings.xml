@@ -313,4 +313,9 @@
     <string name="delete_project_title">Excluir “%1$s”?</string>
     <string name="tz_device">Dispositivo</string>
     <string name="gate_t_welcome">Fotos que provam\nonde você esteve</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Claro</string>
+    <string name="theme_dark">Escuro</string>
+    <string name="widget_title_short">Foto</string>
 </resources>

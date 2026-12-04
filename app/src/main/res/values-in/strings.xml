@@ -309,4 +309,9 @@
     <string name="delete_project_title">Hapus “%1$s”?</string>
     <string name="tz_device">Perangkat</string>
     <string name="gate_t_welcome">Foto yang membuktikan\ndi mana kamu berada</string>
+    <string name="settings_theme">Tema</string>
+    <string name="theme_system">Sistem</string>
+    <string name="theme_light">Terang</string>
+    <string name="theme_dark">Gelap</string>
+    <string name="widget_title_short">Foto</string>
 </resources>

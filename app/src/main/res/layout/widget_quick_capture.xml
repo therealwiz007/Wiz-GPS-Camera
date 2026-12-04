@@ -32,17 +32,17 @@
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:text="@string/widget_new_photo"
+            android:text="@string/widget_title_short"
             android:textColor="@color/gps_silver"
             android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textStyle="normal" />
         <TextView
             android:id="@+id/widget_project"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="#8796B5"
+            android:textColor="#9AA6AF"
             android:textSize="11sp" />
     </LinearLayout>
 

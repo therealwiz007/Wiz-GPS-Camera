@@ -67,7 +67,7 @@ fun CameraShutterBar(
     Column(
         modifier
             .fillMaxWidth()
-            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE6060B18), GpsBg)))
+            .background(Brush.verticalGradient(listOf(Color.Transparent, Color(0xE60B0F12), Color(0xFF0B0F12))))
             .navigationBarsPadding()
             .padding(top = 26.dp, bottom = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
@@ -87,7 +87,7 @@ fun CameraShutterBar(
                     .graphicsLayer { scaleX = thumbScale.value; scaleY = thumbScale.value }
                     .clip(RoundedCornerShape(12.dp))
                     .background(GpsSurface)
-                    .border(2.dp, GpsSilver.copy(alpha = .85f), RoundedCornerShape(12.dp))
+                    .border(1.dp, androidx.compose.ui.graphics.Color.White.copy(alpha = .35f), RoundedCornerShape(12.dp))
                     .clickable { tickHaptic(); onGallery() },
                 contentAlignment = Alignment.Center
             ) {

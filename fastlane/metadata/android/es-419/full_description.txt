@@ -1,29 +1,20 @@
-Wiz GPS Camera sella la ubicación exacta, la dirección, el mapa y la hora en tus fotos,
-para que cada imagen sea una prueba de dónde y cuándo se tomó.
+Cámara GPS con mapa que sella ubicación, dirección, mapa y fecha y hora en cada foto, con la geoetiqueta GPS guardada en el archivo.
+
+NUEVO en 5.0: diseño más sereno y claro con temas claro y oscuro, ícono nuevo y estado de GPS más preciso.
 
 PRUEBA EN LA QUE PUEDES CONFIAR
-• GPS reciente y preciso: la cámara se abre solo tras una ubicación fresca (se muestra la precisión)
-• La verificación de hora por red avisa si el reloj del teléfono está mal
-• Detección de ubicación simulada: marca la foto o bloquea la captura
-• Evidencia de alteración: cada foto guardada recibe una huella (SHA-256) y la galería
-  marca los archivos editados (verificable en esta app y en el mismo teléfono)
+• La cámara abre solo con una señal GPS reciente y precisa (se muestra la precisión)
+• Control de hora de red y detección de ubicación falsa
+• Evidencia de alteración: cada foto lleva huella SHA-256 y los archivos editados se marcan
 
 TU SELLO, A TU MANERA
-• Estilos: Cristal, Clásico, Claro, Negrita, Minimalista; plantillas con mapa, compacta o solo texto
-• Dirección, coordenadas (decimal, DMS, UTM, MGRS), altitud, brújula, velocidad,
-  plus code, clima (opcional), notas, nombre del proyecto, tu logotipo
-• 21 zonas horarias, reloj de 12/24 horas, métrico o imperial
-
-CÁMARA PRO
-• Hasta 16 MP, captura de alta calidad, flash y linterna, exposición, zoom predefinido,
-  cuadrícula, nivel, temporizador, ráfaga, obturador con teclas de volumen
+• Estilos Cristal, Clásico, Claro, Negrita y Mínimo; diseños con mapa, compacto o texto
+• Dirección, coordenadas (decimal, DMS, UTM, MGRS), altitud, brújula, velocidad, plus code, notas, nombre del proyecto, tu logo
 
 TRABAJO DE CAMPO
-• Proyectos y etiquetas rápidas (Antes, Después, Daño…)
-• Galería con búsqueda, filtros y un mapa de tus fotos
-• Exporta informes PDF, CSV, KML (Google Earth) o ZIP del proyecto
+• Proyectos y etiquetas rápidas; galería con búsqueda, filtros y mapa de tus fotos
+• Exporta informe PDF, CSV, KML o ZIP del proyecto; comparte con enlace de ubicación
 
-Las fotos se quedan en tu teléfono y no necesitas cuenta. Internet se usa para
-mosaicos de mapa, búsqueda de dirección, hora de red, clima opcional y actualizaciones de Play.
+Las fotos se quedan en tu teléfono y no necesitas cuenta. Internet se usa para mapas, búsqueda de direcciones, hora de red, clima opcional y actualizaciones de Play.
 
-Creado por Wiz Labs.
+Hecho por Wiz Labs.

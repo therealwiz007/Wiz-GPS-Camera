@@ -1,29 +1,20 @@
-O Wiz GPS Camera carimba local exato, endereço, mapa e hora nas suas fotos,
-para que cada imagem seja a prova de onde e quando foi feita.
+Câmera GPS com mapa que carimba local, endereço, mapa e data/hora em cada foto, com a geotag GPS salva no arquivo.
 
-PROVA EM QUE VOCÊ PODE CONFIAR
-• GPS recente e preciso: a câmera só abre após um sinal novo (a precisão é exibida)
-• A checagem de hora pela rede avisa se o relógio do celular estiver errado
-• Detecção de localização simulada: sinalize a foto ou bloqueie a captura
-• Evidência de adulteração: cada foto salva recebe uma impressão digital (SHA-256) e a galeria
-  marca os arquivos editados (verificável neste app, no mesmo celular)
+NOVO no 5.0: visual mais calmo e claro com temas claro e escuro, novo ícone e status de GPS mais preciso.
 
-SEU CARIMBO, DO SEU JEITO
-• Estilos: Vidro, Clássico, Claro, Negrito, Minimalista; modelos com mapa, compacto ou só texto
-• Endereço, coordenadas (decimal, DMS, UTM, MGRS), altitude, bússola, velocidade,
-  plus code, clima (opcional), notas, nome do projeto, seu logotipo
-• 21 fusos horários, relógio de 12/24 horas, métrico ou imperial
+COMPROVAÇÃO CONFIÁVEL
+• A câmera só abre com sinal GPS recente e preciso (precisão exibida)
+• Verificação da hora da rede e detecção de localização falsa
+• Evidência de adulteração: cada foto recebe impressão digital SHA-256 e arquivos editados são marcados
 
-CÂMERA PRO
-• Até 16 MP, captura de alta qualidade, flash e lanterna, exposição, zoom predefinido,
-  grade, nível, temporizador, rajada, obturador pelas teclas de volume
+SEU CARIMBO, SEU JEITO
+• Estilos Vidro, Clássico, Claro, Negrito e Mínimo; layouts com mapa, compacto ou texto
+• Endereço, coordenadas (decimal, DMS, UTM, MGRS), altitude, bússola, velocidade, plus code, notas, nome do projeto, seu logo
 
 TRABALHO DE CAMPO
-• Projetos e tags rápidas (Antes, Depois, Dano…)
-• Galeria com busca, filtros e um mapa das suas fotos
-• Exporte relatórios em PDF, CSV, KML (Google Earth) ou ZIP do projeto
+• Projetos e marcas rápidas; galeria com busca, filtros e mapa das fotos
+• Exporte relatório PDF, CSV, KML ou ZIP do projeto; compartilhe com link do local
 
-As fotos ficam no seu celular e não é preciso conta. A internet é usada para
-blocos de mapa, busca de endereço, hora da rede, clima opcional e atualizações do Play.
+As fotos ficam no seu celular e não é preciso conta. A internet é usada para mapas, busca de endereço, hora da rede, clima opcional e atualizações do Play.
 
 Feito pela Wiz Labs.

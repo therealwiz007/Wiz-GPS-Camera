@@ -313,4 +313,9 @@
     <string name="delete_project_title">„%1$s“ löschen?</string>
     <string name="tz_device">Gerät</string>
     <string name="gate_t_welcome">Fotos, die beweisen,\nwo du warst</string>
+    <string name="settings_theme">Design</string>
+    <string name="theme_system">System</string>
+    <string name="theme_light">Hell</string>
+    <string name="theme_dark">Dunkel</string>
+    <string name="widget_title_short">Foto</string>
 </resources>

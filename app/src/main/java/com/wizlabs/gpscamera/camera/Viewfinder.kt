@@ -162,9 +162,10 @@ internal fun FocusRing(p: Offset) {
             .size(72.dp)
             .scale(appear.value)
     ) {
+        val ring = GpsTeal
         Canvas(Modifier.fillMaxSize()) {
-            drawCircle(GpsTeal, radius = size.minDimension / 2f - 2f, style = Stroke(width = 2.5f * density))
-            drawCircle(GpsTeal, radius = 3f * density)
+            drawCircle(ring, radius = size.minDimension / 2f - 2f, style = Stroke(width = 1.5f * density))
+            drawCircle(ring, radius = 3f * density)
         }
     }
 }
@@ -178,7 +179,7 @@ internal fun CountdownBadge(value: Int, modifier: Modifier = Modifier) {
             .size(132.dp)
             .scale(pop.value)
             .clip(CircleShape)
-            .background(Color(0x99060B18))
+            .background(Color(0x990B0F12))
             .border(2.dp, GpsTeal.copy(alpha = .8f), CircleShape),
         contentAlignment = Alignment.Center
     ) {

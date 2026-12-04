@@ -1,29 +1,20 @@
-Wiz GPS Camera fotoğraflarınıza tam konumu, adresi, haritayı ve saati damgalar,
-böylece her görüntü nerede ve ne zaman çekildiğinin kanıtı olur.
+GPS harita kamerası: her fotoğrafa konum, adres, harita ve zaman damgası ekler, GPS geoetiketini dosyaya kaydeder.
+
+5.0'da YENİ: açık ve koyu temalı daha sakin, net tasarım, yeni simge ve daha net GPS durumu.
 
 GÜVENEBİLECEĞİNİZ KANIT
-• Taze ve hassas GPS: kamera yalnızca yeni bir konum alındıktan sonra açılır (doğruluk gösterilir)
-• Ağ saati denetimi, telefon saati yanlışsa sizi uyarır
-• Sahte konum algılama: fotoğrafı işaretleyin veya çekimi engelleyin
-• Değişiklik kanıtı: kaydedilen her fotoğrafa parmak izi (SHA-256) eklenir ve galeri
-  düzenlenen dosyaları işaretler (aynı telefonda bu uygulamada doğrulanabilir)
+• Kamera yalnızca taze ve hassas GPS konumu alınınca açılır (doğruluk gösterilir)
+• Ağ saati kontrolü ve sahte konum algılama
+• Kurcalama kanıtı: her fotoğrafa SHA-256 parmak izi verilir, düzenlenen dosyalar işaretlenir
 
-DAMGANIZ, TARZINIZ
-• Stiller: Cam, Klasik, Açık, Kalın, Minimal; haritalı, kompakt veya yalnızca metin şablonları
-• Adres, koordinatlar (ondalık, DMS, UTM, MGRS), rakım, pusula, hız,
-  plus code, hava durumu (isteğe bağlı), notlar, proje adı, logonuz
-• 21 saat dilimi, 12/24 saat, metrik veya imparatorluk birimleri
-
-PRO KAMERA
-• 16 MP'ye kadar, yüksek kaliteli çekim, flaş ve fener, pozlama, yakınlaştırma ön ayarları,
-  ızgara, su terazisi, zamanlayıcı, seri çekim, ses tuşuyla deklanşör
+DAMGANIZ, SİZİN TARZINIZ
+• Cam, Klasik, Açık, Kalın ve Minimal stiller; haritalı, kompakt veya metin düzenleri
+• Adres, koordinatlar (ondalık, DMS, UTM, MGRS), yükseklik, pusula, hız, plus code, notlar, proje adı, logonuz
 
 SAHA ÇALIŞMASI
-• Projeler ve hızlı etiketler (Önce, Sonra, Hasar…)
-• Arama, filtre ve fotoğraflarınızın haritasıyla galeri
-• PDF raporları, CSV, KML (Google Earth) veya proje ZIP'i dışa aktarın
+• Projeler ve hızlı etiketler; arama, filtre ve fotoğraf haritalı galeri
+• PDF rapor, CSV, KML veya proje ZIP dışa aktarın; konum bağlantısıyla paylaşın
 
-Fotoğraflar telefonunuzda kalır ve hesap gerekmez. İnternet; harita karoları,
-adres arama, ağ saati, isteğe bağlı hava durumu ve Play güncellemeleri için kullanılır.
+Fotoğraflar telefonunuzda kalır, hesap gerekmez. İnternet harita karoları, adres arama, ağ saati, isteğe bağlı hava durumu ve Play güncellemeleri için kullanılır.
 
-Wiz Labs tarafından yapıldı.
+Wiz Labs yapımı.

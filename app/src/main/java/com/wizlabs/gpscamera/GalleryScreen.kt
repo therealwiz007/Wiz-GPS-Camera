@@ -387,7 +387,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_title), tint = GpsTeal)
                     }
                     IconButton(onClick = { confirmDelete = items.filter { it.id in selected } }) {
-                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete), tint = GpsBad)
+                        Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.delete), tint = GpsError)
                     }
                 }
             }
@@ -426,7 +426,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             }
 
             if (loaded && items.isNotEmpty() && mapMode) {
-                PhotoMap(items, metas) { item -> viewer = items.indexOf(item) }
+                GpsDarkScope { PhotoMap(items, metas, projects) { item -> viewer = items.indexOf(item) } }
             } else if (loaded && allItems.isNotEmpty() && items.isEmpty()) {
                 Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                     Text(stringResource(R.string.no_photos_match), color = GpsMuted, style = MaterialTheme.typography.bodyLarge)
@@ -440,7 +440,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     var idleSec by remember { mutableIntStateOf(0) }
                     LaunchedEffect(Unit) { while (true) { delay(1000); idleSec++ } }
                     val emptyIris = IrisBrain.react(IrisEvent.GalleryEmpty(idleSec))
-                    Box(Modifier.enterRise(0)) { Iris(emptyIris.expression, emptyIris.action, 140.dp, staticFallback = true) }
+                    Box(Modifier.enterRise(0)) { Iris(emptyIris.expression, emptyIris.action, 48.dp, staticFallback = true) }
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.no_photos_yet), color = GpsSilver, style = MaterialTheme.typography.titleLarge, modifier = Modifier.enterRise(1))
                     Spacer(Modifier.height(6.dp))
@@ -451,11 +451,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         textAlign = TextAlign.Center
                     )
                     Spacer(Modifier.height(22.dp))
-                    Button(onClick = onBack, shape = RoundedCornerShape(14.dp)) {
-                        Icon(Icons.Filled.CameraAlt, contentDescription = null, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(8.dp))
-                        Text(stringResource(R.string.take_photo))
-                    }
+                    PrimaryButton(stringResource(R.string.take_photo), onBack, icon = Icons.Filled.CameraAlt)
                 }
             } else {
                 val groups = remember(items) { groupByDay(items, context) }
@@ -514,14 +510,14 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
 
         val start = viewer
         if (start != null && items.isNotEmpty()) {
-            Viewer(
+            GpsDarkScope { Viewer(
                 items = items,
                 startIndex = start.coerceIn(0, items.size - 1),
                 onClose = { viewer = null },
                 onShare = { share(listOf(it)) },
                 onDelete = { confirmDelete = listOf(it) },
                 onInfo = { infoFor = it }
-            )
+            ) }
         }
     }
 
@@ -577,7 +573,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             text = {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     val doneIris = IrisBrain.react(if (kind == Export.Kind.ZIP) IrisEvent.ZipDone else IrisEvent.ExportDone)
-                    Iris(doneIris.expression, doneIris.action, 56.dp)
+                    Iris(doneIris.expression, doneIris.action, 40.dp)
                     Spacer(Modifier.width(14.dp))
                     Column {
                         Text(irisText(doneIris) ?: "", color = GpsSilver, style = MaterialTheme.typography.titleSmall)
@@ -679,7 +675,7 @@ private fun ShareDialog(req: ShareRequest, onDismiss: () -> Unit) {
     )
 }
 
-/** One-time Iris moment in the gallery: first photo, then every 10th (Iris never sits on the camera screen). */
+/** One-time moment in the gallery: first photo, then every 10th (Iris never sits on the camera screen). */
 @Composable
 private fun MomentBanner(state: IrisState) {
     var visible by remember { mutableStateOf(true) }
@@ -695,7 +691,8 @@ private fun MomentBanner(state: IrisState) {
             .padding(horizontal = 12.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Iris(state.expression, state.action, 44.dp)
+        // 5.0.0: a neutral check, not the mascot (no face on the work path).
+        Icon(Icons.Filled.Check, contentDescription = null, tint = GpsSuccess, modifier = Modifier.size(24.dp))
         Spacer(Modifier.width(12.dp))
         Text(irisText(state) ?: "", color = GpsSilver, style = MaterialTheme.typography.titleSmall)
     }
@@ -728,7 +725,7 @@ private fun ExportMenu(expanded: Boolean, onDismiss: () -> Unit, onPick: (Export
 
 /** All photos with a location as pins on a map; tapping a pin opens that photo. */
 @Composable
-private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, onOpen: (PhotoItem) -> Unit) {
+private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, projects: ProjectStore, onOpen: (PhotoItem) -> Unit) {
     val located = items.mapNotNull { item ->
         val m = metas[item.id]
         if (m?.lat != null && m.lon != null) Triple(item, m, GeoPoint(m.lat, m.lon)) else null
@@ -761,7 +758,7 @@ private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, onOpe
                     position = point
                     title = m.note.ifBlank { item.name }
                     snippet = m.address?.replace("\n", " ")
-                    icon = MapPin.drawable(map.context)
+                    icon = MapPin.drawable(map.context, GpsDataHex[(projects.projects.indexOfFirst { it.id == m.projectId }.coerceAtLeast(0)) % GpsDataHex.size])
                     setAnchor(Marker.ANCHOR_CENTER, Marker.ANCHOR_BOTTOM)
                     setOnMarkerClickListener { _, _ ->
                         openRef.value(item)
@@ -809,7 +806,7 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
     }
     val verify = verifyState(item)
     val inset by animateFloatAsState(if (isSelected) 0.88f else 1f, tween(160), label = "cellInset")
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(12.dp)
     Box(
         Modifier
             .aspectRatio(1f)
@@ -838,7 +835,7 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
                     .background(GpsTeal),
                 contentAlignment = Alignment.Center
             ) {
-                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.selected_cd), tint = GpsBg, modifier = Modifier.size(15.dp))
+                Icon(Icons.Filled.Check, contentDescription = stringResource(R.string.selected_cd), tint = GpsOnTeal, modifier = Modifier.size(15.dp))
             }
         }
     }
@@ -847,13 +844,13 @@ private fun PhotoCell(item: PhotoItem, isSelected: Boolean, onClick: () -> Unit,
 @Composable
 private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
-        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited))
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.modified))
+        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsSuccess, stringResource(R.string.verified_original))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsWarning, stringResource(R.string.edited))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsError, stringResource(R.string.modified))
         else -> return
     }
     Box(
-        modifier.size(22.dp).clip(CircleShape).background(Color(0xB3060B18)),
+        modifier.size(22.dp).clip(CircleShape).background(Color(0xB30B0F12)),
         contentAlignment = Alignment.Center
     ) {
         Icon(icon, contentDescription = label, tint = tint, modifier = Modifier.size(15.dp))
@@ -864,15 +861,15 @@ private fun VerifyBadge(result: Integrity.Result?, modifier: Modifier = Modifier
 @Composable
 private fun VerifyChip(result: Integrity.Result?, modifier: Modifier = Modifier) {
     val (icon, tint, label) = when (result) {
-        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsTeal, stringResource(R.string.verified_original))
-        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsAmber, stringResource(R.string.edited_after_capture))
-        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsBad, stringResource(R.string.record_tampered))
+        Integrity.Result.VERIFIED -> Triple(Icons.Filled.Verified, GpsSuccess, stringResource(R.string.verified_original))
+        Integrity.Result.MODIFIED -> Triple(Icons.Filled.Warning, GpsWarning, stringResource(R.string.edited_after_capture))
+        Integrity.Result.LEDGER_TAMPERED -> Triple(Icons.Filled.Warning, GpsError, stringResource(R.string.record_tampered))
         else -> return
     }
     Row(
         modifier
             .clip(RoundedCornerShape(50))
-            .background(Color(0xB3060B18))
+            .background(Color(0xB30B0F12))
             .padding(horizontal = 12.dp, vertical = 7.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -973,7 +970,7 @@ private fun Viewer(
         ) {
             ViewerAction(Icons.Filled.Share, stringResource(R.string.share_generic)) { onShare(current) }
             ViewerAction(Icons.Filled.Info, stringResource(R.string.details)) { onInfo(current) }
-            ViewerAction(Icons.Filled.Delete, stringResource(R.string.delete), tint = GpsBad) { onDelete(current) }
+            ViewerAction(Icons.Filled.Delete, stringResource(R.string.delete), tint = GpsError) { onDelete(current) }
         }
     }
 }
@@ -1024,7 +1021,7 @@ private fun InfoDialog(item: PhotoItem, s: AppSettings, projects: ProjectStore, 
                         Text(Geo.format(meta.lat, meta.lon, s.coordFormat))
                         meta.accuracyM?.let { Text(stringResource(R.string.accuracy_fmt, Geo.distance(it.toDouble(), s.units))) }
                     }
-                    if (meta.mock) Text(stringResource(R.string.mock_detected), color = GpsAmber)
+                    if (meta.mock) Text(stringResource(R.string.mock_detected), color = GpsWarning)
                     if (meta.note.isNotBlank()) Text(stringResource(R.string.note_fmt, meta.note))
                 } else if (record != null) {
                     Text(stringResource(R.string.photo_id_fmt, record.id))

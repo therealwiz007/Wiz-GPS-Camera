@@ -1,6 +1,6 @@
 <resources>
-    <color name="gps_bg">#060B18</color>
-    <color name="gps_surface">#0D1528</color>
-    <color name="gps_teal">#00E5C7</color>
-    <color name="gps_silver">#EAF2FF</color>
+    <color name="gps_bg">#0B0F12</color>
+    <color name="gps_surface">#12171B</color>
+    <color name="gps_teal">#3CC8B0</color>
+    <color name="gps_silver">#E9EEF1</color>
 </resources>

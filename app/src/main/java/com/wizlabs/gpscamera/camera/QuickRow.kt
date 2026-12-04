@@ -158,13 +158,18 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** Colour that summarises GPS health: teal = fresh, amber = ageing / searching, red = off / stale / mock. */
+@Composable
 internal fun gpsColor(fix: GpsFix?, hasLocation: Boolean): Color = when {
-    !hasLocation -> GpsBad
-    fix == null -> GpsAmber
-    fix.isMock -> GpsBad
-    fix.ageSeconds() <= 10 -> GpsGood
-    fix.ageSeconds() <= 60 -> GpsAmber
-    else -> GpsBad
+    !hasLocation -> GpsError
+    fix == null -> GpsWarning
+    fix.isMock -> GpsError
+    fix.ageSeconds() > 60 -> GpsError
+    fix.ageSeconds() > 10 -> GpsWarning
+    // By accuracy (5.0.0): <= 10 m success, <= 30 m warning, else error. Always shown with text.
+    fix.accuracyM == null -> GpsWarning
+    fix.accuracyM <= 10f -> GpsSuccess
+    fix.accuracyM <= 30f -> GpsWarning
+    else -> GpsError
 }
 
 internal fun zoomLabel(z: Float): String =
@@ -275,7 +280,7 @@ internal fun ZoomPresets(camera: Camera?, zoomRatio: Float, onSelect: (Float) ->
                     label,
                     color = if (active) GpsTeal else Color.White,
                     fontSize = if (active) 13.sp else 12.sp,
-                    fontWeight = FontWeight.Bold
+                    fontWeight = FontWeight.SemiBold
                 )
             }
         }

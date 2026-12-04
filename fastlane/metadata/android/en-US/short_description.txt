@@ -1,1 +1,1 @@
-GPS map camera: stamp location, address, map & time on photos as proof
+Geotag photos with location, address, map & time stamp. Proof for site work.

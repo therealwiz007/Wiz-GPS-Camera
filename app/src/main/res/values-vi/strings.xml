@@ -309,4 +309,9 @@
     <string name="delete_project_title">Xóa “%1$s”?</string>
     <string name="tz_device">Thiết bị</string>
     <string name="gate_t_welcome">Ảnh chứng minh\nbạn đã ở đâu</string>
+    <string name="settings_theme">Giao diện</string>
+    <string name="theme_system">Hệ thống</string>
+    <string name="theme_light">Sáng</string>
+    <string name="theme_dark">Tối</string>
+    <string name="widget_title_short">Ảnh</string>
 </resources>
