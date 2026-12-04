@@ -1,4 +1,43 @@
-# STATUS — Wiz GPS Camera 3.0.0 (9) — branch `redesign/wiz-gps-camera-v3.0.0`
+# STATUS — Wiz GPS Camera 4.0.0 (10) — branch `redesign/wiz-gps-camera-v4.0.0`
+
+## Results
+- Baseline (main b7ead1a, offline): FAILED to resolve `material-icons-extended:1.7.8` (not in the offline cache). Fixed first by replacing it with an in-app line icon set (`ui/Icons.kt`), as PLAN §4 requires. Last 3.0.0 results were 56 tests.
+- Final: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease` **PASS**, **74 tests, 0 failures** (AdGate 4, AdsSetup 6, Contrast 3, FeelPolicy 4, IrisBrain 11, IrisLife 4, IrisLines 1, Geo 11, ShareCaption 3, ZipIndex 4, ReviewPolicy 11, UpdatePolicy 12).
+- Release APK (unsigned): **4,569,951 bytes (4.36 MiB)**.
+- `Integrity.kt` and `PhotoPipeline.kt`: `git diff b7ead1a` empty. `StampRenderer.draw`: only the early return for `StampTemplate.NONE`. Enums append-last (`NONE`, `Action.WOBBLE/DIZZY`, `Kind.ZIP`). Settings keys unchanged. No `material-icons-extended`, no ad SDK.
+
+## What changed (screen briefs)
+- Camera: unchanged layout; "GPS in file" pill for Geotag only; WizFeel shutter sound/haptic; update card sits above the shutter bar and is hidden while capturing.
+- Gallery: ZIP export with progress and cancel, low-storage dialog, WhatsApp-first share dialog, moment banner (first photo, every 10th), Iris empty state, teal pin map markers.
+- Settings: 6 groups (Capture, Stamp, Location & time, Projects & export, Feel, About); Sounds (OFF), Vibration (ON), Shutter sound, Show Iris, Rate row; stamp layout picker with live previews.
+- Onboarding: 3 pages (sample photo, layout choice incl. Geotag only, permission explainer), Skip on every page.
+- Widget + shortcuts: `QuickCaptureWidget`, `res/xml/shortcuts.xml` (New photo, Export project).
+
+## Decisions
+1. Update card on the camera sits 176 dp above the bottom and is hidden while busy (`GpsUi.busy`).
+2. Iris is never on the camera, so first-photo and 10-photo moments show as a gallery banner.
+3. ZIP `report.pdf` only up to 40 photos (`ZIP_PDF_MAX`); the ZIP is streamed.
+4. The shutter sound plays when the user's "Shutter sound" option is ON even if Sounds is OFF; silent mode still wins.
+5. Gate "searching" = THINKING face; SEARCHING face is the LOCKING step (accuracy <= 30 m).
+6. New launcher icon: pin with aperture head (concept A of 3 in `store-assets/icon-concepts/v4/`).
+7. Sound kit: 18 clips in `res/raw/sfx_*.ogg` (89.8 KB) built with `wiz-labs-handoff/sound-kit` (commit 80507c4 there, local only, not pushed). Preset copy in `store-assets/sound/gpscamera.json`.
+8. wiz-update master v1.1 (bottom card) replaced the 1.0 popup; Play review gates via `askForReview`.
+9. Ads: `widget`, `share`, `zip_export` added as no-ad screens. `AdsSetup.ENABLED=false`.
+
+## NOT DONE (reason)
+- NOT DONE: localisation in 16 locales. Only `values/strings.xml` (English) exists for the new strings; the ~350 older hard-coded UI literals were not extracted and no `values-*` folders, MT marks, `localeFilters` or RTL pass were produced. Reason: out of budget for this run.
+- NOT DONE: `hi` hand-written strings (part of the above).
+- NOT DONE: fastlane changelog `10.txt` for other locales (the repo only has `en-US`; added `en-US/changelogs/10.txt`).
+- NOT DONE: new store art: 8 real screenshots, feature graphic, localised shot sets, `CAPTIONS.md`, `LISTING_COUNTS.md`, `ASO_NOTES.md`, 16 listings. The 3.0.0 art in `store-assets/` is still the old look (only `icon.svg` and `icon-512.png` were regenerated).
+- NOT DONE: updated Iris SVG/PNG and the emotion sheet in `store-assets/mascot/`.
+- NOT DONE: `StampTemplateTest` (NONE draws blank; golden hash for FULL/COMPACT/TEXT_ONLY) and `LocaleFiltersTest`.
+- NOT TESTED: all emulator checks (gate, capture per template, EXIF GPS incl. Geotag only, Verified badge, ZIP of 20 photos, WhatsApp share and fallback, widget add and tap, onboarding, Settings defaults, fake update card, review, RTL, font scale, reduce motion, upgrade from 3.0.0), cold start, idle CPU, 10 s screen recording. Only unit tests and the release build ran.
+- NOT TESTED: sounds were not auditioned by ear; haptics, Iris animation and the widget layout were not seen on a device.
+- NOT DONE: baseline profile entries for the new screens; light theme (as in 3.0.0).
+
+---
+
+# Previous: STATUS — Wiz GPS Camera 3.0.0 (9) — branch `redesign/wiz-gps-camera-v3.0.0`
 
 ## Drift from the handoff (found 2026-11-26)
 - HEAD `0334f28` on `main`, only `.DS_Store` and `.gitignore` modified (left untouched, not committed). As planned.
