@@ -501,7 +501,7 @@ fun SettingsScreen(
                 border = BorderStroke(1.dp, GpsLine),
                 modifier = Modifier.align(Alignment.CenterHorizontally)
             ) {
-                Icon(Icons.Filled.School, contentDescription = null, tint = GpsTeal, modifier = Modifier.size(18.dp))
+                Icon(Icons.Filled.School, contentDescription = null, tint = GpsMuted, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(stringResource(R.string.show_intro_again), color = GpsSilver)
             }
@@ -513,6 +513,9 @@ fun SettingsScreen(
             AdSlot("settings")
             SettingsCard {
                 Row(Modifier.fillMaxWidth().padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    // Iris lives on About (48 dp), never on a work screen.
+                    com.wizlabs.gpscamera.ui.mascot.Iris(com.wizlabs.gpscamera.engine.Expression.NEUTRAL, com.wizlabs.gpscamera.engine.Action.STILL, 48.dp)
+                    Spacer(Modifier.width(14.dp))
                     Column(Modifier.weight(1f)) {
                         // Wordmark (PLAN 6): "Wiz" bold + product word, white, no accent colour.
                         Text(

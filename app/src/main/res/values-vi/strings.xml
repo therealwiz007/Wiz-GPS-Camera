@@ -313,4 +313,5 @@
     <string name="theme_system">Hệ thống</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
+    <string name="widget_title_short">Ảnh</string>
 </resources>
