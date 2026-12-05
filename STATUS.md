@@ -49,6 +49,7 @@ Frames: 8 x 1080x1920 (`store-assets/screenshots/1-8.png`), localized sets for h
 9. Shot 3 is the gate "Switch on GPS" step (the LOCKED state lasts 380 ms and could not be captured).
 10. All non-English listing and screenshot text is machine translated.
 12. Store frames: the capture's status-bar strip (real clock, VPN/shield icons, recording pill) is covered in store-assets/_src/frame.html by a drawn bar (10:00, location, wifi, signal, full battery, no notification icons). App pixels below the strip are untouched; raw captures are unchanged.
+13. Shot 1 viewfinder photo is the Taj Mahal front view across the reflecting pool, Pexels photo 30834906 (https://www.pexels.com/photo/majestic-view-of-taj-mahal-with-reflection-in-agra-30834906/), Pexels licence: free to use, commercial use allowed, no attribution required (no close-up faces, no logos). Cropped to 3:4 and shown as the viewfinder overlay by a temporary uncommitted patch (removed). Emulator fix set to 78.0421 E, 27.1751 N, so the live stamp reads Agra, Uttar Pradesh, India (SAROLI ROAD, Tajganj). The stamp time is network-synced (05:47 AM) and could not be made daytime; the gallery thumbnail in the shot is an earlier seeded photo (unreadable at that size).
 11. Fixed in QA: status-bar icons stayed white on light screens after leaving the camera; `GpsDarkScope` now restores the outer theme's bar appearance on dispose.
 
 ## Emulator tally (wiz35, API 35, debug build; evidence `store-assets/qa/2026-12-05/`, `store-assets/raw/`)
