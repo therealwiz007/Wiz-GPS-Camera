@@ -67,6 +67,9 @@ Frames: 8 x 1080x1920 (`store-assets/screenshots/1-8.png`), localized sets for h
 PASS: camera dark; gate (step 2); stamp sheet; gallery dark; gallery light; viewer + Verified; map with project pins; export menu; ZIP export done card; share caption; settings light (after fix); settings dark at font scale 2.0; Arabic locale launch; quick-capture widget text.
 NOT TESTED: gate LOCKED state; en-XA pseudo-locale; reduce motion; idle CPU; fake update card (`--ei wiz_fake_update 99`); upgrade 4.0.0 -> 5.0.0 with photos still Verified; 10 s Iris screenrecord; sounds/haptics by ear.
 
+Store listing (2026-12-05): landmark screenshots 1..8 and feature graphic uploaded to en-US; localized sets uploaded to hi-IN, ar, id, pt-BR, es-419, ru-RU; all saved as draft.
+Sent for review: 8 changes (Publishing overview: "Changes in review", quick checks running). Details in `store-assets/localized/UPLOADED.md`.
+
 ## NOT DONE
 - NOT DONE: real scene (live virtual-scene camera) for shot 1, reason: emulator virtual camera cannot be repositioned and shows only the checkerboard room.
 - NOT DONE: in-locale in-app captures; localized sets reuse the English captures with translated headline and subline (machine translated).
