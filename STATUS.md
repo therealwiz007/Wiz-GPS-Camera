@@ -80,3 +80,7 @@ Sent for review: 8 changes (Publishing overview: "Changes in review", quick chec
 - NOT DONE: 4.0.0 -> 5.0.0 upgrade test, idle CPU, reduce motion, en-XA, fake update card (see NOT TESTED).
 - NOT DONE: RTL mirroring of the camera top bar (existing behaviour, not part of this release).
 - NOT DONE: signed release APK (CI signs with secrets).
+
+## 5.0.1 (12) hotfix
+- Stamp map blank: osmdroid `load()` reset the user agent (OSM blocks default), now set after load + app-private tile cache; shutter waits up to 1.5 s for tiles; live stamp keeps last good map snapshot. Not yet verified on a device.
+- Root cause found on emulator: CameraScreen `DisposableEffect(mapView)` called `onDetach()` as soon as the map view was assigned, killing osmdroid tile provider. Fixed (dispose only on leaving) + UA after load() + setDestroyMode(false). Verified: live stamp and saved JPEG show real tiles.

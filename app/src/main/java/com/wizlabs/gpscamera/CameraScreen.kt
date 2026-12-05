@@ -171,9 +171,20 @@ private fun snapshotMap(view: MapView?, reuse: Bitmap?): Bitmap? {
     if (view == null || view.width <= 0 || view.height <= 0) return null
     val bmp = if (reuse != null && !reuse.isRecycled && reuse.width == view.width && reuse.height == view.height) reuse
     else Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
-    bmp.eraseColor(0xFF233D49.toInt())
+    bmp.eraseColor(MAP_BLANK)
     view.draw(android.graphics.Canvas(bmp))
     return bmp
+}
+
+private const val MAP_BLANK = 0xFF233D49.toInt()
+
+/** True when the snapshot holds real map tiles (a few sampled pixels differ from the blank fill). */
+internal fun mapHasTiles(bmp: Bitmap?): Boolean {
+    if (bmp == null || bmp.isRecycled) return false
+    for (i in 1..4) for (j in 1..4) {
+        if (bmp.getPixel(bmp.width * i / 5, bmp.height * j / 5) != MAP_BLANK) return true
+    }
+    return false
 }
 
 /** Thumbnail of the newest photo this app saved, or null when there is none. */
@@ -413,11 +424,13 @@ fun CameraScreen(
         onDispose { listener.disable() }
     }
 
-    DisposableEffect(mapView) {
-        val view = mapView
+    // Release the map only when the screen really leaves. Keying this on mapView detached the tile
+    // provider as soon as the view was assigned, so tiles never loaded (the blank stamp map).
+    val mapViewRef = rememberUpdatedState(mapView)
+    DisposableEffect(Unit) {
         onDispose {
-            view?.onPause()
-            view?.onDetach()
+            mapViewRef.value?.onPause()
+            mapViewRef.value?.onDetach()
         }
     }
 
@@ -461,7 +474,15 @@ fun CameraScreen(
                         s, fix, location.address, location.addressCached, location.weather,
                         sensors.headingDeg, location.declination, newPhotoId(), project?.name ?: ""
                     )
-                    val mapCopy = snapshotMap(mapView, null)
+                    var mapCopy = snapshotMap(mapView, null)
+                    // Tiles still loading: give them up to 1.5 s, then fall back to the stamp's grid placeholder.
+                    var waited = 0
+                    while (!mapHasTiles(mapCopy) && waited < 1500 && mapView != null && location.fix != null) {
+                        mapView?.invalidate()
+                        delay(150); waited += 150
+                        mapCopy = snapshotMap(mapView, null)
+                    }
+                    if (!mapHasTiles(mapCopy)) mapCopy = null
                     feel.shutter(s.shutterSound)
                     captureKey++
                     launch {
@@ -511,6 +532,8 @@ fun CameraScreen(
             modifier = Modifier.size(200.dp),
             factory = { ctx ->
                 MapView(ctx).apply {
+                    // A window detach (screen swap, recomposition) must not destroy the tile provider for good.
+                    setDestroyMode(false)
                     setTileSource(TileSourceFactory.MAPNIK)
                     setMultiTouchControls(false)
                     controller.setZoom(17.0)
@@ -595,16 +618,23 @@ fun CameraScreen(
                         )
                         var index = 0
                         var mapBuffer: Bitmap? = null
+                        var lastGoodMap: Bitmap? = null
                         while (true) {
                             val data = buildStampData(
                                 settings, location.fix, location.address, location.addressCached,
                                 location.weather, sensors.headingDeg, location.declination, "WGC-LIVE",
                                 projects.byId(settings.projectId)?.name ?: ""
                             )
-                            mapBuffer = snapshotMap(mapView, mapBuffer)
+                            // Draw into a scratch bitmap; only a snapshot with real tiles replaces the last good one.
+                            val fresh = snapshotMap(mapView, mapBuffer)
+                            if (fresh != null && mapHasTiles(fresh)) {
+                                val old = lastGoodMap
+                                lastGoodMap = fresh
+                                mapBuffer = old
+                            } else mapBuffer = fresh
                             val target = buffers[index]
                             index = 1 - index
-                            val mapForDraw = mapBuffer
+                            val mapForDraw = lastGoodMap
                             withContext(Dispatchers.Default) {
                                 target.eraseColor(0)
                                 StampRenderer.draw(android.graphics.Canvas(target), target.width, target.height, data, settings, mapForDraw, logo)

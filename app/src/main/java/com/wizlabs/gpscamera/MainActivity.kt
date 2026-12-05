@@ -73,8 +73,13 @@ class MainActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
-        Configuration.getInstance().userAgentValue = packageName
+        // load() resets the user agent from prefs, so set ours AFTER it (OSM blocks the default agent).
         Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
+        Configuration.getInstance().apply {
+            userAgentValue = "WizGPSCamera/${BuildConfig.VERSION_NAME} ($packageName)"
+            osmdroidBasePath = java.io.File(cacheDir, "osmdroid")
+            osmdroidTileCache = java.io.File(cacheDir, "osmdroid/tiles")
+        }
         TimeSync.init(applicationContext)
         WizSettings.load(this)
         val f = WizFeel(this) { window.decorView }
