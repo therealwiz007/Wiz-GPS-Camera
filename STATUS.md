@@ -84,3 +84,9 @@ Sent for review: 8 changes (Publishing overview: "Changes in review", quick chec
 ## 5.0.1 (12) hotfix
 - Stamp map blank: osmdroid `load()` reset the user agent (OSM blocks default), now set after load + app-private tile cache; shutter waits up to 1.5 s for tiles; live stamp keeps last good map snapshot. Not yet verified on a device.
 - Root cause found on emulator: CameraScreen `DisposableEffect(mapView)` called `onDetach()` as soon as the map view was assigned, killing osmdroid tile provider. Fixed (dispose only on leaving) + UA after load() + setDestroyMode(false). Verified: live stamp and saved JPEG show real tiles.
+
+## Haiku release run 5.0.1 (12)
+- 2026-12-05: CI run 47548488464 success for d2aebfb; AAB dist/ci/Wiz GPS Camera (5.0.1) AAB/Wiz GPS Camera (5.0.1).aab; signer CN=Wiz Labs; versionCode 12.
+- Track: Production (5.0.0 (11) live 100% at 178 countries, released Dec 5 5:13 AM). Hotfix goes to Production at 20% staged (AUTOPILOT).
+- Status: creating Production release "12 (5.0.1)" in Play Console; not yet sent for review.
+- 2026-12-05: Production release "12 (5.0.1)" created: AAB uploaded (5558 KB), notes 15/15 locales, rollout 20% staged, country all targeted. Clicking Save (ready to send), then send for review from Publishing overview.
