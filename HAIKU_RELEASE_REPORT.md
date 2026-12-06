@@ -1,45 +1,32 @@
-# Haiku release report: Wiz GPS Map Camera 5.0.1 (12)
+# Haiku release report: Wiz GPS Camera 5.1.0 (13)
 
-Date: 2026-12-05. Fix-only hotfix. Source commit d2aebfb (main), already pushed. No store art or listing changes.
+Status: **BLOCKED before Production.** Not live, not in review.
 
-## Release facts
-- App: Wiz GPS Map Camera: Timestamp (com.wizlabs.gpscamera), Play app id 4974976863500707040
-- Version: 5.0.1 (versionCode 12). Previous Play: 5.0.0 (11), live on Production at 100% (178 countries, released Dec 5 5:13 AM)
-- Track: Production (same track as 5.0.0)
-- Release name: "12 (5.0.1)"
-- Release notes: en-US "Fixed the stamp map sometimes showing blank.", set for 15 of 15 locales (from fastlane changelogs/12.txt)
-- Rollout: 20% staged, all targeted countries (AUTOPILOT limit). Not raised.
+## Build
+- Commits on main: 7eeb700 (pre-publish check), c431d87 (release), d21494a (icon). Pushed to origin/main (b297bd7..7eeb700).
+- CI: run 47606827073 "Wiz GPS Camera - Production APK and AAB", success.
+- AAB: `dist/ci/Wiz GPS Camera (5.1.0) AAB/Wiz GPS Camera (5.1.0).aab` (5,692,288 bytes), SHA-256 7997359f5653c03c4bff67e369cbec3023e5db19575000308cfbcfe02030af07.
+- Signer: X.509 CN=Wiz Labs (jarsigner verified). Not debug-signed.
+- Manifest (aapt2): com.wizlabs.gpscamera, versionCode 13, versionName 5.1.0, minSdk 29, targetSdk 36.
+- Tests (from the gate, 7eeb700): 89/89 pass.
 
-## Build and signing
-- CI: "Wiz GPS Camera - Production APK and AAB", run 47548488464, success for d2aebfb. Job "Build Signed Production APK and AAB" success.
-- AAB: dist/ci/Wiz GPS Camera (5.0.1) AAB/Wiz GPS Camera (5.0.1).aab (5,691,209 bytes, under 10 MB, no split upload)
-- Signer: CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN (keytool)
-- versionCode: 12 (read from base/manifest/AndroidManifest.xml in the AAB, protobuf value)
-- Diff vs 4c63215: STATUS.md, app/build.gradle.kts, CameraScreen.kt, MainActivity.kt, 15 changelogs/12.txt. AndroidManifest.xml untouched. targetSdk 36, minSdk 29.
+## Play Console (com.wizlabs.gpscamera, app name in Play: "Wiz GPS Map Camera: Timestamp")
+- Store tags: Camera, Maps & navigation, Photography, Tools (verified in the earlier session, unchanged).
+- Default listing (en-US): 512 icon replaced with the new pin + lens icon (Dec 6 file; old reticle Dec 5 removed). Feature graphic replaced with the new 1024x500 (old removed). Saved as draft.
+- Translated listings (15): all show the Dec 6 icon and feature graphic, inherited from default. None has its own stale graphics.
+- Phone screenshots (8): checked as a contact sheet. No reticle icon visible (a red map pin only). Left unchanged.
+- Production release 13 (5.1.0): **not created.** "Create new release" is disabled because release 12 (5.0.1) is an active 20 % staged rollout on Production. Completing or halting that rollout was not in the authorised steps, so it was not done.
 
-## Track status
-- Production release "12 (5.0.1)" saved, then "Submit 1 change for review" with confirmation "Send 1 change for review?", then "Send changes for review". Publishing overview now shows it under "Changes in review": "12 (5.0.1) Start staged rollout at 20%".
-- Not yet approved. Google review status not seen beyond "in review".
+## What is needed to finish
+1. User decision on release 12 (5.0.1): complete its rollout or halt it.
+2. Then: Production > Create new release > upload the CI AAB > name "13 (5.1.0)" > notes "New app icon: a pin with a camera lens on a map." (en-US, same text for other locales) > rollout 100 % (not staged) > Next > Save > send for review, then check the send count.
+3. Check review status and the live icon on 2026-12-08.
 
-## Checklist (PRE_PUBLISH_CHECKLIST.md, fix-only lines)
-- Step 1 (repo/version): PASS. versionCode 12 > 11, versionName 5.0.1, applicationId correct, targetSdk 36, minSdk 29 not lowered, changelogs in all 15 locales.
-- Step 2 (build/signing): PASS for CI signing and versionCode (above). Local tests and assembleDebug were verified by Opus (per brief), not re-run here. Release R8 build: built by CI, smoke test NOT TESTED (no device or emulator run in this session).
-- Step 4 (gates): NOT TESTED in this run (no new measurements). Opus verified the map fix on the wiz35 emulator.
-- Step 5 (visual, screen craft): N/A: fix only, no UI change beyond the stamp map.
-- Step 6 (words and localisation): N/A: no new strings (fix only, changelog text only).
-- Step 8 (store art): N/A: no art change (listing rule).
-- Step 9 (growth and listing): N/A: no listing change.
-- Step 11 (testing): PARTIAL. Unit tests and assemble passed per Opus; offline fallback, release build smoke, gallery map NOT TESTED.
-- Step 12 (Play Console): PASS for release creation, notes for 15 locales, 20% rollout, Save, Submit with count "1 change". Release warnings: one WARNING only, "native code, no debug symbols uploaded" (non-blocking). Pre-launch report NOT READ in this run. Edge-to-edge warning: not present in the release page messages.
-- Step 13 (after release): pending. Rollout due date below.
+## Files
+- store-assets/PRE_PUBLISH_CHECK.md (steps 2, 8 PASS; step 12 BLOCKED)
+- wiz-labs-handoff WIZAPPS_PUBLISHED.md, commit c202a2f (pushed)
+- Local AAB: dist/ci/Wiz GPS Camera (5.1.0) AAB/
 
-## Issues and findings
-- Production 5.0.0 (11) shows "Live" in the dashboard, but WIZAPPS_PUBLISHED.md says "Production 100% (in review)". Opus should check that entry. This run did not change 5.0.0.
-- Release notes box: the form uses a tagged format (<en-US>...</en-US>, <ar>...), the field was filled for all 15 locales with the same English line (the changelog files are English-only).
-- Release page: the previous release's app bundle (11 (5.0.0)) is listed as "Not included" in the new release, which is expected: only 12 (5.0.1) is in the release.
-- Hard stops: none hit. No password or 2-step code typed. No key mismatch.
-
-## Production status and rollout due date
-- Production: 20% staged, awaiting Google review (sent 2026-12-05).
-- Once approved and clean: raise to 100% after 3 days if vitals show no new crash/ANR spike. Due date: 3 days after the Google approval date (approval not yet seen). Write the due date into WIZAPPS_PUBLISHED.md after approval.
-- PUBLISHED entry update: not done in this run (lives in wiz-labs-handoff, Opus to update).
+## Not done
+- Play Production release and review submission.
+- Device checks (NOT TESTED: launcher icon on real phone, light/dark/themed).
