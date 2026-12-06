@@ -8,6 +8,9 @@ Wiz Labs Android GPS camera starter project.
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
 
+## 5.1.0 (13) icon + tags
+New launcher/store icon (pin with aperture lens on a folded map, teal tile). Play store tags set to Camera, Maps & navigation, Photography, Tools.
+
 ## New in 5.0.0 - Survey Graphite design overhaul
 
 - **Survey Graphite** identity: graphite neutrals, one calm accent (`#3CC8B0` dark / `#0B7A69` light), IBM Plex Sans SemiBold + Bold (OFL), Roboto Mono for data; the neon teal and Sora are gone
