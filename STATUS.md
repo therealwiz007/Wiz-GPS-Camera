@@ -90,3 +90,9 @@ Sent for review: 8 changes (Publishing overview: "Changes in review", quick chec
 - Track: Production (5.0.0 (11) live 100% at 178 countries, released Dec 5 5:13 AM). Hotfix goes to Production at 20% staged (AUTOPILOT).
 - Status: creating Production release "12 (5.0.1)" in Play Console; not yet sent for review.
 - 2026-12-05: Production release "12 (5.0.1)" created: AAB uploaded (5558 KB), notes 15/15 locales, rollout 20% staged, country all targeted. Clicking Save (ready to send), then send for review from Publishing overview.
+
+## KPIs
+
+| Date | Installs (dashboard) | Install base | Crash rate | ANR rate | Avg rating | Source / gaps |
+|---|---|---|---|---|---|---|
+| 2026-12-06 | n/a | n/a | n/a | n/a | n/a | Play dashboard showed no values (5.1.0 (13) in review). Not read: other KPIs |
