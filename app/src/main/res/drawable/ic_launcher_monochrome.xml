@@ -1,9 +1,9 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- Themed icon: same reticle, single colour. -->
-    <path android:fillColor="#00000000" android:pathData="M35.8,54 a18.2,18.2 0 1,0 36.4,0 a18.2,18.2 0 1,0 -36.4,0z" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="3.6" android:pathData="M34.1,54 a19.9,19.9 0 1,0 39.8,0 a19.9,19.9 0 1,0 -39.8,0z" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60.6,54 L62.5,68.72 M57.3,59.72 L45.5,68.72 M50.7,59.72 L37,54 M47.4,54 L45.5,39.28 M50.7,48.28 L62.5,39.28 M57.3,48.28 L71,54" />
-    <path android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M78.5,54 L85,54 M54,78.5 L54,85 M29.5,54 L23,54 M54,29.5 L54,23" />
-    <path android:fillColor="#FFFFFF" android:pathData="M50.4,54 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0z" />
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.93" android:scaleY="0.93">
+    <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="M24,56 L54,68 L54,88 L24,76Z M84,56 L54,68 L54,88 L84,76Z" />
+    <path android:fillColor="#FFFFFF" android:fillType="evenOdd" android:pathData="M54,80 C48,72 32,60 32,44 A22,22 0 0 1 76,44 C76,60 60,72 54,80Z M41.9,44 a12.1,12.1 0 1,0 24.2,0 a12.1,12.1 0 1,0 -24.2,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M48.00,44.00 a6.00,6.00 0 1,0 12.00,0 a6.00,6.00 0 1,0 -12.00,0z" />
+    <path android:strokeColor="#FFFFFF" android:strokeWidth="1.30" android:strokeLineCap="round" android:pathData="M58.00,44.00 L55.88,54.64 M56.00,47.46 L45.73,50.94 M52.00,47.46 L43.85,40.31 M50.00,44.00 L52.12,33.36 M52.00,40.54 L62.27,37.06 M56.00,40.54 L64.15,47.69" />
+    </group>
 </vector>

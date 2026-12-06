@@ -1,9 +1,22 @@
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:aapt="http://schemas.android.com/apk/res-auto"
     android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
-    <!-- 5.0.0 Survey reticle: silver lens ring, 6-blade aperture, N/E/S/W ticks, one accent dot. Matte, text-free. -->
-    <path android:fillColor="#0B0F12" android:pathData="M35.8,54 a18.2,18.2 0 1,0 36.4,0 a18.2,18.2 0 1,0 -36.4,0z" />
-    <path android:strokeColor="#D5DDE2" android:strokeWidth="3.6" android:pathData="M34.1,54 a19.9,19.9 0 1,0 39.8,0 a19.9,19.9 0 1,0 -39.8,0z" />
-    <path android:strokeColor="#B3C2CB" android:strokeWidth="2.4" android:strokeLineCap="round" android:pathData="M60.6,54 L62.5,68.72 M57.3,59.72 L45.5,68.72 M50.7,59.72 L37,54 M47.4,54 L45.5,39.28 M50.7,48.28 L62.5,39.28 M57.3,48.28 L71,54" />
-    <path android:strokeColor="#D5DDE2" android:strokeWidth="3" android:strokeLineCap="round" android:pathData="M78.5,54 L85,54 M54,78.5 L54,85 M29.5,54 L23,54 M54,29.5 L54,23" />
-    <path android:fillColor="#3CC8B0" android:pathData="M50.4,54 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0z" />
+    <!-- 5.1.0 Pin with aperture lens over folded map on teal tile. Text-free. -->
+    <group android:pivotX="54" android:pivotY="54" android:scaleX="0.93" android:scaleY="0.93">
+    <path android:fillColor="#FFFFFF" android:strokeColor="#FFFFFF" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="M24,56 L54,68 L54,88 L24,76Z" />
+    <path android:fillColor="#CDEBE6" android:strokeColor="#CDEBE6" android:strokeWidth="3" android:strokeLineJoin="round" android:pathData="M84,56 L54,68 L54,88 L84,76Z" />
+    <path android:pathData="M54,80 C48,72 32,60 32,44 A22,22 0 0 1 76,44 C76,60 60,72 54,80Z">
+        <aapt:attr name="android:fillColor">
+            <gradient android:type="linear" android:startX="44" android:startY="22" android:endX="64" android:endY="80">
+                <item android:offset="0" android:color="#FFA03F" />
+                <item android:offset="1" android:color="#F0501A" />
+            </gradient>
+        </aapt:attr>
+    </path>
+    <path android:fillColor="#C23F0C" android:pathData="M39.92,44.00 a14.08,14.08 0 1,0 28.16,0 a14.08,14.08 0 1,0 -28.16,0z" />
+    <path android:fillColor="#12406A" android:pathData="M42.12,44.00 a11.88,11.88 0 1,0 23.76,0 a11.88,11.88 0 1,0 -23.76,0z" />
+    <path android:strokeColor="#3F86C4" android:strokeWidth="1.43" android:strokeLineCap="round" android:pathData="M58.40,44.00 L56.06,55.70 M56.20,47.81 L44.90,51.64 M51.80,47.81 L42.84,39.94 M49.60,44.00 L51.94,32.30 M51.80,40.19 L63.10,36.36 M56.20,40.19 L65.16,48.06" />
+    <path android:fillColor="#061C33" android:pathData="M50.04,44.00 a3.96,3.96 0 1,0 7.92,0 a3.96,3.96 0 1,0 -7.92,0z" />
+    <path android:fillColor="#F7DDBF" android:pathData="M51.69,42.90 a1.21,1.21 0 1,0 2.42,0 a1.21,1.21 0 1,0 -2.42,0z" />
+    </group>
 </vector>
