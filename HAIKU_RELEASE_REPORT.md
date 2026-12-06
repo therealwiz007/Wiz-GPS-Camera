@@ -1,6 +1,6 @@
 # Haiku release report: Wiz GPS Camera 5.1.0 (13)
 
-Status: **BLOCKED before Production.** Not live, not in review.
+Status: **BLOCKED before Production.** Not live, not in review. Update (later in session): the user chose to complete 5.0.1 to 100 % first. The Update rollout (100 %) click was denied by the permission classifier; the dialog was cancelled and 5.0.1 is still at 20 %. Release 13 was not created and nothing was sent for review.
 
 ## Build
 - Commits on main: 7eeb700 (pre-publish check), c431d87 (release), d21494a (icon). Pushed to origin/main (b297bd7..7eeb700).
@@ -18,7 +18,7 @@ Status: **BLOCKED before Production.** Not live, not in review.
 - Production release 13 (5.1.0): **not created.** "Create new release" is disabled because release 12 (5.0.1) is an active 20 % staged rollout on Production. Completing or halting that rollout was not in the authorised steps, so it was not done.
 
 ## What is needed to finish
-1. User decision on release 12 (5.0.1): complete its rollout or halt it.
+1. Complete release 12 (5.0.1) rollout to 100 % (Manage rollout > Update rollout > 100). This step was denied by the permission classifier; it needs explicit permission or a manual action in Play Console.
 2. Then: Production > Create new release > upload the CI AAB > name "13 (5.1.0)" > notes "New app icon: a pin with a camera lens on a map." (en-US, same text for other locales) > rollout 100 % (not staged) > Next > Save > send for review, then check the send count.
 3. Check review status and the live icon on 2026-12-08.
 
