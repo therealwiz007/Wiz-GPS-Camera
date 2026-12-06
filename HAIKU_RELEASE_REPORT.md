@@ -1,6 +1,8 @@
 # Haiku release report: Wiz GPS Camera 5.1.0 (13)
 
-Status: **BLOCKED before Production.** Not live, not in review. Update (later in session): the user chose to complete 5.0.1 to 100 % first. The Update rollout (100 %) click was denied by the permission classifier; the dialog was cancelled and 5.0.1 is still at 20 %. Release 13 was not created and nothing was sent for review.
+Status (latest): **SENT FOR REVIEW, 2026-12-06.** Production 13 (5.1.0) at 100 %, "Start full rollout", in Play review (Publishing overview: Changes in review, 1 change). Not live yet. 5.0.1 (12) was completed to 100 % by Opus on the user's instruction.
+
+Earlier status: BLOCKED before Production (superseded by the entry above). Update (later in session): the user chose to complete 5.0.1 to 100 % first. The Update rollout (100 %) click was denied by the permission classifier; the dialog was cancelled and 5.0.1 is still at 20 %. Release 13 was not created and nothing was sent for review.
 
 ## Build
 - Commits on main: 7eeb700 (pre-publish check), c431d87 (release), d21494a (icon). Pushed to origin/main (b297bd7..7eeb700).
