@@ -1,20 +1,47 @@
-GPS map camera that stamps location, address, map and timestamp on every photo, with GPS geotag saved in the file.
+Date time stamp camera and GPS map camera for site work. Geotag photos with address, location, map and timestamp, then turn them into a site report.
 
-NEW IN 5.0: a calmer, clearer design with light and dark themes, a new icon and sharper GPS status.
+Why use it
+• Every photo gets a timestamp with date and time, plus the address, GPS coordinates and a small map
+• The geotag is saved in the photo file, so gallery and map apps can place the picture
+• Made for site reports, survey photos, inspections, deliveries and field notes
 
-PROOF YOU CAN TRUST
-• Camera opens only after a fresh, precise GPS fix (accuracy shown)
+How it works
+1. Allow precise location and switch GPS on.
+2. The camera opens once a fresh GPS fix arrives, with the accuracy shown.
+3. Take the photo. The stamp and the geotag are saved with it.
+4. Sort photos into projects, then export a report.
+
+Proof you can trust
+• Fresh, precise GPS fix required before the camera opens
 • Network time check and mock-location detection
 • Tamper evidence: each photo is fingerprinted (SHA-256) and edited files are marked (verifiable in this app on the same phone)
 
-YOUR STAMP, YOUR WAY
+Your stamp, your way
 • Glass, Classic, Light, Bold and Minimal styles; map, compact or text layouts
 • Address, coordinates (decimal, DMS, UTM, MGRS), altitude, compass, speed, plus code, notes, project name, your logo
+• Choose the date format, 12 or 24-hour clock and time zone
 
-FIELD WORK
-• Projects and quick tags; gallery with search, filters and a map of your photos
-• Export a PDF report, CSV, KML or a Project ZIP; share with a location link
+Field work and survey photos
+• Projects and quick tags such as Before and After
+• Gallery with search, filters and a map of your photos
+• Export a PDF report, CSV, KML or a Project ZIP; share a photo with a location link
 
+Questions
+How do I add a timestamp for site reports?
+Pick a project, take your photos, then export a PDF report with the address, coordinates, accuracy and time of each photo.
+
+Can I geotag a photo with a map?
+Yes. Choose the map layout and the map, address and time are stamped on the photo, and the GPS geotag is saved in the file.
+
+Can I put UTM or MGRS coordinates on a survey photo?
+Yes. In Settings pick decimal, DMS, UTM or MGRS.
+
+Can I change the date and time stamp?
+Yes. Set the date format, the 12 or 24-hour clock and the time zone.
+
+Privacy
 Photos stay on your phone and no account is needed. The internet is used for map tiles, address lookup, network time, optional weather and Play updates.
+
+More from Wiz Labs: Wiz Reels Tracker & Counter, PDF Master: Scanner & Sign PDF.
 
 Made by Wiz Labs.
