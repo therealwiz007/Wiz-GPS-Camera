@@ -314,4 +314,33 @@
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
     <string name="widget_title_short">写真</string>
+    <string name="kind_report">現場レポート (PDF)</string>
+    <string name="report_title">現場レポート</string>
+    <string name="report_date_time">日付と時刻</string>
+    <string name="report_address">住所</string>
+    <string name="report_coordinates">座標</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">天気</string>
+    <string name="report_photo_id">写真ID</string>
+    <string name="report_warning">警告</string>
+    <string name="report_integrity">整合性</string>
+    <string name="report_mock">模擬ロケーションを検出</string>
+    <string name="report_verified">未編集のオリジナル</string>
+    <string name="report_modified">撮影後にファイルが変更されました</string>
+    <string name="report_ledger_failed">整合性の記録が検証に失敗しました</string>
+    <string name="report_prepared_by">作成者</string>
+    <string name="report_generated">作成</string>
+    <string name="report_page_of">%1$d / %2$d ページ</string>
+    <string name="report_map_caption">地図 © OpenStreetMap contributors</string>
+    <string name="report_options_title">現場レポート</string>
+    <string name="report_layout_label">1ページあたりの写真</string>
+    <string name="report_one_per_page">1ページに1枚</string>
+    <string name="report_two_per_page">1ページに2枚</string>
+    <string name="report_prepared_by_hint">作成者（任意）</string>
+    <string name="report_create">レポートを作成</string>
+    <string name="report_progress">%1$d / %2$d ページ</string>
+    <string name="report_too_many">最初の%1$d枚のみ含まれます。</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">未編集のオリジナル: %d</item>
+    </plurals>
 </resources>

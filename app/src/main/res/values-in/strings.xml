@@ -314,4 +314,33 @@
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="widget_title_short">Foto</string>
+    <string name="kind_report">Laporan lokasi (PDF)</string>
+    <string name="report_title">Laporan lokasi</string>
+    <string name="report_date_time">Tanggal dan waktu</string>
+    <string name="report_address">Alamat</string>
+    <string name="report_coordinates">Koordinat</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Cuaca</string>
+    <string name="report_photo_id">ID foto</string>
+    <string name="report_warning">Peringatan</string>
+    <string name="report_integrity">Integritas</string>
+    <string name="report_mock">Lokasi palsu terdeteksi</string>
+    <string name="report_verified">Asli, tidak diubah</string>
+    <string name="report_modified">File diubah setelah pengambilan</string>
+    <string name="report_ledger_failed">Catatan integritas gagal diperiksa</string>
+    <string name="report_prepared_by">Disiapkan oleh</string>
+    <string name="report_generated">Dibuat</string>
+    <string name="report_page_of">Halaman %1$d dari %2$d</string>
+    <string name="report_map_caption">Peta © OpenStreetMap contributors</string>
+    <string name="report_options_title">Laporan lokasi</string>
+    <string name="report_layout_label">Foto per halaman</string>
+    <string name="report_one_per_page">1 per halaman</string>
+    <string name="report_two_per_page">2 per halaman</string>
+    <string name="report_prepared_by_hint">Disiapkan oleh (opsional)</string>
+    <string name="report_create">Buat laporan</string>
+    <string name="report_progress">Halaman %1$d dari %2$d</string>
+    <string name="report_too_many">Hanya %1$d foto pertama yang disertakan.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">Asli tidak diubah: %d</item>
+    </plurals>
 </resources>

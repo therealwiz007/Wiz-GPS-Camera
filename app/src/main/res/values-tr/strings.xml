@@ -318,4 +318,33 @@
     <string name="theme_light">Açık</string>
     <string name="theme_dark">Koyu</string>
     <string name="widget_title_short">Fotoğraf</string>
+    <string name="kind_report">Saha raporu (PDF)</string>
+    <string name="report_title">Saha raporu</string>
+    <string name="report_date_time">Tarih ve saat</string>
+    <string name="report_address">Adres</string>
+    <string name="report_coordinates">Koordinatlar</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Hava durumu</string>
+    <string name="report_photo_id">Fotoğraf kimliği</string>
+    <string name="report_warning">Uyarı</string>
+    <string name="report_integrity">Bütünlük</string>
+    <string name="report_mock">Sahte konum algılandı</string>
+    <string name="report_verified">Değiştirilmemiş orijinal</string>
+    <string name="report_modified">Dosya çekimden sonra değiştirildi</string>
+    <string name="report_ledger_failed">Bütünlük kaydı doğrulanamadı</string>
+    <string name="report_prepared_by">Hazırlayan</string>
+    <string name="report_generated">Oluşturuldu</string>
+    <string name="report_page_of">Sayfa %1$d / %2$d</string>
+    <string name="report_map_caption">Harita © OpenStreetMap contributors</string>
+    <string name="report_options_title">Saha raporu</string>
+    <string name="report_layout_label">Sayfa başına fotoğraf</string>
+    <string name="report_one_per_page">Sayfada 1</string>
+    <string name="report_two_per_page">Sayfada 2</string>
+    <string name="report_prepared_by_hint">Hazırlayan (isteğe bağlı)</string>
+    <string name="report_create">Rapor oluştur</string>
+    <string name="report_progress">Sayfa %1$d / %2$d</string>
+    <string name="report_too_many">Yalnızca ilk %1$d fotoğraf dahil edilir.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">Değiştirilmemiş orijinal: %d</item>
+    </plurals>
 </resources>

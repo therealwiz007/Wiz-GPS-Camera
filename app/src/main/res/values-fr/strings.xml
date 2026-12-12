@@ -318,4 +318,33 @@
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="widget_title_short">Photo</string>
+    <string name="kind_report">Rapport de chantier (PDF)</string>
+    <string name="report_title">Rapport de chantier</string>
+    <string name="report_date_time">Date et heure</string>
+    <string name="report_address">Adresse</string>
+    <string name="report_coordinates">Coordonnées</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Météo</string>
+    <string name="report_photo_id">ID de la photo</string>
+    <string name="report_warning">Avertissement</string>
+    <string name="report_integrity">Intégrité</string>
+    <string name="report_mock">Position simulée détectée</string>
+    <string name="report_verified">Original non modifié</string>
+    <string name="report_modified">Le fichier a été modifié après la prise de vue</string>
+    <string name="report_ledger_failed">Le registre d\'intégrité a échoué à la vérification</string>
+    <string name="report_prepared_by">Préparé par</string>
+    <string name="report_generated">Créé</string>
+    <string name="report_page_of">Page %1$d sur %2$d</string>
+    <string name="report_map_caption">Carte © OpenStreetMap contributors</string>
+    <string name="report_options_title">Rapport de chantier</string>
+    <string name="report_layout_label">Photos par page</string>
+    <string name="report_one_per_page">1 par page</string>
+    <string name="report_two_per_page">2 par page</string>
+    <string name="report_prepared_by_hint">Préparé par (facultatif)</string>
+    <string name="report_create">Créer le rapport</string>
+    <string name="report_progress">Page %1$d sur %2$d</string>
+    <string name="report_too_many">Seules les %1$d premières photos sont incluses.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">Originaux non modifiés : %d</item>
+    </plurals>
 </resources>

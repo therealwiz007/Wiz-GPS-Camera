@@ -318,4 +318,33 @@
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="widget_title_short">Foto</string>
+    <string name="kind_report">Baustellenbericht (PDF)</string>
+    <string name="report_title">Baustellenbericht</string>
+    <string name="report_date_time">Datum und Uhrzeit</string>
+    <string name="report_address">Adresse</string>
+    <string name="report_coordinates">Koordinaten</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Wetter</string>
+    <string name="report_photo_id">Foto-ID</string>
+    <string name="report_warning">Warnung</string>
+    <string name="report_integrity">Integrität</string>
+    <string name="report_mock">Gefälschter Standort erkannt</string>
+    <string name="report_verified">Unveränderte Originaldatei</string>
+    <string name="report_modified">Datei wurde nach der Aufnahme geändert</string>
+    <string name="report_ledger_failed">Integritätsprotokoll hat die Prüfung nicht bestanden</string>
+    <string name="report_prepared_by">Erstellt von</string>
+    <string name="report_generated">Erstellt</string>
+    <string name="report_page_of">Seite %1$d von %2$d</string>
+    <string name="report_map_caption">Karte © OpenStreetMap contributors</string>
+    <string name="report_options_title">Baustellenbericht</string>
+    <string name="report_layout_label">Fotos pro Seite</string>
+    <string name="report_one_per_page">1 pro Seite</string>
+    <string name="report_two_per_page">2 pro Seite</string>
+    <string name="report_prepared_by_hint">Erstellt von (optional)</string>
+    <string name="report_create">Bericht erstellen</string>
+    <string name="report_progress">Seite %1$d von %2$d</string>
+    <string name="report_too_many">Nur die ersten %1$d Fotos sind enthalten.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">Unveränderte Originale: %d</item>
+    </plurals>
 </resources>

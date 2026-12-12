@@ -314,4 +314,33 @@
     <string name="theme_light">สว่าง</string>
     <string name="theme_dark">มืด</string>
     <string name="widget_title_short">ภาพ</string>
+    <string name="kind_report">รายงานหน้างาน (PDF)</string>
+    <string name="report_title">รายงานหน้างาน</string>
+    <string name="report_date_time">วันที่และเวลา</string>
+    <string name="report_address">ที่อยู่</string>
+    <string name="report_coordinates">พิกัด</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">สภาพอากาศ</string>
+    <string name="report_photo_id">รหัสภาพ</string>
+    <string name="report_warning">คำเตือน</string>
+    <string name="report_integrity">ความสมบูรณ์</string>
+    <string name="report_mock">ตรวจพบตำแหน่งปลอม</string>
+    <string name="report_verified">ต้นฉบับที่ไม่ถูกแก้ไข</string>
+    <string name="report_modified">ไฟล์ถูกแก้ไขหลังถ่ายภาพ</string>
+    <string name="report_ledger_failed">บันทึกความสมบูรณ์ไม่ผ่านการตรวจสอบ</string>
+    <string name="report_prepared_by">จัดทำโดย</string>
+    <string name="report_generated">สร้างเมื่อ</string>
+    <string name="report_page_of">หน้า %1$d จาก %2$d</string>
+    <string name="report_map_caption">แผนที่ © OpenStreetMap contributors</string>
+    <string name="report_options_title">รายงานหน้างาน</string>
+    <string name="report_layout_label">ภาพต่อหน้า</string>
+    <string name="report_one_per_page">1 ภาพต่อหน้า</string>
+    <string name="report_two_per_page">2 ภาพต่อหน้า</string>
+    <string name="report_prepared_by_hint">จัดทำโดย (ไม่บังคับ)</string>
+    <string name="report_create">สร้างรายงาน</string>
+    <string name="report_progress">หน้า %1$d จาก %2$d</string>
+    <string name="report_too_many">รวมเฉพาะ %1$d ภาพแรก</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">ต้นฉบับที่ไม่ถูกแก้ไข: %d</item>
+    </plurals>
 </resources>

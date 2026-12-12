@@ -29,7 +29,9 @@ object Export {
         CSV(R.string.kind_csv, "csv", "text/csv"),
         KML(R.string.kind_kml, "kml", "application/vnd.google-earth.kml+xml"),
         /** 4.0.0, appended last: originals as stored + index.csv + photos.kml (+ report.pdf up to [ZIP_PDF_MAX] photos). */
-        ZIP(R.string.kind_zip, "zip", "application/zip")
+        ZIP(R.string.kind_zip, "zip", "application/zip"),
+        /** 5.2.0, appended last: the streamed site report ([SiteReport]): cover page, 1 or 2 photos per page, up to [ReportLayout.MAX_PHOTOS]. */
+        REPORT(R.string.kind_report, "pdf", "application/pdf")
     }
 
     /** report.pdf is only added to a ZIP up to this many photos (the PDF is built page by page in memory). */
@@ -57,12 +59,16 @@ object Export {
         context: Context, kind: Kind, title: String, entries: List<Entry>, s: AppSettings,
         onProgress: (done: Int, total: Int) -> Unit = { _, _ -> },
         cancelled: () -> Boolean = { false },
-        info: (ZipInfo) -> Unit = {}
+        info: (ZipInfo) -> Unit = {},
+        report: ReportOptions = ReportOptions(s.reportPerPage, s.preparedBy)
     ): Pair<Uri, String> {
         val stamp = SimpleDateFormat("yyyyMMdd_HHmm", Locale.US).format(Date())
         val safeTitle = ProjectStore.folderName(title).replace(' ', '_')
-        val name = if (kind == Kind.ZIP) "${safeTitle}_${SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())}.zip"
-        else "WizGPS_${safeTitle}_$stamp.${kind.ext}"
+        val name = when (kind) {
+            Kind.ZIP -> "${safeTitle}_${SimpleDateFormat("yyyyMMdd", Locale.US).format(Date())}.zip"
+            Kind.REPORT -> "SiteReport_${safeTitle}_$stamp.pdf"
+            else -> "WizGPS_${safeTitle}_$stamp.${kind.ext}"
+        }
         if (kind == Kind.ZIP) checkStorage(entries)
         val values = ContentValues().apply {
             put(MediaStore.Downloads.DISPLAY_NAME, name)
@@ -80,6 +86,7 @@ object Export {
                     Kind.CSV -> out.write(csv(entries, s).toByteArray(Charsets.UTF_8))
                     Kind.KML -> out.write(kml(title, entries).toByteArray(Charsets.UTF_8))
                     Kind.ZIP -> info(zip(context, out, title, entries, s, onProgress, cancelled))
+                    Kind.REPORT -> SiteReport.write(context, out, title, entries, s, report, onProgress, cancelled)
                 }
             } ?: throw IllegalStateException("Could not write $name")
             values.clear()

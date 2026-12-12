@@ -314,4 +314,33 @@
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
     <string name="widget_title_short">Ảnh</string>
+    <string name="kind_report">Báo cáo công trường (PDF)</string>
+    <string name="report_title">Báo cáo công trường</string>
+    <string name="report_date_time">Ngày và giờ</string>
+    <string name="report_address">Địa chỉ</string>
+    <string name="report_coordinates">Tọa độ</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Thời tiết</string>
+    <string name="report_photo_id">Mã ảnh</string>
+    <string name="report_warning">Cảnh báo</string>
+    <string name="report_integrity">Tính toàn vẹn</string>
+    <string name="report_mock">Phát hiện vị trí giả</string>
+    <string name="report_verified">Bản gốc chưa chỉnh sửa</string>
+    <string name="report_modified">Tệp đã bị thay đổi sau khi chụp</string>
+    <string name="report_ledger_failed">Bản ghi toàn vẹn không qua kiểm tra</string>
+    <string name="report_prepared_by">Người lập</string>
+    <string name="report_generated">Tạo lúc</string>
+    <string name="report_page_of">Trang %1$d / %2$d</string>
+    <string name="report_map_caption">Bản đồ © OpenStreetMap contributors</string>
+    <string name="report_options_title">Báo cáo công trường</string>
+    <string name="report_layout_label">Ảnh mỗi trang</string>
+    <string name="report_one_per_page">1 mỗi trang</string>
+    <string name="report_two_per_page">2 mỗi trang</string>
+    <string name="report_prepared_by_hint">Người lập (không bắt buộc)</string>
+    <string name="report_create">Tạo báo cáo</string>
+    <string name="report_progress">Trang %1$d / %2$d</string>
+    <string name="report_too_many">Chỉ gồm %1$d ảnh đầu tiên.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">Bản gốc chưa chỉnh sửa: %d</item>
+    </plurals>
 </resources>

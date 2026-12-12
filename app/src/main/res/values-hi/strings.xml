@@ -318,4 +318,33 @@
     <string name="theme_light">हल्की</string>
     <string name="theme_dark">गहरी</string>
     <string name="widget_title_short">फ़ोटो</string>
+    <string name="kind_report">साइट रिपोर्ट (PDF)</string>
+    <string name="report_title">साइट रिपोर्ट</string>
+    <string name="report_date_time">तारीख और समय</string>
+    <string name="report_address">पता</string>
+    <string name="report_coordinates">निर्देशांक</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">मौसम</string>
+    <string name="report_photo_id">फ़ोटो आईडी</string>
+    <string name="report_warning">चेतावनी</string>
+    <string name="report_integrity">अखंडता</string>
+    <string name="report_mock">नकली लोकेशन मिली</string>
+    <string name="report_verified">बिना बदलाव की मूल फ़ाइल</string>
+    <string name="report_modified">कैप्चर के बाद फ़ाइल बदली गई</string>
+    <string name="report_ledger_failed">अखंडता रिकॉर्ड की जाँच विफल रही</string>
+    <string name="report_prepared_by">तैयार करने वाले</string>
+    <string name="report_generated">बनाया गया</string>
+    <string name="report_page_of">पृष्ठ %1$d / %2$d</string>
+    <string name="report_map_caption">मानचित्र © OpenStreetMap contributors</string>
+    <string name="report_options_title">साइट रिपोर्ट</string>
+    <string name="report_layout_label">प्रति पृष्ठ फ़ोटो</string>
+    <string name="report_one_per_page">प्रति पृष्ठ 1</string>
+    <string name="report_two_per_page">प्रति पृष्ठ 2</string>
+    <string name="report_prepared_by_hint">तैयार करने वाले (वैकल्पिक)</string>
+    <string name="report_create">रिपोर्ट बनाएँ</string>
+    <string name="report_progress">पृष्ठ %1$d / %2$d</string>
+    <string name="report_too_many">केवल पहली %1$d फ़ोटो शामिल हैं।</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">बिना बदलाव की मूल फ़ाइलें: %d</item>
+    </plurals>
 </resources>

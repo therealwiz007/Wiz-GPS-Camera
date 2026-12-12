@@ -314,4 +314,33 @@
     <string name="theme_light">فاتح</string>
     <string name="theme_dark">داكن</string>
     <string name="widget_title_short">صورة</string>
+    <string name="kind_report">تقرير الموقع (PDF)</string>
+    <string name="report_title">تقرير الموقع</string>
+    <string name="report_date_time">التاريخ والوقت</string>
+    <string name="report_address">العنوان</string>
+    <string name="report_coordinates">الإحداثيات</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">الطقس</string>
+    <string name="report_photo_id">معرّف الصورة</string>
+    <string name="report_warning">تحذير</string>
+    <string name="report_integrity">السلامة</string>
+    <string name="report_mock">تم اكتشاف موقع وهمي</string>
+    <string name="report_verified">الأصل دون تعديل</string>
+    <string name="report_modified">تم تغيير الملف بعد الالتقاط</string>
+    <string name="report_ledger_failed">فشل سجل السلامة في الفحص</string>
+    <string name="report_prepared_by">أعدّه</string>
+    <string name="report_generated">أُنشئ</string>
+    <string name="report_page_of">صفحة %1$d من %2$d</string>
+    <string name="report_map_caption">الخريطة © OpenStreetMap contributors</string>
+    <string name="report_options_title">تقرير الموقع</string>
+    <string name="report_layout_label">الصور في كل صفحة</string>
+    <string name="report_one_per_page">1 في كل صفحة</string>
+    <string name="report_two_per_page">2 في كل صفحة</string>
+    <string name="report_prepared_by_hint">أعدّه (اختياري)</string>
+    <string name="report_create">إنشاء التقرير</string>
+    <string name="report_progress">صفحة %1$d من %2$d</string>
+    <string name="report_too_many">يتم تضمين أول %1$d صورة فقط.</string>
+    <plurals name="report_verified_count">
+        <item quantity="other">أصول دون تعديل: %d</item>
+    </plurals>
 </resources>
