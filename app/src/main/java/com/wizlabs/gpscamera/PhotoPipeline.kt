@@ -78,9 +78,13 @@ object PhotoPipeline {
         val exif = ExifInterface(raw.absolutePath)
         val rotation = exif.rotationDegrees
         val flipped = exif.isFlipped
-        val opts = BitmapFactory.Options().apply {
+        // The saved photo is always decoded at full resolution (inSampleSize = 1 on purpose: no quality loss).
+        // A bounds pass first only guards the heap: the sample size rises above 1 only when the capture plus its
+        // rotated copy could not fit in memory at all (then a smaller photo is better than a crash).
+        val bounds = ImageUtil.options(bounds = true)
+        BitmapFactory.decodeFile(raw.absolutePath, bounds)
+        val opts = ImageUtil.options(DecodeSpec.captureSample(bounds.outWidth, bounds.outHeight, Runtime.getRuntime().maxMemory())).apply {
             inMutable = true
-            inPreferredConfig = Bitmap.Config.ARGB_8888
         }
         var bmp = BitmapFactory.decodeFile(raw.absolutePath, opts)
             ?: throw IllegalStateException("Could not decode the captured photo")

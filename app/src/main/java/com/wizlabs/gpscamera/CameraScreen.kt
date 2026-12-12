@@ -254,7 +254,7 @@ fun CameraScreen(
     val stampIn = remember { Animatable(1f) }
     val lastLook = remember { arrayOfNulls<Any>(1) }
     val providerHolder = remember { arrayOfNulls<ProcessCameraProvider>(1) }
-    val logo = remember(settings.logoVersion) { LogoStore.load(context) }
+    val logo = rememberLogo(settings.logoVersion)
 
     val permLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) {
         hasCamera = isGranted(context, Manifest.permission.CAMERA)
@@ -331,6 +331,7 @@ fun CameraScreen(
     LaunchedEffect(previewView, lens, settings.megapixels, settings.aspect, hasCamera) {
         val pv = previewView ?: return@LaunchedEffect
         if (!hasCamera) return@LaunchedEffect
+        Perf.bindStarted()
         try {
             val provider = suspendCancellableCoroutine<ProcessCameraProvider> { c ->
                 val future = ProcessCameraProvider.getInstance(context)
@@ -380,6 +381,7 @@ fun CameraScreen(
             zoomRatio = 1f
             exposureIndex = 0
             imageCapture = ic
+            Perf.watchFirstFrame(pv, lifecycleOwner, context.findActivity())
         } catch (e: kotlinx.coroutines.CancellationException) {
             // The screen was left or the camera settings changed; not an error.
             throw e

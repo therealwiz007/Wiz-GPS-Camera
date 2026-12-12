@@ -638,7 +638,7 @@ private fun LabeledSlider(
 @Composable
 private fun StampPreview(s: AppSettings, location: LocationEngine, sensors: SensorHub, projectName: String) {
     val context = LocalContext.current
-    val logo = remember(s.logoVersion) { LogoStore.load(context) }
+    val logo = rememberLogo(s.logoVersion)
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(s, logo, projectName) {
