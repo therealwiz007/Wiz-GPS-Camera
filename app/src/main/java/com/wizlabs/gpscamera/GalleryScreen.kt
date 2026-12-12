@@ -745,6 +745,7 @@ private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, proje
             .padding(bottom = 12.dp)
             .clip(RoundedCornerShape(20.dp)),
         factory = { ctx ->
+            Startup.awaitMap(ctx)
             MapView(ctx).apply {
                 setTileSource(TileSourceFactory.MAPNIK)
                 setMultiTouchControls(true)

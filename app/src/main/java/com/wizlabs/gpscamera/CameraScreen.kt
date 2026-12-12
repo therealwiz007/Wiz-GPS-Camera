@@ -533,6 +533,7 @@ fun CameraScreen(
         AndroidView(
             modifier = Modifier.size(200.dp),
             factory = { ctx ->
+                Startup.awaitMap(ctx)
                 MapView(ctx).apply {
                     // A window detach (screen swap, recomposition) must not destroy the tile provider for good.
                     setDestroyMode(false)

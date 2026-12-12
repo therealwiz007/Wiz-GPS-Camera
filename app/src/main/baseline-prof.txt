@@ -5,3 +5,14 @@ HSPLcom/wizlabs/gpscamera/GpsPalette;->**(**)**
 HSPLcom/wizlabs/gpscamera/UiKt;->**(**)**
 HSPLcom/wizlabs/gpscamera/GpsGateKt;->**(**)**
 HSPLcom/wizlabs/gpscamera/ui/mascot/IrisArt;->**(**)**
+# 5.2.0: camera open path (CameraX bind + first preview frame), the offscreen map, splash and the update card.
+HSPLandroidx/camera/core/**;->**(**)**
+HSPLandroidx/camera/camera2/**;->**(**)**
+HSPLandroidx/camera/lifecycle/**;->**(**)**
+HSPLandroidx/camera/view/**;->**(**)**
+Landroidx/camera/**;
+HSPLorg/osmdroid/views/MapView;->**(**)**
+HSPLorg/osmdroid/tileprovider/**;->**(**)**
+HSPLorg/osmdroid/config/**;->**(**)**
+HSPLandroidx/core/splashscreen/**;->**(**)**
+HSPLcom/wizlabs/update/**;->**(**)**
