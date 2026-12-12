@@ -32,6 +32,13 @@ object ShareCaption {
         return lines.joinToString("\n")
     }
 
+    /** Play page of this app with the install-referrer tag Play reads (no extra permission, nothing sent by the app). */
+    const val PLAY_LINK = "https://play.google.com/store/apps/details?id=com.wizlabs.gpscamera&referrer=utm_source%3Dshare%26utm_medium%3Dgpscamera"
+
+    /** Appends "[tagline]" and the Play link as the last lines of a caption. The photo pixels are never touched. */
+    fun withPromo(caption: String, tagline: String, enabled: Boolean): String =
+        if (!enabled) caption else listOf(caption, "$tagline\n$PLAY_LINK").filter { it.isNotBlank() }.joinToString("\n\n")
+
     fun timeText(ms: Long, s: AppSettings): String =
         DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, Locale.getDefault())
             .apply { timeZone = StampFormat.zone(s) }.format(Date(ms))

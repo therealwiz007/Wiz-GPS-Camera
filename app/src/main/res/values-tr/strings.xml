@@ -347,4 +347,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">Değiştirilmemiş orijinal: %d</item>
     </plurals>
+    <string name="send_feedback">Geri bildirim gönder</string>
+    <string name="feedback_no_mail">E-posta uygulaması bulunamadı. %1$s adresi kopyalandı.</string>
+    <string name="share_promo_title">Paylaşırken Wiz GPS Camera bağlantısı ekle</string>
+    <string name="share_promo_hint">Açıklamaya “Taken with Wiz GPS Camera” ve bir Play bağlantısı ekler. Fotoğrafın kendisi asla değişmez.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Diğer Wiz uygulamaları</string>
+    <string name="more_wiz_sub">Wiz Labs\'ın diğer ücretsiz araçları</string>
+    <string name="fam_photofit">Sınav formları için doğru boyutta fotoğraf ve imza</string>
+    <string name="fam_pdf">PDF tara, birleştir ve küçült</string>
+    <string name="fam_bill">Faturalar, fişler ve garantiler tek yerde</string>
+    <string name="fam_dip">Yakıt tankları için ölçü tabloları</string>
+    <string name="fam_fuel">15°C\'de yakıt yoğunluğu, anında</string>
 </resources>

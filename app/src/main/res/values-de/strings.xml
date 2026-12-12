@@ -347,4 +347,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">Unveränderte Originale: %d</item>
     </plurals>
+    <string name="send_feedback">Feedback senden</string>
+    <string name="feedback_no_mail">Keine E-Mail-App gefunden. Die Adresse %1$s wurde kopiert.</string>
+    <string name="share_promo_title">Beim Teilen einen Wiz-GPS-Camera-Link anhängen</string>
+    <string name="share_promo_hint">Fügt der Bildunterschrift „Taken with Wiz GPS Camera“ und einen Play-Link hinzu. Das Foto selbst bleibt unverändert.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Weitere Wiz-Apps</string>
+    <string name="more_wiz_sub">Weitere kostenlose Tools von Wiz Labs</string>
+    <string name="fam_photofit">Fotos und Unterschriften in der richtigen Größe für Prüfungsformulare</string>
+    <string name="fam_pdf">PDFs scannen, zusammenführen und verkleinern</string>
+    <string name="fam_bill">Rechnungen, Belege und Garantien an einem Ort</string>
+    <string name="fam_dip">Peiltabellen für Kraftstofftanks</string>
+    <string name="fam_fuel">Kraftstoffdichte bei 15 °C, sofort</string>
 </resources>

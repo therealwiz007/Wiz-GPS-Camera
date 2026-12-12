@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">수정되지 않은 원본: %d</item>
     </plurals>
+    <string name="send_feedback">의견 보내기</string>
+    <string name="feedback_no_mail">이메일 앱을 찾을 수 없습니다. 주소 %1$s을(를) 복사했습니다.</string>
+    <string name="share_promo_title">공유할 때 Wiz GPS Camera 링크 추가</string>
+    <string name="share_promo_hint">캡션에 “Taken with Wiz GPS Camera”와 Play 링크를 추가합니다. 사진 자체는 바뀌지 않습니다.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Wiz 앱 더 보기</string>
+    <string name="more_wiz_sub">Wiz Labs의 다른 무료 도구</string>
+    <string name="fam_photofit">시험 신청서용 사진·서명 크기 맞춤</string>
+    <string name="fam_pdf">PDF 스캔, 병합, 용량 줄이기</string>
+    <string name="fam_bill">청구서, 영수증, 보증서를 한곳에</string>
+    <string name="fam_dip">연료 탱크용 딥 차트</string>
+    <string name="fam_fuel">15°C 연료 밀도를 바로</string>
 </resources>

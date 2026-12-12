@@ -368,4 +368,17 @@
     <string name="report_create">Create report</string>
     <string name="report_progress">Page %1$d of %2$d</string>
     <string name="report_too_many">Only the first %1$d photos are included.</string>
+    <!-- 5.2.0: feedback, share link, more Wiz apps -->
+    <string name="send_feedback">Send feedback</string>
+    <string name="feedback_no_mail">No email app found. The address %1$s was copied.</string>
+    <string name="share_promo_title">Add a Wiz GPS Camera link when sharing</string>
+    <string name="share_promo_hint">Adds \"Taken with Wiz GPS Camera\" and a Play link to the caption. The photo itself is never changed.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">More Wiz apps</string>
+    <string name="more_wiz_sub">Other free tools from Wiz Labs</string>
+    <string name="fam_photofit">Photos and signatures sized for exam forms</string>
+    <string name="fam_pdf">Scan, merge and shrink PDFs</string>
+    <string name="fam_bill">Bills, receipts and warranties in one place</string>
+    <string name="fam_dip">Dip charts for fuel tanks</string>
+    <string name="fam_fuel">Fuel density at 15°C, instant</string>
 </resources>

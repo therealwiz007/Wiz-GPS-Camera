@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">ต้นฉบับที่ไม่ถูกแก้ไข: %d</item>
     </plurals>
+    <string name="send_feedback">ส่งความคิดเห็น</string>
+    <string name="feedback_no_mail">ไม่พบแอปอีเมล คัดลอกที่อยู่ %1$s แล้ว</string>
+    <string name="share_promo_title">เพิ่มลิงก์ Wiz GPS Camera เมื่อแชร์</string>
+    <string name="share_promo_hint">เพิ่มข้อความ “Taken with Wiz GPS Camera” และลิงก์ Play ในคำบรรยาย ตัวภาพจะไม่ถูกเปลี่ยนแปลง</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">แอป Wiz อื่น ๆ</string>
+    <string name="more_wiz_sub">เครื่องมือฟรีอื่น ๆ จาก Wiz Labs</string>
+    <string name="fam_photofit">ปรับขนาดรูปและลายเซ็นให้ตรงกับใบสมัครสอบ</string>
+    <string name="fam_pdf">สแกน รวม และลดขนาด PDF</string>
+    <string name="fam_bill">บิล ใบเสร็จ และประกันไว้ในที่เดียว</string>
+    <string name="fam_dip">ตารางวัดระดับถังน้ำมัน</string>
+    <string name="fam_fuel">ความหนาแน่นเชื้อเพลิงที่ 15°C ทันที</string>
 </resources>

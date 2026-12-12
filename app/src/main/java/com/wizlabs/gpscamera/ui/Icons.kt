@@ -84,6 +84,7 @@ object Icons {
         val Sparkle by lazy { line("Sparkle", "M12 4v5 M12 15v5 M4 12h5 M15 12h5") }
         val Face by lazy { line("Face", "M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16z M9 10h.01 M15 10h.01 M9 14c1 1.3 5 1.3 6 0") }
         val Language by lazy { Public }
+        val Mail by lazy { line("Mail", "M4 6h16v12H4z M4 7.5l8 6 8-6") }
     }
 
     object Outlined {

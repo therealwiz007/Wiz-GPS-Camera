@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">未編集のオリジナル: %d</item>
     </plurals>
+    <string name="send_feedback">フィードバックを送る</string>
+    <string name="feedback_no_mail">メールアプリが見つかりません。アドレス %1$s をコピーしました。</string>
+    <string name="share_promo_title">共有時にWiz GPS Cameraのリンクを追加</string>
+    <string name="share_promo_hint">キャプションに「Taken with Wiz GPS Camera」とPlayのリンクを追加します。写真自体は変更されません。</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Wiz のその他のアプリ</string>
+    <string name="more_wiz_sub">Wiz Labs の無料ツール</string>
+    <string name="fam_photofit">試験申込用の写真・署名をぴったりのサイズに</string>
+    <string name="fam_pdf">PDFのスキャン・結合・圧縮</string>
+    <string name="fam_bill">請求書・レシート・保証書をひとまとめに</string>
+    <string name="fam_dip">燃料タンクのディップチャート</string>
+    <string name="fam_fuel">15°Cでの燃料密度をすぐに</string>
 </resources>

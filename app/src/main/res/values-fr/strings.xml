@@ -347,4 +347,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">Originaux non modifiés : %d</item>
     </plurals>
+    <string name="send_feedback">Envoyer un avis</string>
+    <string name="feedback_no_mail">Aucune application e-mail trouvée. L\'adresse %1$s a été copiée.</string>
+    <string name="share_promo_title">Ajouter un lien Wiz GPS Camera au partage</string>
+    <string name="share_promo_hint">Ajoute « Taken with Wiz GPS Camera » et un lien Play à la légende. La photo n\'est jamais modifiée.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Plus d\'apps Wiz</string>
+    <string name="more_wiz_sub">Autres outils gratuits de Wiz Labs</string>
+    <string name="fam_photofit">Photos et signatures aux bonnes tailles pour les examens</string>
+    <string name="fam_pdf">Scannez, fusionnez et allégez vos PDF</string>
+    <string name="fam_bill">Factures, reçus et garanties au même endroit</string>
+    <string name="fam_dip">Barèmes de jaugeage pour cuves de carburant</string>
+    <string name="fam_fuel">Densité du carburant à 15 °C, instantanée</string>
 </resources>

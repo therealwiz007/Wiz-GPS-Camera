@@ -315,7 +315,13 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
     fun share(list: List<PhotoItem>) {
         if (list.isEmpty()) return
         val countLine = context.resources.getQuantityString(R.plurals.photos_count, list.size, list.size)
-        shareFor = ShareRequest(list.map { it.uri }, "image/jpeg", ShareCaption.forPhotos(context, list, repo.settings, countLine))
+        shareFor = ShareRequest(
+            list.map { it.uri }, "image/jpeg",
+            ShareCaption.withPromo(
+                ShareCaption.forPhotos(context, list, repo.settings, countLine),
+                context.getString(R.string.share_promo_line), repo.settings.sharePromo
+            )
+        )
     }
 
     BackHandler {
@@ -676,7 +682,7 @@ private fun ShareDialog(req: ShareRequest, onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.share_title)) },
         text = {
             Column {
-                if (req.caption.isNotBlank()) Text(req.caption, color = GpsMuted, style = MonoSmall, maxLines = 8)
+                if (req.caption.isNotBlank()) Text(req.caption, color = GpsMuted, style = MonoSmall, maxLines = 14)
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.share_note), color = GpsMuted, style = MaterialTheme.typography.bodySmall)
             }

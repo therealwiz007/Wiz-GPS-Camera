@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">Bản gốc chưa chỉnh sửa: %d</item>
     </plurals>
+    <string name="send_feedback">Gửi phản hồi</string>
+    <string name="feedback_no_mail">Không tìm thấy ứng dụng email. Đã sao chép địa chỉ %1$s.</string>
+    <string name="share_promo_title">Thêm liên kết Wiz GPS Camera khi chia sẻ</string>
+    <string name="share_promo_hint">Thêm “Taken with Wiz GPS Camera” và liên kết Play vào chú thích. Ảnh không bao giờ bị thay đổi.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Thêm ứng dụng Wiz</string>
+    <string name="more_wiz_sub">Các công cụ miễn phí khác từ Wiz Labs</string>
+    <string name="fam_photofit">Ảnh và chữ ký đúng kích thước cho biểu mẫu thi</string>
+    <string name="fam_pdf">Quét, gộp và thu nhỏ PDF</string>
+    <string name="fam_bill">Hóa đơn, biên lai và bảo hành ở một nơi</string>
+    <string name="fam_dip">Bảng đo cho bể nhiên liệu</string>
+    <string name="fam_fuel">Tỷ trọng nhiên liệu ở 15°C, tức thì</string>
 </resources>

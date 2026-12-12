@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">Оригиналов без изменений: %d</item>
     </plurals>
+    <string name="send_feedback">Отправить отзыв</string>
+    <string name="feedback_no_mail">Почтовое приложение не найдено. Адрес %1$s скопирован.</string>
+    <string name="share_promo_title">Добавлять ссылку на Wiz GPS Camera при отправке</string>
+    <string name="share_promo_hint">Добавляет в подпись «Taken with Wiz GPS Camera» и ссылку Google Play. Само фото не меняется.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">Другие приложения Wiz</string>
+    <string name="more_wiz_sub">Другие бесплатные инструменты Wiz Labs</string>
+    <string name="fam_photofit">Фото и подписи нужного размера для экзаменов</string>
+    <string name="fam_pdf">Сканируйте, объединяйте и сжимайте PDF</string>
+    <string name="fam_bill">Счета, чеки и гарантии в одном месте</string>
+    <string name="fam_dip">Калибровочные таблицы для топливных резервуаров</string>
+    <string name="fam_fuel">Плотность топлива при 15 °C мгновенно</string>
 </resources>

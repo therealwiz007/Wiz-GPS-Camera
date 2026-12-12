@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">অপরিবর্তিত মূল ফাইল: %d</item>
     </plurals>
+    <string name="send_feedback">মতামত পাঠান</string>
+    <string name="feedback_no_mail">কোনো ইমেইল অ্যাপ পাওয়া যায়নি। ঠিকানা %1$s কপি করা হয়েছে।</string>
+    <string name="share_promo_title">শেয়ার করার সময় Wiz GPS Camera লিংক যোগ করুন</string>
+    <string name="share_promo_hint">ক্যাপশনে “Taken with Wiz GPS Camera” ও Play লিংক যোগ হয়। ছবি কখনও বদলায় না।</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">আরও Wiz অ্যাপ</string>
+    <string name="more_wiz_sub">Wiz Labs-এর আরও বিনামূল্যের টুল</string>
+    <string name="fam_photofit">পরীক্ষার ফর্মের জন্য ছবি ও সইয়ের সঠিক মাপ</string>
+    <string name="fam_pdf">PDF স্ক্যান, মার্জ ও ছোট করুন</string>
+    <string name="fam_bill">বিল, রসিদ ও ওয়ারেন্টি এক জায়গায়</string>
+    <string name="fam_dip">জ্বালানি ট্যাংকের ডিপ চার্ট</string>
+    <string name="fam_fuel">১৫°C-এ জ্বালানির ঘনত্ব, মুহূর্তে</string>
 </resources>

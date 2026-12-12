@@ -343,4 +343,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">أصول دون تعديل: %d</item>
     </plurals>
+    <string name="send_feedback">إرسال ملاحظات</string>
+    <string name="feedback_no_mail">لم يُعثر على تطبيق بريد. تم نسخ العنوان %1$s.</string>
+    <string name="share_promo_title">إضافة رابط Wiz GPS Camera عند المشاركة</string>
+    <string name="share_promo_hint">يضيف «Taken with Wiz GPS Camera» ورابط Play إلى التعليق. لا تتغير الصورة نفسها أبدًا.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">المزيد من تطبيقات Wiz</string>
+    <string name="more_wiz_sub">أدوات مجانية أخرى من Wiz Labs</string>
+    <string name="fam_photofit">صور وتواقيع بالمقاس المطلوب لنماذج الامتحانات</string>
+    <string name="fam_pdf">امسح ملفات PDF وادمجها وصغّرها</string>
+    <string name="fam_bill">الفواتير والإيصالات والضمانات في مكان واحد</string>
+    <string name="fam_dip">جداول قياس لخزانات الوقود</string>
+    <string name="fam_fuel">كثافة الوقود عند 15°م فورًا</string>
 </resources>

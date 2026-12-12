@@ -347,4 +347,16 @@
     <plurals name="report_verified_count">
         <item quantity="other">बिना बदलाव की मूल फ़ाइलें: %d</item>
     </plurals>
+    <string name="send_feedback">फ़ीडबैक भेजें</string>
+    <string name="feedback_no_mail">कोई ईमेल ऐप नहीं मिला। पता %1$s कॉपी कर लिया गया है।</string>
+    <string name="share_promo_title">शेयर करते समय Wiz GPS Camera लिंक जोड़ें</string>
+    <string name="share_promo_hint">कैप्शन में “Taken with Wiz GPS Camera” और Play लिंक जुड़ता है। फ़ोटो में कोई बदलाव नहीं होता।</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">और Wiz ऐप्स</string>
+    <string name="more_wiz_sub">Wiz Labs के अन्य मुफ़्त टूल</string>
+    <string name="fam_photofit">परीक्षा फ़ॉर्म के लिए फ़ोटो और हस्ताक्षर का सही साइज़</string>
+    <string name="fam_pdf">PDF स्कैन, मर्ज और छोटे करें</string>
+    <string name="fam_bill">बिल, रसीदें और वारंटी एक जगह</string>
+    <string name="fam_dip">ईंधन टैंक के लिए डिप चार्ट</string>
+    <string name="fam_fuel">15°C पर ईंधन घनत्व, तुरंत</string>
 </resources>
