@@ -1,0 +1,4 @@
+Nouveau : rapport de chantier (PDF) avec page de garde et 1 ou 2 photos par page, jusqu'à 200 photos.
+Le partage d'une photo peut ajouter un lien Wiz GPS Camera à la légende (désactivable dans les réglages).
+Envoyer un avis et Plus d'apps Wiz dans les réglages.
+Démarrage plus rapide, mémoire allégée.

@@ -1,0 +1,4 @@
+Mới: báo cáo công trường (PDF) có trang bìa và 1 hoặc 2 ảnh mỗi trang, tối đa 200 ảnh.
+Khi chia sẻ ảnh, chú thích có thể kèm liên kết Wiz GPS Camera (tắt trong Cài đặt).
+Gửi phản hồi và Thêm ứng dụng Wiz trong Cài đặt.
+Mở nhanh hơn, dùng ít bộ nhớ hơn.
