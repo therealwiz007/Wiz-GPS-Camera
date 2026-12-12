@@ -28,7 +28,7 @@ import com.google.android.play.core.install.model.UpdateAvailability;
  */
 public final class WizUpdate {
     /** Version of the shared package; printed by wiz-update/sync.sh. Never edit the copy inside an app. */
-    public static final String WIZ_UPDATE_VERSION = "1.2";
+    public static final String WIZ_UPDATE_VERSION = "1.3";
 
     public interface Host {
         /** Read at show time, so light/dark is current. */
@@ -70,6 +70,9 @@ public final class WizUpdate {
         if (state.installStatus() == InstallStatus.DOWNLOADED) main.post(this::showBarIfAlive);
     };
     private final Runnable checkRunnable = this::check;
+    private static final int MAX_CALM_RETRIES = 6;
+    private static final long CALM_RETRY_MS = 4000;
+    private int calmRetries = 0;
 
     public WizUpdate(Activity activity, Host host, boolean debug) {
         this.activity = activity;
@@ -173,6 +176,13 @@ public final class WizUpdate {
                 });
                 break;
             default:
+                // The host was busy (gate, onboarding, a capture): look again a few times so the card can still
+                // show once the screen is calm, instead of waiting for the next launch.  (1.3)
+                if (!hostAllows && !promptedThisProcess && calmRetries < MAX_CALM_RETRIES
+                        && info.updateAvailability() == UpdateAvailability.UPDATE_AVAILABLE) {
+                    calmRetries++;
+                    main.postDelayed(checkRunnable, CALM_RETRY_MS);
+                }
                 break;
         }
     }
