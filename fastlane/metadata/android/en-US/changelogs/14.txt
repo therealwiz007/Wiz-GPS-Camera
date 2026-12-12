@@ -1,4 +1,3 @@
 New: Site report (PDF) with a cover page and 1 or 2 photos per page, up to 200 photos.
 Sharing a photo can add a Wiz GPS Camera link to the caption (switch it off in Settings).
 Send feedback and More Wiz apps in Settings.
-Faster start and lighter memory use.

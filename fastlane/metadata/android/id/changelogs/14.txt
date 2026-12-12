@@ -1,4 +1,3 @@
 Baru: laporan lokasi (PDF) dengan halaman sampul dan 1 atau 2 foto per halaman, hingga 200 foto.
 Saat membagikan foto, keterangan dapat memuat tautan Wiz GPS Camera (matikan di Pengaturan).
 Kirim masukan dan Aplikasi Wiz lainnya di Pengaturan.
-Start lebih cepat dan memori lebih hemat.

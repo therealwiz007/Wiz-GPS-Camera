@@ -43,7 +43,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 - [x] Rows not picked: `N/A: Standard debt` and listed in the handoff + `WIZAPPS_PUBLISHED.md`; rows already met: quick re-check, `PASS` (no regression).
   - PASS: S8, S9 N/A: handoff says listing live 12-08, re-check ~12-29 / 2027-01-05; S11 notification skipped, no use case (STATUS.md Standard debt).
 - [ ] **S1 Mascot** (§7): brief, ≥8 emotions with eyebrows, alive loop, ≥4 tap reactions, Brain + tests, toggle, allowed placements only; emotion sheet + 10 s recording.
-  - FAIL: idle CPU on Settings/About (Iris visible) is 7 % on 5.2.0 and 7 % on 5.1.0 on the software-GPU emulator, target <= 3 %. Not a regression; see store-assets/evidence/startup.md. Opus decides (S1 debt). Brain tests 11 green, Iris not on the camera screen (shots).
+  - NOT DONE (accepted by Opus 2026-12-12, fix planned 5.3.0: Iris idle loop stops after 20 s / lower fps on Settings): idle CPU on Settings/About (Iris visible) is 7 % on 5.2.0 and 7 % on 5.1.0 on the software-GPU emulator, target <= 3 %. Not a regression; see store-assets/evidence/startup.md. Opus decides (S1 debt). Brain tests 11 green, Iris not on the camera screen (shots).
 - [x] **S2 Sounds** (§8): Sound Card, pack ≤120 KB in `res/raw/`, `WizFeel`, Sounds switch (pro apps start OFF), silent = no sound, never on ordinary taps.
   - PASS: Sounds OFF by default unchanged; WizFeel untouched; no new sound.
 - [ ] **S2h Haptics** (§8): every slot + primary action on the impact frame; Vibration switch ON; works with Sounds OFF; legacy `Haptics.kt`/`Feedback.kt` gone.
@@ -71,7 +71,7 @@ Every check in publish order. Rules live in `WIZAPPS_PLAN.md` (section in bracke
 
 ## Step 4. Gates + premium bar (§5.1, §5.2)
 - [ ] Core result ≤3 taps / ≤10 s (recording); cold start <1 s (median of 3); idle CPU ≤1 % (≤3 % mascot); no memory growth 10 min; jank <5 %.
-  - PASS: cold start < 1 s (median ~500-620 ms emulator, store-assets/evidence/startup.md); report core result in 4 taps from the gallery (hold, Export, Site report, Create report). NOT TESTED: 10-min memory growth, jank, physical phone. FAIL on idle CPU is the S1 line.
+  - PASS: cold start < 1 s (median ~500-620 ms emulator, store-assets/evidence/startup.md); report core result in 4 taps from the gallery (hold, Export, Site report, Create report). NOT TESTED: 10-min memory growth, jank, physical phone. Idle CPU is the S1 line (accepted debt, planned 5.3.0).
 - [ ] Contrast via `_build/check-contrast.py` for every token pair, light + dark (text ≥4.5:1, large/icons/edges ≥3:1), in `STATUS.md`.
   - NOT DONE: contrast was not re-run with _build/check-contrast.py; the new views reuse tested tokens only (ContrastTest green).
 - [ ] Targets ≥48 dp, ≥8 dp apart; font 1.3 usable, 2.0 no clipped primary text.

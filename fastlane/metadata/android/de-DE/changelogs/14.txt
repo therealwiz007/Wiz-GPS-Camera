@@ -1,4 +1,3 @@
 Neu: Baustellenbericht (PDF) mit Deckblatt und 1 oder 2 Fotos pro Seite, bis zu 200 Fotos.
 Beim Teilen eines Fotos kann ein Wiz-GPS-Camera-Link in der Bildunterschrift stehen (in den Einstellungen abschaltbar).
 Feedback senden und Weitere Wiz-Apps in den Einstellungen.
-Schnellerer Start, weniger Speicherverbrauch.
