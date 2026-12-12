@@ -1,0 +1,19 @@
+    versionCode=13 minSdk=29 targetSdk=36
+    versionName=5.1.0
+    lastUpdateTime=2026-12-12 13:47:39
+    versionCode=13 minSdk=29 targetSdk=36
+    versionName=5.1.0
+    lastUpdateTime=2026-12-12 13:55:13
+[m3]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 13:57:06 
+[m4]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:07:01 
+[m6]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:13:35 
+[m6b]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:16:46 
+[m9]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:20:15 
+[debug]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:21:32 
+[debug2]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:22:55 
+[h1]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:26:15 
+[nh]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:35:10 
+[final]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:40:05 
+[base-again]  versionCode=13 minSdk=29 targetSdk=36  versionName=5.1.0  lastUpdateTime=2026-12-12 14:40:59 
+[final-again]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:41:55 
+[final-3]  versionCode=14 minSdk=29 targetSdk=36  versionName=5.2.0  lastUpdateTime=2026-12-12 14:51:01 

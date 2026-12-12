@@ -33,7 +33,6 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
-import org.osmdroid.config.Configuration
 
 private enum class Screen { CAMERA, GALLERY, SETTINGS }
 
@@ -67,19 +66,13 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        Startup.begin(this)
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
         )
-        // load() resets the user agent from prefs, so set ours AFTER it (OSM blocks the default agent).
-        Configuration.getInstance().load(this, getSharedPreferences("osmdroid", MODE_PRIVATE))
-        Configuration.getInstance().apply {
-            userAgentValue = "WizGPSCamera/${BuildConfig.VERSION_NAME} ($packageName)"
-            osmdroidBasePath = java.io.File(cacheDir, "osmdroid")
-            osmdroidTileCache = java.io.File(cacheDir, "osmdroid/tiles")
-        }
         TimeSync.init(applicationContext)
         WizSettings.load(this)
         val f = WizFeel(this) { window.decorView }

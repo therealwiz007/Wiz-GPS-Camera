@@ -156,7 +156,12 @@ data class AppSettings(
     val projectId: String = "",
     val onboardingDone: Boolean = false,
     /** 5.0.0: appended key. */
-    val themeMode: ThemeMode = ThemeMode.SYSTEM
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    /** 5.2.0: site report "Prepared by" line and photos per page (1 or 2). */
+    val preparedBy: String = "",
+    val reportPerPage: Int = 1,
+    /** 5.2.0: add "Taken with Wiz GPS Camera" + the Play link to shared captions (text only, ON by default). */
+    val sharePromo: Boolean = true
 )
 
 class SettingsRepo(context: Context) {
@@ -231,7 +236,10 @@ class SettingsRepo(context: Context) {
             tags = prefs.getString("tags", null)?.split('\n')?.filter { it.isNotBlank() } ?: d.tags,
             projectId = s("projectId", d.projectId),
             onboardingDone = b("onboardingDone", d.onboardingDone),
-            themeMode = enumOf(prefs.getString("themeMode", null), d.themeMode)
+            themeMode = enumOf(prefs.getString("themeMode", null), d.themeMode),
+            preparedBy = s("preparedBy", d.preparedBy),
+            reportPerPage = i("reportPerPage", d.reportPerPage).coerceIn(1, 2),
+            sharePromo = b("sharePromo", d.sharePromo)
         )
     }
 
@@ -283,6 +291,9 @@ class SettingsRepo(context: Context) {
             .putString("projectId", n.projectId)
             .putBoolean("onboardingDone", n.onboardingDone)
             .putString("themeMode", n.themeMode.name)
+            .putString("preparedBy", n.preparedBy)
+            .putInt("reportPerPage", n.reportPerPage)
+            .putBoolean("sharePromo", n.sharePromo)
             .apply()
     }
 }

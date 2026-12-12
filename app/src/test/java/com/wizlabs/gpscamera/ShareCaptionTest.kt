@@ -18,4 +18,15 @@ class ShareCaptionTest {
         val c = ShareCaption.coords(1.0, 2.0)
         assertTrue(c.startsWith("\u2066") && c.endsWith("\u2069"))
     }
+    @Test fun promoAppendsTaglineAndPlayLinkWithReferrer() {
+        val c = ShareCaption.withPromo("Main St\n12:00", "Taken with Wiz GPS Camera", true)
+        assertTrue(c.startsWith("Main St\n12:00\n\nTaken with Wiz GPS Camera\nhttps://play.google.com/store/apps/details?id=com.wizlabs.gpscamera"))
+        assertTrue(c.endsWith("&referrer=utm_source%3Dshare%26utm_medium%3Dgpscamera"))
+    }
+    @Test fun promoOffLeavesCaptionUntouched() {
+        assertEquals("abc", ShareCaption.withPromo("abc", "Taken with Wiz GPS Camera", false))
+    }
+    @Test fun promoWorksOnAnEmptyCaption() {
+        assertEquals("Tag\n" + ShareCaption.PLAY_LINK, ShareCaption.withPromo("", "Tag", true))
+    }
 }

@@ -1,8 +1,8 @@
 <resources>
     <!-- Launcher label: no "Wiz" (house rule 10). -->
-    <string name="app_name">GPS Camera</string>
+    <string name="app_name" translatable="false">GPS Camera</string>
     <!-- Full product name for About, share text and the wordmark. -->
-    <string name="app_full_name">Wiz GPS Camera</string>
+    <string name="app_full_name" translatable="false">Wiz GPS Camera</string>
 
     <!-- Iris lines (each <= 50 characters, checked by IrisLinesTest) -->
     <string name="iris_need_location">I need precise location to stamp photos.</string>
@@ -43,7 +43,7 @@
     <!-- Share, ZIP export -->
     <string name="share_title">Share with location</string>
     <string name="share_note">The caption has the address, coordinates, a map link and the time.</string>
-    <string name="share_whatsapp">WhatsApp</string>
+    <string name="share_whatsapp" translatable="false">WhatsApp</string>
     <string name="share_more">More apps</string>
     <string name="share_generic">Share</string>
     <string name="close">Close</string>
@@ -257,8 +257,8 @@
     <string name="style_minimal">Minimal</string>
     <string name="coord_decimal">Decimal</string>
     <string name="coord_dms">Deg/min/sec</string>
-    <string name="coord_utm">UTM</string>
-    <string name="coord_mgrs">MGRS</string>
+    <string name="coord_utm" translatable="false">UTM</string>
+    <string name="coord_mgrs" translatable="false">MGRS</string>
     <string name="units_metric">Metric</string>
     <string name="units_imperial">Imperial</string>
     <string name="auto">Auto</string>
@@ -337,4 +337,48 @@
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="widget_title_short">Photo</string>
+    <!-- 5.2.0: site report PDF -->
+    <string name="kind_report">Site report (PDF)</string>
+    <string name="report_title">Site report</string>
+    <string name="report_date_time">Date and time</string>
+    <string name="report_address">Address</string>
+    <string name="report_coordinates">Coordinates</string>
+    <string name="report_gps">GPS</string>
+    <string name="report_weather">Weather</string>
+    <string name="report_photo_id">Photo ID</string>
+    <string name="report_warning">Warning</string>
+    <string name="report_integrity">Integrity</string>
+    <string name="report_mock">Mock location detected</string>
+    <string name="report_verified">Unmodified original</string>
+    <string name="report_modified">File was changed after capture</string>
+    <string name="report_ledger_failed">Integrity record failed its check</string>
+    <string name="report_prepared_by">Prepared by</string>
+    <plurals name="report_verified_count">
+        <item quantity="one">%d unmodified original</item>
+        <item quantity="other">%d unmodified originals</item>
+    </plurals>
+    <string name="report_generated">Created</string>
+    <string name="report_page_of">Page %1$d of %2$d</string>
+    <string name="report_map_caption">Map © OpenStreetMap contributors</string>
+    <string name="report_options_title">Site report</string>
+    <string name="report_layout_label">Photos per page</string>
+    <string name="report_one_per_page">1 per page</string>
+    <string name="report_two_per_page">2 per page</string>
+    <string name="report_prepared_by_hint">Prepared by (optional)</string>
+    <string name="report_create">Create report</string>
+    <string name="report_progress">Page %1$d of %2$d</string>
+    <string name="report_too_many">Only the first %1$d photos are included.</string>
+    <!-- 5.2.0: feedback, share link, more Wiz apps -->
+    <string name="send_feedback">Send feedback</string>
+    <string name="feedback_no_mail">No email app found. The address %1$s was copied.</string>
+    <string name="share_promo_title">Add a Wiz GPS Camera link when sharing</string>
+    <string name="share_promo_hint">Adds \"Taken with Wiz GPS Camera\" and a Play link to the caption. The photo itself is never changed.</string>
+    <string name="share_promo_line">Taken with Wiz GPS Camera</string>
+    <string name="more_wiz_apps">More Wiz apps</string>
+    <string name="more_wiz_sub">Other free tools from Wiz Labs</string>
+    <string name="fam_photofit">Photos and signatures sized for exam forms</string>
+    <string name="fam_pdf">Scan, merge and shrink PDFs</string>
+    <string name="fam_bill">Bills, receipts and warranties in one place</string>
+    <string name="fam_dip">Dip charts for fuel tanks</string>
+    <string name="fam_fuel">Fuel density at 15°C, instant</string>
 </resources>

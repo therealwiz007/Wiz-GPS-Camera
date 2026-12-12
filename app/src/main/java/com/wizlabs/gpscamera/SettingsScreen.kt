@@ -491,6 +491,10 @@ fun SettingsScreen(
                     stringResource(R.string.show_iris), WizSettings.showMascot, { v -> WizSettings.setShowMascot(feelCtx, v) },
                     stringResource(R.string.show_iris_hint), Icons.Filled.Face
                 )
+                SwitchRow(
+                    stringResource(R.string.share_promo_title), s.sharePromo, { v -> repo.update { it.copy(sharePromo = v) } },
+                    stringResource(R.string.share_promo_hint), Icons.Filled.Share
+                )
             }
 
             GroupTitle(stringResource(R.string.settings_group_about))
@@ -560,6 +564,29 @@ fun SettingsScreen(
                     Spacer(Modifier.width(14.dp))
                     Text(stringResource(R.string.rate_app, stringResource(R.string.app_full_name)), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
                 }
+                CardDivider()
+                Row(
+                    Modifier.fillMaxWidth().clickable { Feedback.send(context) }.padding(vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconTile(Icons.Filled.Mail)
+                    Spacer(Modifier.width(14.dp))
+                    Text(stringResource(R.string.send_feedback), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
+                }
+                CardDivider()
+                var moreApps by remember { mutableStateOf(false) }
+                Row(
+                    Modifier.fillMaxWidth().clickable { moreApps = !moreApps }.padding(vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    IconTile(Icons.Filled.Widget)
+                    Spacer(Modifier.width(14.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(stringResource(R.string.more_wiz_apps), color = GpsSilver, style = MaterialTheme.typography.bodyLarge)
+                        Text(stringResource(R.string.more_wiz_sub), color = GpsMuted, style = MaterialTheme.typography.bodySmall)
+                    }
+                }
+                if (moreApps) { CardDivider(); MoreWizAppsList() }
             }
             Spacer(Modifier.height(28.dp))
         }
@@ -638,7 +665,7 @@ private fun LabeledSlider(
 @Composable
 private fun StampPreview(s: AppSettings, location: LocationEngine, sensors: SensorHub, projectName: String) {
     val context = LocalContext.current
-    val logo = remember(s.logoVersion) { LogoStore.load(context) }
+    val logo = rememberLogo(s.logoVersion)
     var bitmap by remember { mutableStateOf<Bitmap?>(null) }
 
     LaunchedEffect(s, logo, projectName) {

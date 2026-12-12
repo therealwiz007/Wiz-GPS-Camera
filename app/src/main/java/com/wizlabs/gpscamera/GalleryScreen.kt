@@ -187,6 +187,8 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
     var exportMenu by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf<String?>(null) }
     var zipProgress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
+    var reportRunning by remember { mutableStateOf(false) }
+    var reportFor by remember { mutableStateOf<List<PhotoItem>?>(null) }
     val zipCancel = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var storageError by remember { mutableStateOf<Export.LowStorageException?>(null) }
     var zipInfoShown by remember { mutableStateOf<Export.ZipInfo?>(null) }
@@ -247,6 +249,10 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
             else -> projects.byId(filter)?.name ?: context.getString(R.string.project)
         }
         exporting = context.getString(R.string.creating_export, context.getString(kind.labelRes))
+        reportRunning = kind == Export.Kind.REPORT
+        if (reportRunning && list.size > ReportLayout.MAX_PHOTOS) {
+            Toast.makeText(context, context.getString(R.string.report_too_many, ReportLayout.MAX_PHOTOS), Toast.LENGTH_LONG).show()
+        }
         zipProgress = null
         zipCancel.set(false)
         scope.launch {
@@ -256,7 +262,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     val entries = list.map { Export.Entry(it, metas[it.id], Integrity.verify(context, it.uri, it.name)) }
                     Export.write(
                         context, kind, title, entries, repo.settings,
-                        onProgress = { d, total -> if (kind == Export.Kind.ZIP) zipProgress = d to total },
+                        onProgress = { d, total -> if (kind == Export.Kind.ZIP || kind == Export.Kind.REPORT) zipProgress = d to total },
                         cancelled = { zipCancel.get() },
                         info = { zipInfo = it }
                     )
@@ -309,7 +315,13 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
     fun share(list: List<PhotoItem>) {
         if (list.isEmpty()) return
         val countLine = context.resources.getQuantityString(R.plurals.photos_count, list.size, list.size)
-        shareFor = ShareRequest(list.map { it.uri }, "image/jpeg", ShareCaption.forPhotos(context, list, repo.settings, countLine))
+        shareFor = ShareRequest(
+            list.map { it.uri }, "image/jpeg",
+            ShareCaption.withPromo(
+                ShareCaption.forPhotos(context, list, repo.settings, countLine),
+                context.getString(R.string.share_promo_line), repo.settings.sharePromo
+            )
+        )
     }
 
     BackHandler {
@@ -381,7 +393,10 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                         IconButton(onClick = { exportMenu = true }) {
                             Icon(Icons.Filled.Download, contentDescription = stringResource(R.string.export), tint = GpsSilver)
                         }
-                        ExportMenu(exportMenu, { exportMenu = false }) { kind -> runExport(kind, items.filter { it.id in selected }) }
+                        ExportMenu(exportMenu, { exportMenu = false }) { kind ->
+                            val list = items.filter { it.id in selected }
+                            if (kind == Export.Kind.REPORT) reportFor = list else runExport(kind, list)
+                        }
                     }
                     IconButton(onClick = { share(items.filter { it.id in selected }) }) {
                         Icon(Icons.Filled.Share, contentDescription = stringResource(R.string.share_title), tint = GpsTeal)
@@ -421,6 +436,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     chips.forEach { (id, label) -> PillChip(label, filter == id) { filter = id } }
                     if (filter != FILTER_ALL && filter != "" && items.isNotEmpty()) {
                         PillChip(stringResource(R.string.export_zip_project), false) { runExport(Export.Kind.ZIP, items) }
+                        PillChip(stringResource(R.string.kind_report), false) { reportFor = items }
                     }
                 }
             }
@@ -603,7 +619,7 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                 val zp = zipProgress
                 if (zp != null) {
                     Column {
-                        Text(stringResource(R.string.zip_packing, zp.first, zp.second), color = GpsSilver, style = MaterialTheme.typography.titleSmall)
+                        Text(stringResource(if (reportRunning) R.string.report_progress else R.string.zip_packing, zp.first, zp.second), color = GpsSilver, style = MaterialTheme.typography.titleSmall)
                         Spacer(Modifier.height(12.dp))
                         LinearProgressIndicator(
                             progress = { if (zp.second == 0) 0f else zp.first.toFloat() / zp.second },
@@ -615,6 +631,19 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                     Spacer(Modifier.width(16.dp))
                     Text(msg)
                 }
+            }
+        )
+    }
+
+    reportFor?.let { list ->
+        ReportOptionsDialog(
+            count = list.size,
+            initial = ReportOptions(repo.settings.reportPerPage, repo.settings.preparedBy),
+            onDismiss = { reportFor = null },
+            onCreate = { o ->
+                reportFor = null
+                repo.update { it.copy(reportPerPage = o.photosPerPage, preparedBy = o.preparedBy.trim()) }
+                runExport(Export.Kind.REPORT, list)
             }
         )
     }
@@ -653,7 +682,7 @@ private fun ShareDialog(req: ShareRequest, onDismiss: () -> Unit) {
         title = { Text(stringResource(R.string.share_title)) },
         text = {
             Column {
-                if (req.caption.isNotBlank()) Text(req.caption, color = GpsMuted, style = MonoSmall, maxLines = 8)
+                if (req.caption.isNotBlank()) Text(req.caption, color = GpsMuted, style = MonoSmall, maxLines = 14)
                 Spacer(Modifier.height(8.dp))
                 Text(stringResource(R.string.share_note), color = GpsMuted, style = MaterialTheme.typography.bodySmall)
             }
@@ -745,6 +774,7 @@ private fun PhotoMap(items: List<PhotoItem>, metas: Map<Long, PhotoMeta?>, proje
             .padding(bottom = 12.dp)
             .clip(RoundedCornerShape(20.dp)),
         factory = { ctx ->
+            Startup.awaitMap(ctx)
             MapView(ctx).apply {
                 setTileSource(TileSourceFactory.MAPNIK)
                 setMultiTouchControls(true)
@@ -1041,5 +1071,42 @@ private fun InfoDialog(item: PhotoItem, s: AppSettings, projects: ProjectStore, 
                 }) { Text(stringResource(R.string.open_in_maps)) }
             }
         }
+    )
+}
+
+
+/** Layout choice (1 or 2 photos per page) and the optional "Prepared by" line for the site report. */
+@Composable
+private fun ReportOptionsDialog(count: Int, initial: ReportOptions, onDismiss: () -> Unit, onCreate: (ReportOptions) -> Unit) {
+    var perPage by remember { mutableIntStateOf(initial.photosPerPage) }
+    var by by remember { mutableStateOf(initial.preparedBy) }
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        containerColor = GpsSurface,
+        title = { Text(stringResource(R.string.report_options_title)) },
+        text = {
+            Column {
+                Text(pluralStringResource(R.plurals.photos_count, count, count), color = GpsMuted, style = MaterialTheme.typography.bodySmall)
+                Spacer(Modifier.height(12.dp))
+                Text(stringResource(R.string.report_layout_label), color = GpsSilver, style = MaterialTheme.typography.labelLarge)
+                Spacer(Modifier.height(6.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    PillChip(stringResource(R.string.report_one_per_page), perPage == 1) { perPage = 1 }
+                    PillChip(stringResource(R.string.report_two_per_page), perPage == 2) { perPage = 2 }
+                }
+                Spacer(Modifier.height(14.dp))
+                OutlinedTextField(
+                    value = by,
+                    onValueChange = { by = it.take(60) },
+                    singleLine = true,
+                    label = { Text(stringResource(R.string.report_prepared_by_hint)) },
+                    shape = RoundedCornerShape(14.dp),
+                    colors = OutlinedTextFieldDefaults.colors(focusedBorderColor = GpsTeal, unfocusedBorderColor = GpsLine, cursorColor = GpsTeal),
+                    modifier = Modifier.fillMaxWidth()
+                )
+            }
+        },
+        confirmButton = { TextButton(onClick = { onCreate(ReportOptions(perPage, by)) }) { Text(stringResource(R.string.report_create), color = GpsTeal) } },
+        dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.zip_cancel), color = GpsMuted) } }
     )
 }

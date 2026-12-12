@@ -4,9 +4,16 @@ Wiz Labs Android GPS camera starter project.
 
 ## Identity
 - Application ID: `com.wizlabs.gpscamera`
-- Version: 5.0.0 (versionCode 11)
+- Version: 5.2.0 (versionCode 14)
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
+
+## 5.2.0 (14) site report, lighter start
+- **Site report (PDF)**: cover page (project, date range, photo count, optional "Prepared by"), then 1 or 2 photos per page with the stamp text block and a small map when the tiles are already cached. Streamed page by page, up to 200 photos, progress and cancel. From the gallery's multi-select or a project chip.
+- Sharing a photo can add "Taken with Wiz GPS Camera" and a Play link to the caption (text only, on by default, switch in Settings). Settings gains Send feedback and More Wiz apps.
+- Every `BitmapFactory` decode has explicit Options; the logo decodes off the main thread; prefs and osmdroid config load on a background thread; baseline profile covers the camera path.
+- Newest cached activity-compose 1.13.0, core-splashscreen 1.2.0, Compose BOM 2026.06.01, fragment 1.8.9; wiz-update 1.3. Contact email is now valvetecho77@gmail.com.
+- Saved photo quality, stamp output, permissions and data collection are unchanged.
 
 ## 5.1.0 (13) icon + tags
 New launcher/store icon (pin with aperture lens on a folded map, teal tile). Play store tags set to Camera, Maps & navigation, Photography, Tools.

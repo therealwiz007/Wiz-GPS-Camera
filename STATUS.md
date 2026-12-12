@@ -1,3 +1,43 @@
+# STATUS - Wiz GPS Camera 5.2.0 (14) - branch `feat/gps-camera-5.2.0`
+
+## 5.2.0 (14) results (2026-12-12)
+- Base: main 7eb980d (5.1.0 (13), live on Production). Drift: none found against the handoff.
+- Build: `gradle --offline --no-daemon :app:testDebugUnitTest :app:bundleRelease` **PASS**; **120 tests, 0 failures** (baseline 89; +31: DecodeSpec 7, ReportLayout, MiniPdf 4, Feedback 4, ShareCaption +3, locale/update tests). APK 5,313,272 B (was 4,970,580), AAB 6,140,927 B (was 5,661,239), both from release builds.
+- Start: no measurable change on the emulator (before ~470-630 ms, after ~500-620 ms TotalTime; camera_open 210-510 ms on both). Details and raw numbers: store-assets/evidence/startup.md.
+- Idle CPU on Settings/About with Iris: 7 % on 5.2.0 and on 5.1.0 (emulator software GPU), target 3 %: NOT met on either, not a regression.
+- Integrity.kt and StampRenderer.kt: diff vs main empty. PhotoPipeline: only explicit Options + a heap guard; saved photo is still full resolution.
+- Permissions: unchanged (CAMERA, VIBRATE, FINE/COARSE location, INTERNET, ACCESS_NETWORK_STATE). Data safety unchanged.
+
+## Findings
+- **Edge-to-edge:** app source had and has 0 callers. The 5.1.0 flagged caller was `androidx.activity` 1.10.1 (EdgeToEdgeApi28). After moving to activity-compose 1.13.0, splashscreen 1.2.0, fragment 1.8.9, Compose BOM 2026.06.01 the remaining callers in the release APK are all library-internal (activity EdgeToEdgeApi*, compose-ui Api28Impl, CameraX ContextUtil, core WindowInsetsControllerCompat, Play Core dialog). Whether Play still flags the item is for Haiku to read after upload. Evidence: store-assets/evidence/edge-to-edge.md.
+- **Bitmap memory:** every BitmapFactory decode in app code now has explicit Options (config + sample size from a bounds pass): PhotoPipeline, LogoStore (<=256 px, cached, off main thread), gallery/thumbs. The remaining non-app decoder is a library (`IconCompat`). Evidence: store-assets/evidence/decode-sites.md.
+- **largeHeap: KEPT.** 41-photo site report and capture ran with and without it on the emulator with no OOM, but the emulator camera tops out at 1920x1440 and cannot reproduce the 16 MP worst case (~128 MB for capture + rotated copy). Evidence: store-assets/evidence/largeheap-decision.md. Retire it later by rotating without a second full bitmap and test on a real 16 MP phone.
+- Font 2.0 (hi): the GPS accuracy chip on the camera top row truncates ("+-5 m..."); everything else readable (store-assets/qa/2026-12-12/hi-font2-camera.png). Not fixed this release.
+- Report PDFs were checked by decoding the embedded JPEG pages and MiniPdfTest (xref offsets); no PDF reader was available on this laptop, so viewer compatibility (Acrobat, Chrome, Android viewers) is NOT TESTED.
+- Report haptic ("haptic on report export done", handoff row S2h) is not wired; no vibrator to test on the emulator. Known gap.
+
+## Decisions taken (5.2.0)
+1. Compose BOM 2026.06.01 + activity-compose 1.13.0 + splashscreen 1.2.0 + fragment 1.8.9: the newest set in the offline cache (taken from Bill Box); BOM 2026.12.00 had missing jars. One online warm-up build was needed to fetch jars once.
+2. Site report writes pages with a small streaming PDF writer (`MiniPdf`), one JPEG page (~126 dpi, q85) each, because `android.graphics.pdf.PdfDocument` holds all pages in memory. Cap 200 photos, 1 or 2 per page, cover page, optional "Prepared by".
+3. Report map = tiles already cached by osmdroid (no network in the report); a photo without cached tiles shows no map.
+4. "Quick note chip" (build item 5): the existing pencil button on the camera top bar already opens the note dialog with quick tag chips in 2 taps; no new chip added (shots: note-dialog.png, camera-note-active.png, stamped-photo-viewer.png).
+5. Share promo is text only, on by default, switch in Settings > Feel. Link carries `referrer=utm_source=share&utm_medium=gpscamera`.
+6. Send feedback = mail draft with app version, Android version, device model; falls back to copying valvetecho77@gmail.com + toast with no mail app.
+7. More Wiz apps lists Photo Fit, PDF Master, Bill Box, Dip Charts, Fuel Density (market:// then web). Photo Fit's Play availability is unchecked (risk).
+8. wiz-update master edited to 1.3 (bounded retry 6 x 4 s when the host is busy) so the card appears after the gate/onboarding; app copy synced with `cp` (sync.sh needs zsh/rsync).
+9. Five brand/code keys (`app_name`, `app_full_name`, `coord_utm`, `coord_mgrs`, `share_whatsapp`) marked `translatable="false"` instead of translated; LocaleFiltersTest allows it. All other keys exist in all 15 locales (machine translated).
+10. Privacy policy v1.5 (12 December 2026), contact valvetecho77@gmail.com in both copies.
+11. Local timing builds were signed with the Android debug key only for emulator install; the Key folder was never opened.
+12. S11: no notification (no use case worth a permission); S8/S9 N/A.
+
+## Standard debt
+- S1: idle CPU with Iris 7 % on the emulator (target 3 %), same as 5.1.0.
+- S2h: no haptic on report export.
+- S4/S5: font 2.0 chip truncation; API 26/36, TalkBack, en-XA/ar-XB, landscape, gesture-vs-button nav not tested.
+- S9: N/A until the re-check (~2026-12-29 / 2027-01-05).
+- S11: notification skipped.
+- S12: Photo Fit link availability.
+
 # STATUS - Wiz GPS Camera 5.0.0 (11) - branch `redesign/wiz-gps-camera-v5.0.0`
 
 > Drift note: the handoff was written against d074608 (4.0.0). Everything below is measured on this branch (base main d074608), 2026-12-05.
