@@ -1,34 +1,34 @@
-# Haiku release report: Wiz GPS Camera 5.1.0 (13)
+# Haiku release report: Wiz GPS Camera 5.2.0 (14)
 
-Status (latest): **SENT FOR REVIEW, 2026-12-06.** Production 13 (5.1.0) at 100 %, "Start full rollout", in Play review (Publishing overview: Changes in review, 1 change). Not live yet. 5.0.1 (12) was completed to 100 % by Opus on the user's instruction.
-
-Earlier status: BLOCKED before Production (superseded by the entry above). Update (later in session): the user chose to complete 5.0.1 to 100 % first. The Update rollout (100 %) click was denied by the permission classifier; the dialog was cancelled and 5.0.1 is still at 20 %. Release 13 was not created and nothing was sent for review.
+Status (latest, 2026-12-12): **SENT FOR REVIEW, once.** Production release "14 (5.2.0)", submit row "14 (5.2.0) | Start staged rollout at 20%". Publishing overview: "Changes in review", 1 change. 13 (5.1.0) stays live until review finishes.
 
 ## Build
-- Commits on main: 7eeb700 (pre-publish check), c431d87 (release), d21494a (icon). Pushed to origin/main (b297bd7..7eeb700).
-- CI: run 47606827073 "Wiz GPS Camera - Production APK and AAB", success.
-- AAB: `dist/ci/Wiz GPS Camera (5.1.0) AAB/Wiz GPS Camera (5.1.0).aab` (5,692,288 bytes), SHA-256 7997359f5653c03c4bff67e369cbec3023e5db19575000308cfbcfe02030af07.
-- Signer: X.509 CN=Wiz Labs (jarsigner verified). Not debug-signed.
-- Manifest (aapt2): com.wizlabs.gpscamera, versionCode 13, versionName 5.1.0, minSdk 29, targetSdk 36.
-- Tests (from the gate, 7eeb700): 89/89 pass.
+- Branch feat/gps-camera-5.2.0 tip d0d6ad8 (Opus review commit), merged `--no-ff` into main as 4ac9877 and pushed (7eb980d..4ac9877).
+- Local gate: `gradle --offline :app:testDebugUnitTest :app:assembleRelease` BUILD SUCCESSFUL. Unit tests 120 run, 0 failures, 0 errors (test task UP-TO-DATE, results from the same inputs). Release APK and AAB built.
+- CI: run 48958404778 "Wiz GPS Camera - Production APK and AAB", success.
+- CI AAB: `Wiz GPS Camera (5.2.0).aab`, 6,169,650 bytes (5.88 MiB), under 10 MB so one upload. SHA-256 a8f3e7010954306efff81abeb573fdab326f498e989039e47acc73a7218a9302. Downloaded to scratchpad, not committed.
+- Signer: X.509 CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN (jarsigner verified; the chain warning is the usual self-signed notice). Not debug-signed.
+- Manifest (CI APK, aapt2): com.wizlabs.gpscamera, versionCode 14, versionName 5.2.0, compileSdk 36. Play shows version 14 (5.2.0), target SDK 36, API 29+.
 
-## Play Console (com.wizlabs.gpscamera, app name in Play: "Wiz GPS Map Camera: Timestamp")
-- Store tags: Camera, Maps & navigation, Photography, Tools (verified in the earlier session, unchanged).
-- Default listing (en-US): 512 icon replaced with the new pin + lens icon (Dec 6 file; old reticle Dec 5 removed). Feature graphic replaced with the new 1024x500 (old removed). Saved as draft.
-- Translated listings (15): all show the Dec 6 icon and feature graphic, inherited from default. None has its own stale graphics.
-- Phone screenshots (8): checked as a contact sheet. No reticle icon visible (a red map pin only). Left unchanged.
-- Production release 13 (5.1.0): **not created.** "Create new release" is disabled because release 12 (5.0.1) is an active 20 % staged rollout on Production. Completing or halting that rollout was not in the authorised steps, so it was not done.
+## Play Console (app id 4974976863500707040, Wiz Dev profile deviceId 0b464a84-c774-41d6-ad53-0b962fb0e7cd, inUse before every change click)
+- Store contact email: valvetecho77@gmail.com, saved with "Change published" (Play says store-listing changes publish immediately). Changed: yes. Nothing else touched (listing, graphics, title untouched).
+- Production release "14 (5.2.0)": bundle uploaded and processed. Release name "14 (5.2.0)". Release notes from fastlane changelogs/14.txt (Opus-trimmed, 3 lines) in 15 locales: "Release notes provided for 15 of 15 languages".
+- Roll-out: set to 20.0 %, "Available in all targeted countries". Staged, not full.
+- Save, then Publishing overview. Submit list held one change only: "14 (5.2.0) | Start staged rollout at 20%". Sent once: "Send 1 change for review?" confirmed once.
+- Play warning shown on the preview step (not blocking): bundle has native code with no debug symbols uploaded. Not in the Opus review; noted here for the 5.3.0 pass.
+- Recommendations after send (Production dashboard, release 14 (5.2.0)): still 3 items: "Edge-to-edge may not display for all users", "Your app uses deprecated APIs or parameters for edge-to-edge", "Improve your app's memory and performance with R8 optimization". Edge-to-edge and memory items did NOT clear; Opus had accepted this as debt (library-internal callers, largeHeap kept).
 
-## What is needed to finish
-1. Complete release 12 (5.0.1) rollout to 100 % (Manage rollout > Update rollout > 100). This step was denied by the permission classifier; it needs explicit permission or a manual action in Play Console.
-2. Then: Production > Create new release > upload the CI AAB > name "13 (5.1.0)" > notes "New app icon: a pin with a camera lens on a map." (en-US, same text for other locales) > rollout 100 % (not staged) > Next > Save > send for review, then check the send count.
-3. Check review status and the live icon on 2026-12-08.
+## Tests and evidence (from the Sonnet build, store-assets/PRE_PUBLISH_CHECK.md)
+- 120/120 unit tests; emulator 10 PASS / 0 FAIL / 7 NOT TESTED (API 26, tablet, TalkBack, pseudo-locales, reduce motion, landscape, phone).
+- Accepted debt (Opus): idle CPU 7 % on Settings/About (target 3 %), font 2.0 GPS chip truncated, haptic on report export not wired, TalkBack/tablet/phone not tested, largeHeap kept. Planned for 5.3.0.
+- Privacy: https://therealwiz007.github.io/Wiz-GPS-Camera/privacy-policy.html is live and lists valvetecho77@gmail.com (matches repo copy). Data safety unchanged (Opus POLICY_CHECK).
+
+## Not done / stops
+- No stop was triggered. No password or 2-step code was entered. The Key folder was not opened.
+- The send happened in the Haiku run. Review takes up to 7 days. Staged 20 % increase to 100 % after 3 clean days is still due (check Publishing overview and vitals).
+- Store listing, graphics and title were not touched.
 
 ## Files
-- store-assets/PRE_PUBLISH_CHECK.md (steps 2, 8 PASS; step 12 BLOCKED)
-- wiz-labs-handoff WIZAPPS_PUBLISHED.md, commit c202a2f (pushed)
-- Local AAB: dist/ci/Wiz GPS Camera (5.1.0) AAB/
-
-## Not done
-- Play Production release and review submission.
-- Device checks (NOT TESTED: launcher icon on real phone, light/dark/themed).
+- store-assets/PRE_PUBLISH_CHECK.md (checked, every line marked; no FAIL, no unmarked line)
+- wiz-labs-handoff WIZAPPS_PUBLISHED.md (GPS Camera row updated)
+- Local CI AAB: scratchpad copy only (SHA-256 above)
