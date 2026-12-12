@@ -23,7 +23,7 @@
         <package android:name="com.whatsapp.w4b" />
     </queries>
 
-    <!-- largeHeap kept: full-resolution capture + rotation briefly holds two full-size bitmaps (50 MP sensors). -->
+    <!-- largeHeap kept (5.2.0 decision, store-assets/evidence/largeheap-decision.md): a 16 MP capture plus its rotated copy is about 128 MB, which the emulator camera (max 1920x1440) cannot exercise. -->
     <application
         android:localeConfig="@xml/locales_config"
         android:allowBackup="false"
