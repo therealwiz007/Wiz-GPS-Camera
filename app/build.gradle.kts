@@ -52,12 +52,12 @@ android {
 }
 
 dependencies {
-    val composeBom = platform("androidx.compose:compose-bom:2025.02.00")
+    val composeBom = platform("androidx.compose:compose-bom:2026.06.01")
     implementation(composeBom)
     // Installs bundled baseline profiles on sideloaded installs too: faster start, smoother first scrolls.
     implementation("androidx.profileinstaller:profileinstaller:1.4.0")
     androidTestImplementation(composeBom)
-    implementation("androidx.activity:activity-compose:1.10.1")
+    implementation("androidx.activity:activity-compose:1.13.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
     implementation("androidx.compose.ui:ui")
     implementation("androidx.compose.ui:ui-tooling-preview")
@@ -66,7 +66,7 @@ dependencies {
 
     // Pulled in transitively at an old version (1.1.0) by other libraries; Play flags that as
     // outdated. Declaring it here makes Gradle use this newer one everywhere.
-    implementation("androidx.fragment:fragment:1.8.6")
+    implementation("androidx.fragment:fragment:1.8.9")
 
     val camerax = "1.4.2"
     implementation("androidx.camera:camera-core:$camerax")
@@ -77,7 +77,7 @@ dependencies {
     implementation("com.google.android.gms:play-services-location:21.3.0")
     implementation("org.osmdroid:osmdroid-android:6.1.20")
     implementation("androidx.exifinterface:exifinterface:1.4.0")
-    implementation("androidx.core:core-splashscreen:1.0.1")
+    implementation("androidx.core:core-splashscreen:1.2.0")
 
     // Play In-App Updates (non-blocking update popup, com.wizlabs.update). No ad SDK: ads come later via AdMob.
     implementation("com.google.android.play:app-update:2.1.0")
