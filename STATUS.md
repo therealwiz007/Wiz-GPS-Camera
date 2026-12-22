@@ -136,3 +136,10 @@ Sent for review: 8 changes (Publishing overview: "Changes in review", quick chec
 | Date | Installs (dashboard) | Install base | Crash rate | ANR rate | Avg rating | Source / gaps |
 |---|---|---|---|---|---|---|
 | 2026-12-06 | n/a | n/a | n/a | n/a | n/a | Play dashboard showed no values (5.1.0 (13) in review). Not read: other KPIs |
+
+## KPIs 2026-12-22 (Haiku pull)
+
+| Date | Production (live) | Alpha / closed | Review / publishing | Installs 28 d (card) | Device acq. 28 d | Conversion 90 d | Avg rating | Crash | ANR | Vitals recs | Gaps |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-22 | 14 (5.2.0) 100 % since Dec 12, install base 82.6 % | not read | not read | 19 | 21 | 55.06 % | n/a | n/a | n/a | 3: edge-to-edge display / deprecated edge-to-edge APIs / R8 | MAU 38 |
+
