@@ -1,3 +1,32 @@
+# STATUS - Wiz GPS Camera 5.3.0 (15) - branch `feat/gpscamera-5.3.0`
+
+## 5.3.0 (15) results (2026-12-22)
+- Base: main aac7509 (5.2.0 (14), live on Production; KPI row committed first). Regular update, necessary-only list from GPSCamera_5.3.0_HANDOFF.md.
+- Build: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease` **PASS**; **134 tests, 0 failures** (baseline 120; +14: BatchRestampTest 11, WatermarkTest 3). Release APK (unsigned) 4,975,068 B (5.2.0: 5,313,272), AAB 5,947,154 B (<10 MB, no split).
+- Permissions unchanged (CAMERA, VIBRATE, FINE/COARSE location, INTERNET, ACCESS_NETWORK_STATE). Data safety and privacy policy unchanged (v1.5): the system photo picker gives temporary read access to the chosen photos only.
+- Emulator wiz35 API 35 (shared, lock file used; waited ~38 min for the other Sonnet): debug and R8 release builds installed, dumpsys 5.3.0 / 15 every time (evidence/install-version-log.txt). Shots in store-assets/qa/2026-12-22/.
+
+## Build list
+1. **Edge-to-edge: DONE.** `WizEdgeToEdge` replaces `enableEdgeToEdge()`; app grep 0; release APK dexdump: setStatusBarColor / setNavigationBarColor / DividerColor / cutout mode 0 (5.2.0 still had library callers); `setDecorFitsSystemWindows` only inside androidx WindowCompat (same as the PDF Master pilot). evidence/edge-to-edge.md.
+2. **R8/vitals: DONE (partly).** Broad osmdroid keep removed (`-dontwarn` only); release build tested: stamp map tile, capture, site report PDF (152 KB), re-stamp (evidence/r8-osmdroid.md). largeHeap KEPT (a 12 MP test cannot run on the emulator; evidence/largeheap-decision.md). `ndk.debugSymbolLevel = FULL` set; the AAB has no symbols to ship because the 3 native libs are prebuilt stripped AndroidX ones (evidence/native-symbols.md), so the Play warning may stay.
+3. **Batch re-stamp: DONE.** Gallery top bar add-photo icon -> system photo picker (<=100, no permission) -> options dialog (style FULL/COMPACT/TEXT_ONLY, date/time from each photo or now, place from photo if saved / my location now / no location, optional place name) -> progress + cancel -> copies in Pictures/Wiz GPS Camera/Re-stamped (project sub-folder when a project is active). 3 taps. Originals sha256 verified unchanged. Not added to the tamper ledger; EXIF UserComment `restamp=1`. Free-space check (8 MB per photo planning figure). Address lookup of a photo's own GPS stops after 3 misses (offline).
+4. **Watermark/logo UI: verified + fixed.** Both already had Settings UI and show on the live preview; watermark had no length limit and could run off the photo. Now 40 chars (counter), ellipsis above 70 % of the photo width (`Watermark`, tests).
+5. **Offline map area: NOT DONE.** osmdroid CacheManager throws `TileSourcePolicyException` for MAPNIK (tile policy flags bulk + preventive download off, matching the OSM tile usage policy). Bypassing it would break that policy (evidence/offline-map-not-done.md). Needs an Opus decision (other tile provider or tile pack).
+6. **Polish: partly.** GPS chip: grows with system font (to 1.6x) and drops the "· 7 s" age at 1.3x+ (font 2.0 shot: font2-camera-chip.png). Report haptic: already wired (`Slot.EXPORT_DONE` in runExport for every kind incl. report; re-stamp uses it too); no vibrator on the emulator so the buzz is NOT TESTED. Idle CPU: NOT DONE (Iris alive loop is the S1 design; before/after not measured); one sample on gallery/camera release build 0-1 %, PSS 52 MB.
+7. **Version/docs: DONE.** 5.3.0 (15), README, changelogs/15.txt x15 (en + hi hand-written, others machine translated), 15-locale strings. wiz-update copy re-synced from master 1.3 (only `UpdateStrings.BODY` differed).
+
+## Findings
+- Android hides a photo's GPS from apps that read it through the picker/MediaStore (needs ACCESS_MEDIA_LOCATION, a new permission). So "place from the photo" only works when the source file keeps its location; default is "My location now" with "No location" and a typed place name as options. A photo with no readable GPS never borrows the current location unless the user picks it.
+- EXIF date-times are wall-clock text: androidx `getDateTimeOriginal()` assumed UTC and shifted the stamp by +5:30 on the emulator (found in the first run). Fixed with `parseExifTime` (offset tag, else the stamp time zone) + test.
+- Site report and capture still work with the narrowed R8 rules (release build).
+- Emulator camera is a fixed virtual scene; the stamped 12 MP worst case is not reproducible here.
+
+## Decisions taken (5.3.0)
+1. Photo source = system photo picker (no READ_MEDIA_IMAGES). 2. Re-stamp copies stay out of the integrity ledger and get no Verified badge; the dialog says so. 3. Default place = My location now (the only source that is reliably available); "From photo (if saved)" kept for files that keep GPS. 4. Offline map NOT DONE for policy reasons, not effort. 5. largeHeap kept. 6. `Watermark` cap 40. 7. No sound/mascot/listing changes. 8. wiz-update master's card wording (`UpdateStrings.BODY` "New fixes and features.") taken as is: the handoff said to confirm sync, and master wins over the 5.2.0 hand edit.
+
+## Standard debt (carried)
+- S1: idle CPU with Iris ~7 % on the emulator (not re-measured). S4/S5: API 26/36, TalkBack, en-XA/ar-XB, landscape, 3-button nav, tablet not tested. S9: re-check ~2026-12-29 / 2027-01-05. S11: notification skipped. S12: Photo Fit link availability.
+
 # STATUS - Wiz GPS Camera 5.2.0 (14) - branch `feat/gps-camera-5.2.0`
 
 ## 5.2.0 (14) results (2026-12-12)

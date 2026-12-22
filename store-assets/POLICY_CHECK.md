@@ -31,7 +31,7 @@ Result: no new data is collected by the developer or shared with a third party. 
 - Family icons are the apps' own launcher art (Wiz Labs); no third-party artwork. PASS
 
 ## 5. Privacy policy
-- `privacy-policy.html` (root) and `app/src/main/assets/privacy-policy.html` are identical, Version 1.5, effective 12 December 2026, contact valvetecho77@gmail.com, new paragraph covering the site report, the share link, the feedback mail and More Wiz apps. `grep -r blazewizofficial` outside build/, .git, dist = 0. PASS
+- `privacy-policy.html` (root) and `app/src/main/assets/privacy-policy.html` are identical, Version 1.5, effective 12 December 2026, contact valvetecho77@gmail.com, new paragraph covering the site report, the share link, the feedback mail and More Wiz apps. `grep -r old-contact` outside build/, .git, dist = 0. PASS
 - The public Pages copy (therealwiz007.github.io) goes live after merge: Haiku pushes it. NOT DONE until merge.
 
 ## 6. Play listing and forms
