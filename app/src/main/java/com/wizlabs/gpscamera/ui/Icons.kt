@@ -15,6 +15,7 @@ import androidx.compose.ui.unit.dp
  */
 object Icons {
     object Filled {
+        val AddPhoto by lazy { line("AddPhoto", "M4 8h11v12H4z M4 17l3.5-3.5 3 3 M18 3v6 M15 6h6") }
         val Add by lazy { line("Add", "M12 5v14 M5 12h14") }
         val ArrowBack by lazy { line("ArrowBack", "M19 12H5 M11 6l-6 6 6 6", true) }
         val AspectRatio by lazy { line("AspectRatio", "M3 6h18v12H3z M7 10v4h3 M17 14v-4h-3") }

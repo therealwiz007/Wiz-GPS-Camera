@@ -1,0 +1,3 @@
+Neu: Stempeln Sie Fotos, die Sie schon haben. Tippen Sie in der Galerie auf das Symbol „Foto hinzufügen“, wählen Sie Fotos, Stil, Datum und Ort und speichern Sie gestempelte Kopien. Ihre Originale bleiben unverändert.
+Der GPS-Genauigkeits-Chip bleibt bei großer Schrift lesbar, und lange Wasserzeichen laufen nicht mehr über den Fotorand.
+Im Hintergrund: Updates für neuere Android-Versionen.

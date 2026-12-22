@@ -1,0 +1,3 @@
+Baru: beri stempel pada foto yang sudah Anda punya. Di Galeri, ketuk ikon tambah foto, pilih foto, gaya, tanggal, dan tempat, lalu simpan salinan bercap. Foto asli tidak pernah diubah.
+Chip akurasi GPS tetap terbaca dengan teks besar, dan watermark panjang tidak lagi keluar dari foto.
+Di balik layar: pembaruan untuk versi Android terbaru.

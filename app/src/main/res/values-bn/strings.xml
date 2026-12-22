@@ -355,4 +355,36 @@
     <string name="fam_bill">বিল, রসিদ ও ওয়ারেন্টি এক জায়গায়</string>
     <string name="fam_dip">জ্বালানি ট্যাংকের ডিপ চার্ট</string>
     <string name="fam_fuel">১৫°C-এ জ্বালানির ঘনত্ব, মুহূর্তে</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">ফোনের ছবিতে স্ট্যাম্প দিন</string>
+    <string name="restamp_title">বিদ্যমান ছবিতে স্ট্যাম্প দিন</string>
+    <string name="restamp_copies_note">মূল ছবি অপরিবর্তিত থাকে</string>
+    <string name="restamp_template">স্ট্যাম্পের ধরন</string>
+    <string name="restamp_time">তারিখ ও সময়</string>
+    <string name="restamp_time_photo">প্রতিটি ছবি থেকে</string>
+    <string name="restamp_time_now">এখন</string>
+    <string name="restamp_place">স্থান</string>
+    <string name="restamp_place_photo">ছবি থেকে (থাকলে)</string>
+    <string name="restamp_place_none">কোনো অবস্থান নয়</string>
+    <string name="restamp_place_hint">অনেক ফোন ছবির সংরক্ষিত অবস্থান অ্যাপ থেকে লুকিয়ে রাখে। "আমার বর্তমান অবস্থান" বেছে নিন বা স্থানের নাম লিখুন।</string>
+    <string name="restamp_place_current">আমার বর্তমান অবস্থান</string>
+    <string name="restamp_place_text">স্থানের নাম (ঐচ্ছিক)</string>
+    <string name="restamp_not_verified">কপিতে শুধু স্ট্যাম্প থাকে। অ্যাপে তোলা ছবির মতো এগুলোর কারসাজি-পরীক্ষা হয় না।</string>
+    <string name="restamp_start">স্ট্যাম্প দিন</string>
+    <string name="restamp_progress">%2$d এর মধ্যে %1$d স্ট্যাম্প হচ্ছে…</string>
+    <string name="restamp_done_title">সম্পন্ন</string>
+    <string name="restamp_stopped">থামানো হয়েছে</string>
+    <string name="restamp_where">Pictures/Wiz GPS Camera/%1$s-এ সংরক্ষিত। আপনার মূল ছবি বদলানো হয়নি।</string>
+    <string name="restamp_low_space_title">পর্যাপ্ত খালি জায়গা নেই</string>
+    <string name="restamp_low_space_body">এই কপিগুলোর জন্য প্রায় %1$d MB দরকার। জায়গা খালি করে আবার চেষ্টা করুন।</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%dটি কপি সংরক্ষিত</item>
+        <item quantity="other">%dটি কপি সংরক্ষিত</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%dটি ছবিতে স্ট্যাম্প দেওয়া যায়নি</item>
+        <item quantity="other">%dটি ছবিতে স্ট্যাম্প দেওয়া যায়নি</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d মি</string>
 </resources>

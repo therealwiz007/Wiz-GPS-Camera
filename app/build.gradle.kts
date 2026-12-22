@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.gpscamera"
         minSdk = 29
         targetSdk = 36
-        versionCode = 14
-        versionName = "5.2.0"
+        versionCode = 15
+        versionName = "5.3.0"
     }
 
     // Ship only the app's own locales (drops dozens of unused library translations).
@@ -30,6 +30,8 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
+            // Native debug symbols go into the AAB so Play's "no debug symbols" warning clears (5.3.0).
+            ndk { debugSymbolLevel = "FULL" }
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             val ks = System.getenv("KEYSTORE_FILE")
             if (!ks.isNullOrBlank()) {

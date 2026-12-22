@@ -1,0 +1,3 @@
+Novo: carimbe fotos que você já tem. Na Galeria, toque no ícone de adicionar foto, escolha fotos, estilo, data e local e salve cópias carimbadas. Seus originais nunca são alterados.
+O indicador de precisão do GPS fica legível com texto grande e marcas d'água longas não saem mais da foto.
+Por dentro: melhorias para versões novas do Android.

@@ -355,4 +355,34 @@
     <string name="fam_bill">Hóa đơn, biên lai và bảo hành ở một nơi</string>
     <string name="fam_dip">Bảng đo cho bể nhiên liệu</string>
     <string name="fam_fuel">Tỷ trọng nhiên liệu ở 15°C, tức thì</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Đóng dấu ảnh trong điện thoại</string>
+    <string name="restamp_title">Đóng dấu ảnh có sẵn</string>
+    <string name="restamp_copies_note">Ảnh gốc được giữ nguyên</string>
+    <string name="restamp_template">Kiểu dấu</string>
+    <string name="restamp_time">Ngày và giờ</string>
+    <string name="restamp_time_photo">Theo từng ảnh</string>
+    <string name="restamp_time_now">Bây giờ</string>
+    <string name="restamp_place">Địa điểm</string>
+    <string name="restamp_place_photo">Từ ảnh (nếu có)</string>
+    <string name="restamp_place_none">Không có vị trí</string>
+    <string name="restamp_place_hint">Nhiều điện thoại ẩn vị trí lưu trong ảnh khỏi ứng dụng. Hãy chọn Vị trí hiện tại của tôi hoặc nhập tên địa điểm.</string>
+    <string name="restamp_place_current">Vị trí hiện tại của tôi</string>
+    <string name="restamp_place_text">Tên địa điểm (không bắt buộc)</string>
+    <string name="restamp_not_verified">Bản sao chỉ có dấu. Không được kiểm tra chỉnh sửa như ảnh chụp trong ứng dụng.</string>
+    <string name="restamp_start">Đóng dấu</string>
+    <string name="restamp_progress">Đang đóng dấu %1$d/%2$d…</string>
+    <string name="restamp_done_title">Xong</string>
+    <string name="restamp_stopped">Đã dừng</string>
+    <string name="restamp_where">Đã lưu vào Pictures/Wiz GPS Camera/%1$s. Ảnh gốc không bị thay đổi.</string>
+    <string name="restamp_low_space_title">Không đủ dung lượng trống</string>
+    <string name="restamp_low_space_body">Các bản sao cần khoảng %1$d MB. Hãy giải phóng dung lượng rồi thử lại.</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">Đã lưu %d bản sao</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">Không thể đóng dấu %d ảnh</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

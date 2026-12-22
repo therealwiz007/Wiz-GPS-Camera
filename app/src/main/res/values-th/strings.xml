@@ -355,4 +355,34 @@
     <string name="fam_bill">บิล ใบเสร็จ และประกันไว้ในที่เดียว</string>
     <string name="fam_dip">ตารางวัดระดับถังน้ำมัน</string>
     <string name="fam_fuel">ความหนาแน่นเชื้อเพลิงที่ 15°C ทันที</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">ประทับตราภาพในโทรศัพท์</string>
+    <string name="restamp_title">ประทับตราภาพที่มีอยู่</string>
+    <string name="restamp_copies_note">ภาพต้นฉบับไม่ถูกเปลี่ยนแปลง</string>
+    <string name="restamp_template">สไตล์ตราประทับ</string>
+    <string name="restamp_time">วันที่และเวลา</string>
+    <string name="restamp_time_photo">จากแต่ละภาพ</string>
+    <string name="restamp_time_now">ตอนนี้</string>
+    <string name="restamp_place">สถานที่</string>
+    <string name="restamp_place_photo">จากภาพ (ถ้ามี)</string>
+    <string name="restamp_place_none">ไม่ระบุตำแหน่ง</string>
+    <string name="restamp_place_hint">โทรศัพท์หลายเครื่องซ่อนตำแหน่งที่บันทึกในภาพจากแอป เลือก "ตำแหน่งปัจจุบันของฉัน" หรือพิมพ์ชื่อสถานที่</string>
+    <string name="restamp_place_current">ตำแหน่งปัจจุบันของฉัน</string>
+    <string name="restamp_place_text">ชื่อสถานที่ (ไม่บังคับ)</string>
+    <string name="restamp_not_verified">สำเนามีเฉพาะตราประทับ และไม่มีการตรวจการแก้ไขเหมือนภาพที่ถ่ายในแอป</string>
+    <string name="restamp_start">ประทับตรา</string>
+    <string name="restamp_progress">กำลังประทับตรา %1$d จาก %2$d…</string>
+    <string name="restamp_done_title">เสร็จแล้ว</string>
+    <string name="restamp_stopped">หยุดแล้ว</string>
+    <string name="restamp_where">บันทึกไว้ใน Pictures/Wiz GPS Camera/%1$s ภาพต้นฉบับไม่ถูกเปลี่ยนแปลง</string>
+    <string name="restamp_low_space_title">พื้นที่ว่างไม่พอ</string>
+    <string name="restamp_low_space_body">สำเนาเหล่านี้ใช้ประมาณ %1$d MB โปรดเพิ่มพื้นที่ว่างแล้วลองใหม่</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">บันทึกสำเนาแล้ว %d ภาพ</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">ประทับตราไม่สำเร็จ %d ภาพ</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d ม.</string>
 </resources>

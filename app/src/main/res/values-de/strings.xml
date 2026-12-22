@@ -359,4 +359,36 @@
     <string name="fam_bill">Rechnungen, Belege und Garantien an einem Ort</string>
     <string name="fam_dip">Peiltabellen für Kraftstofftanks</string>
     <string name="fam_fuel">Kraftstoffdichte bei 15 °C, sofort</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Fotos vom Handy stempeln</string>
+    <string name="restamp_title">Vorhandene Fotos stempeln</string>
+    <string name="restamp_copies_note">Originale bleiben unverändert</string>
+    <string name="restamp_template">Stempelstil</string>
+    <string name="restamp_time">Datum und Uhrzeit</string>
+    <string name="restamp_time_photo">Aus jedem Foto</string>
+    <string name="restamp_time_now">Jetzt</string>
+    <string name="restamp_place">Ort</string>
+    <string name="restamp_place_photo">Aus dem Foto (falls vorhanden)</string>
+    <string name="restamp_place_none">Kein Ort</string>
+    <string name="restamp_place_hint">Viele Handys verbergen den im Foto gespeicherten Ort vor Apps. Wählen Sie „Mein aktueller Standort“ oder geben Sie einen Ortsnamen ein.</string>
+    <string name="restamp_place_current">Mein aktueller Standort</string>
+    <string name="restamp_place_text">Ortsname (optional)</string>
+    <string name="restamp_not_verified">Kopien tragen nur den Stempel. Sie werden nicht wie in der App aufgenommene Fotos auf Manipulation geprüft.</string>
+    <string name="restamp_start">Stempeln</string>
+    <string name="restamp_progress">Stempel %1$d von %2$d…</string>
+    <string name="restamp_done_title">Fertig</string>
+    <string name="restamp_stopped">Gestoppt</string>
+    <string name="restamp_where">Gespeichert in Pictures/Wiz GPS Camera/%1$s. Ihre Originale wurden nicht verändert.</string>
+    <string name="restamp_low_space_title">Nicht genug freier Speicher</string>
+    <string name="restamp_low_space_body">Diese Kopien brauchen etwa %1$d MB. Geben Sie Speicher frei und versuchen Sie es erneut.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d Kopie gespeichert</item>
+        <item quantity="other">%d Kopien gespeichert</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d Foto konnte nicht gestempelt werden</item>
+        <item quantity="other">%d Fotos konnten nicht gestempelt werden</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

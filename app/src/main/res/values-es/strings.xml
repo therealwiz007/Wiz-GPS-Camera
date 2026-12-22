@@ -359,4 +359,36 @@
     <string name="fam_bill">Facturas, recibos y garantías en un solo lugar</string>
     <string name="fam_dip">Tablas de aforo para tanques de combustible</string>
     <string name="fam_fuel">Densidad del combustible a 15 °C, al instante</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Sellar fotos de tu teléfono</string>
+    <string name="restamp_title">Sellar fotos existentes</string>
+    <string name="restamp_copies_note">Los originales no se tocan</string>
+    <string name="restamp_template">Estilo del sello</string>
+    <string name="restamp_time">Fecha y hora</string>
+    <string name="restamp_time_photo">De cada foto</string>
+    <string name="restamp_time_now">Ahora</string>
+    <string name="restamp_place">Lugar</string>
+    <string name="restamp_place_photo">De la foto (si existe)</string>
+    <string name="restamp_place_none">Sin ubicación</string>
+    <string name="restamp_place_hint">Muchos teléfonos ocultan a las apps la ubicación guardada en una foto. Elige Mi ubicación actual o escribe un nombre de lugar.</string>
+    <string name="restamp_place_current">Mi ubicación actual</string>
+    <string name="restamp_place_text">Nombre del lugar (opcional)</string>
+    <string name="restamp_not_verified">Las copias llevan solo el sello. No tienen la comprobación de manipulación de las fotos tomadas en la app.</string>
+    <string name="restamp_start">Sellar</string>
+    <string name="restamp_progress">Sellando %1$d de %2$d…</string>
+    <string name="restamp_done_title">Listo</string>
+    <string name="restamp_stopped">Detenido</string>
+    <string name="restamp_where">Guardado en Pictures/Wiz GPS Camera/%1$s. Tus originales no se modificaron.</string>
+    <string name="restamp_low_space_title">No hay espacio libre suficiente</string>
+    <string name="restamp_low_space_body">Estas copias necesitan unos %1$d MB. Libera espacio e inténtalo de nuevo.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d copia guardada</item>
+        <item quantity="other">%d copias guardadas</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">No se pudo sellar %d foto</item>
+        <item quantity="other">No se pudieron sellar %d fotos</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

@@ -383,7 +383,8 @@ fun SettingsScreen(
                 }
                 OutlinedTextField(
                     value = s.watermark,
-                    onValueChange = { v -> repo.update { it.copy(watermark = v) } },
+                    onValueChange = { v -> repo.update { it.copy(watermark = Watermark.limit(v)) } },
+                    supportingText = { Text("${s.watermark.length}/${Watermark.MAX_CHARS}") },
                     label = { Text(stringResource(R.string.watermark_hint)) },
                     singleLine = true,
                     shape = RoundedCornerShape(14.dp),

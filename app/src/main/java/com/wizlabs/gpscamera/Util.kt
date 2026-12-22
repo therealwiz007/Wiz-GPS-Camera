@@ -37,6 +37,13 @@ object DecodeSpec {
     }
 }
 
+/** Custom watermark text: capped and single-line while typing; trimmed when drawn. */
+object Watermark {
+    const val MAX_CHARS = 40
+    fun limit(raw: String): String = raw.replace('\n', ' ').replace('\r', ' ').take(MAX_CHARS)
+    fun shown(raw: String): String = limit(raw).trim()
+}
+
 object ImageUtil {
     /** Decoder options with an explicit config and sample size (every decode in the app goes through one of these). */
     fun options(sample: Int = 1, bounds: Boolean = false) = BitmapFactory.Options().apply {

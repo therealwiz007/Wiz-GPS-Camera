@@ -359,4 +359,36 @@
     <string name="fam_bill">Contas, recibos e garantias em um só lugar</string>
     <string name="fam_dip">Tabelas de aferição para tanques de combustível</string>
     <string name="fam_fuel">Densidade do combustível a 15 °C, na hora</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Carimbar fotos do seu celular</string>
+    <string name="restamp_title">Carimbar fotos existentes</string>
+    <string name="restamp_copies_note">Os originais não são alterados</string>
+    <string name="restamp_template">Estilo do carimbo</string>
+    <string name="restamp_time">Data e hora</string>
+    <string name="restamp_time_photo">De cada foto</string>
+    <string name="restamp_time_now">Agora</string>
+    <string name="restamp_place">Local</string>
+    <string name="restamp_place_photo">Da foto (se houver)</string>
+    <string name="restamp_place_none">Sem localização</string>
+    <string name="restamp_place_hint">Muitos celulares escondem dos apps a localização salva na foto. Escolha Minha localização agora ou digite um nome de local.</string>
+    <string name="restamp_place_current">Minha localização agora</string>
+    <string name="restamp_place_text">Nome do local (opcional)</string>
+    <string name="restamp_not_verified">As cópias levam só o carimbo. Elas não têm a verificação de adulteração das fotos tiradas no app.</string>
+    <string name="restamp_start">Carimbar</string>
+    <string name="restamp_progress">Carimbando %1$d de %2$d…</string>
+    <string name="restamp_done_title">Pronto</string>
+    <string name="restamp_stopped">Interrompido</string>
+    <string name="restamp_where">Salvo em Pictures/Wiz GPS Camera/%1$s. Seus originais não foram alterados.</string>
+    <string name="restamp_low_space_title">Espaço livre insuficiente</string>
+    <string name="restamp_low_space_body">Estas cópias precisam de cerca de %1$d MB. Libere espaço e tente de novo.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d cópia salva</item>
+        <item quantity="other">%d cópias salvas</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d foto não pôde ser carimbada</item>
+        <item quantity="other">%d fotos não puderam ser carimbadas</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

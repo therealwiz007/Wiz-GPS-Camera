@@ -1,10 +1,3 @@
-# largeHeap decision (5.2.0): KEPT
+# largeHeap decision (5.3.0): KEPT again
 
-Test (emulator wiz35, API 35, heap growth limit 192 MB, largeHeap 576 MB), release build, debug-signed for local install:
-| Build | 3 photos at the camera's maximum | 41-photo site report (42 pages, 4.7 MB) | Result |
-|---|---|---|---|
-| largeHeap=true (5.2.0 code) | OK | OK, Java heap flat ~33 MB | PASS |
-| largeHeap removed (temporary build) | OK | OK, Java heap ~30 MB | PASS |
-
-Why it is still kept: the emulator's virtual camera tops out at 1920x1440 (2.8 MP), so neither run reaches the worst case the Settings allow (16 MP). A 16 MP capture is ~64 MB decoded, and the rotated copy doubles it to ~128 MB at the same moment, plus the app's own ~60 MB. That does not fit the 128-192 MB limit of many phones. Without largeHeap the capture would either OOM or, with the new `DecodeSpec.captureSample` guard, be saved at half resolution, which the release must never do (saved photo quality stays identical). The streamed report and the sampled decodes no longer need the big heap, so the only remaining reason is the single full-size capture.
-Next step to retire it for real: capture and rotate in one pass (decode with a region decoder or rotate via the stamp canvas) so the peak is one bitmap, then re-test on a real 16 MP phone.
+The 5.2.0 test (store-assets history, same file in main) showed a 3-photo capture and a 41-photo report pass with and without largeHeap on the emulator, but the emulator camera tops out at 1920x1440 (2.8 MP) so a 12 MP stamp + report cannot be exercised there. A 12 MP capture decoded + rotated copy is ~96 MB at once, which does not fit the 128-192 MB limit of many phones. 5.3.0 did not change the capture path, and batch re-stamp decodes every picked photo at full resolution (guarded by DecodeSpec.captureSample), so the same worst case applies. No evidence that it can go; handoff rule "keep only if a 12 MP test OOMs" cannot be satisfied or refuted on this laptop. Next step: single-pass rotate (region decode) and a real 12-16 MP phone test, then drop the flag.

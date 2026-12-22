@@ -1,0 +1,3 @@
+New: stamp photos you already have. In Gallery tap the add-photo icon, pick photos, choose style, date and place, and save stamped copies. Your originals are never changed.
+The GPS accuracy chip stays readable with large text, and long watermark text no longer runs off the photo.
+Under the hood: updates for newer Android versions.

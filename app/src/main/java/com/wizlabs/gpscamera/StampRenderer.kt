@@ -168,6 +168,8 @@ object StampRenderer {
             val title: String
             var street: String? = null
             when {
+                // Batch re-stamp with a typed place name but no coordinates: the name is the title.
+                !hasFix && !addr.isNullOrBlank() -> title = addr
                 !hasFix -> title = "Location unavailable"
                 addr == null -> title = "Address unavailable"
                 else -> {
@@ -322,11 +324,14 @@ object StampRenderer {
         }
 
         // ---- Watermark -----------------------------------------------------------------------
-        if (s.watermark.isNotBlank()) {
+        val mark = Watermark.shown(s.watermark)
+        if (mark.isNotEmpty()) {
             val wm = paint(0xB0FFFFFF.toInt(), 22f * scale, "sans-serif-medium", true, scale)
             wm.textAlign = Paint.Align.RIGHT
             val baseline = if (s.position == StampPosition.TOP) h - margin else margin + wm.textSize
-            canvas.drawText(s.watermark, w - margin, baseline, wm)
+            // never wider than 70 % of the photo: long text is shortened with an ellipsis instead of running off the edge
+            val fitted = TextUtils.ellipsize(mark, wm, w * 0.7f, TextUtils.TruncateAt.END).toString()
+            canvas.drawText(fitted, w - margin, baseline, wm)
         }
     }
 
