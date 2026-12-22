@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">Из каждого фото</string>
     <string name="restamp_time_now">Сейчас</string>
     <string name="restamp_place">Место</string>
-    <string name="restamp_place_photo">Из каждого фото</string>
+    <string name="restamp_place_photo">Из фото (если есть)</string>
+    <string name="restamp_place_none">Без места</string>
+    <string name="restamp_place_hint">Многие телефоны скрывают от приложений место, сохранённое в фото. Выберите «Моё местоположение сейчас» или введите название места.</string>
     <string name="restamp_place_current">Моё местоположение сейчас</string>
     <string name="restamp_place_text">Название места (необязательно)</string>
     <string name="restamp_not_verified">В копиях только штамп. Их подлинность не проверяется, как у фото, снятых в приложении.</string>

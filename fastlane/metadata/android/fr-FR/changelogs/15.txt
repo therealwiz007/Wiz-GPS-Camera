@@ -1,0 +1,3 @@
+Nouveau : tamponnez les photos que vous avez déjà. Dans la galerie, touchez l’icône d’ajout de photo, choisissez les photos, le style, la date et le lieu, puis enregistrez des copies tamponnées. Vos originaux ne sont jamais modifiés.
+La pastille de précision GPS reste lisible avec un grand texte, et un long filigrane ne déborde plus de la photo.
+En coulisses : mises à jour pour les versions récentes d’Android.

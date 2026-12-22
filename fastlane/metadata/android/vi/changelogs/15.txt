@@ -1,0 +1,3 @@
+Mới: đóng dấu ảnh bạn đã có. Trong Thư viện, chạm biểu tượng thêm ảnh, chọn ảnh, kiểu dấu, ngày và địa điểm rồi lưu bản sao có dấu. Ảnh gốc không bao giờ bị thay đổi.
+Chip độ chính xác GPS vẫn dễ đọc khi chữ lớn, và hình mờ dài không còn tràn ra ngoài ảnh.
+Bên trong: cập nhật cho các phiên bản Android mới.

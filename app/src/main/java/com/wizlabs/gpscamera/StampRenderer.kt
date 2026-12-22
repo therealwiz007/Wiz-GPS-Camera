@@ -168,6 +168,8 @@ object StampRenderer {
             val title: String
             var street: String? = null
             when {
+                // Batch re-stamp with a typed place name but no coordinates: the name is the title.
+                !hasFix && !addr.isNullOrBlank() -> title = addr
                 !hasFix -> title = "Location unavailable"
                 addr == null -> title = "Address unavailable"
                 else -> {

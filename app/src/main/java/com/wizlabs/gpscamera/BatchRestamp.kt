@@ -30,7 +30,7 @@ object BatchRestamp {
     const val FOLDER = "Re-stamped"
 
     enum class TimeSource { PHOTO, NOW }
-    enum class PlaceSource { PHOTO, CURRENT }
+    enum class PlaceSource { PHOTO, CURRENT, NONE }
 
     data class Options(
         val template: StampTemplate,
@@ -48,18 +48,36 @@ object BatchRestamp {
         curLat: Double?, curLon: Double?, nowMs: Long, o: Options
     ): Resolved {
         val photoGps = photoLat != null && photoLon != null && photoLat in -90.0..90.0 && photoLon in -180.0..180.0
-        val useCurrentPlace = o.place == PlaceSource.CURRENT || !photoGps
-        val lat = if (useCurrentPlace) curLat else photoLat
-        val lon = if (useCurrentPlace) curLon else photoLon
+        // "From each photo" never borrows the phone's current location for a photo that has none (that would be a false place).
+        val useCurrentPlace = o.place == PlaceSource.CURRENT
+        val noPlace = o.place == PlaceSource.NONE
+        val lat = if (noPlace) null else if (useCurrentPlace) curLat else if (photoGps) photoLat else null
+        val lon = if (noPlace) null else if (useCurrentPlace) curLon else if (photoGps) photoLon else null
         val photoTimeOk = photoTimeMs != null && photoTimeMs > 0L
         val usePhotoTime = o.time == TimeSource.PHOTO && photoTimeOk
         return Resolved(
             lat = if (lat != null && lon != null) lat else null,
             lon = if (lat != null && lon != null) lon else null,
             timeMs = if (usePhotoTime) photoTimeMs!! else nowMs,
-            usedPhotoGps = !useCurrentPlace && photoGps,
+            usedPhotoGps = !noPlace && !useCurrentPlace && photoGps,
             usedPhotoTime = usePhotoTime
         )
+    }
+
+    /**
+     * EXIF date-times are wall-clock text ("yyyy:MM:dd HH:mm:ss") without a zone: read them in [offset] when the photo has
+     * one ("+05:30"), else in [zone]. Null when missing or not a real date.
+     */
+    fun parseExifTime(dt: String?, offset: String?, zone: java.util.TimeZone): Long? {
+        val text = dt?.trim().orEmpty()
+        if (text.length < 19) return null
+        val tz = offset?.trim()?.takeIf { Regex("[+-]\\d\\d:\\d\\d").matches(it) }?.let { java.util.TimeZone.getTimeZone("GMT$it") } ?: zone
+        return try {
+            val f = SimpleDateFormat("yyyy:MM:dd HH:mm:ss", Locale.US).apply { timeZone = tz; isLenient = false }
+            f.parse(text.take(19))?.time?.takeIf { it > 0L }
+        } catch (e: Exception) {
+            null
+        }
     }
 
     /** Address line: custom text wins; otherwise the looked-up address (null = coordinates only). */
@@ -135,7 +153,9 @@ object BatchRestamp {
             rotation = ex.rotationDegrees
             flipped = ex.isFlipped
             ex.latLong?.let { pLat = it[0]; pLon = it[1] }
-            pTime = ex.dateTimeOriginal ?: ex.dateTime
+            val raw = ex.getAttribute(ExifInterface.TAG_DATETIME_ORIGINAL) ?: ex.getAttribute(ExifInterface.TAG_DATETIME)
+            val off = ex.getAttribute(ExifInterface.TAG_OFFSET_TIME_ORIGINAL) ?: ex.getAttribute(ExifInterface.TAG_OFFSET_TIME)
+            pTime = parseExifTime(raw, off, StampFormat.zone(s))
         } ?: return false
 
         val now = TimeSync.now().millis
@@ -170,7 +190,13 @@ object BatchRestamp {
             timeMs = r.timeMs, timeStatus = TimeSync.Status.DEVICE, clockDeviationMs = 0L, mock = false,
             note = s.note.trim(), photoId = newPhotoId(), projectName = project?.name ?: ""
         )
-        StampRenderer.draw(Canvas(bmp), bmp.width, bmp.height, data, s, null, logo)
+        // Map: only a real one from tiles already cached on the phone; otherwise no map (never a placeholder pin).
+        val mapBmp = if (r.lat != null && r.lon != null && s.template == StampTemplate.FULL && s.showMap) ReportMap.thumb(r.lat, r.lon, 400, 400) else null
+        // No coordinates: no coordinate line (and the address line only when a place name was typed).
+        var drawSettings = s.copy(showMap = s.showMap && mapBmp != null)
+        if (r.lat == null) drawSettings = drawSettings.copy(showCoords = false, showAddress = address != null)
+        StampRenderer.draw(Canvas(bmp), bmp.width, bmp.height, data, drawSettings, mapBmp, logo)
+        mapBmp?.recycle()
 
         val tmp = File(app.cacheDir, "wiz_rs_${System.nanoTime()}.jpg")
         try {

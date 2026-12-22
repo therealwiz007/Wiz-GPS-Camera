@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">Her fotoğraftan</string>
     <string name="restamp_time_now">Şimdi</string>
     <string name="restamp_place">Yer</string>
-    <string name="restamp_place_photo">Her fotoğraftan</string>
+    <string name="restamp_place_photo">Fotoğraftan (varsa)</string>
+    <string name="restamp_place_none">Konum yok</string>
+    <string name="restamp_place_hint">Birçok telefon, fotoğrafa kaydedilen konumu uygulamalardan gizler. Şu anki konumum\'u seçin veya bir yer adı yazın.</string>
     <string name="restamp_place_current">Şu anki konumum</string>
     <string name="restamp_place_text">Yer adı (isteğe bağlı)</string>
     <string name="restamp_not_verified">Kopyalar yalnızca damgayı taşır. Uygulamada çekilen fotoğraflar gibi kurcalama denetimi yapılmaz.</string>

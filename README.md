@@ -4,9 +4,15 @@ Wiz Labs Android GPS camera starter project.
 
 ## Identity
 - Application ID: `com.wizlabs.gpscamera`
-- Version: 5.2.0 (versionCode 14)
+- Version: 5.3.0 (versionCode 15)
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
+
+## 5.3.0 (15) stamp existing photos
+- **Stamp existing photos**: Gallery > add-photo icon > pick photos (up to 100, system photo picker, no new permission) > choose style, date/time (each photo's own or now), place (each photo's GPS or current location, optional place name) > stamped COPIES are saved to Pictures/Wiz GPS Camera/Re-stamped. Originals are never touched; copies are not added to the tamper-evidence ledger. Progress, cancel, free-space check, offline-safe address lookup.
+- Edge-to-edge now goes through `WizEdgeToEdge` (no androidx `enableEdgeToEdge()`); the broad osmdroid R8 keep is gone; native debug symbol level FULL.
+- Watermark text is capped at 40 characters (counter in Settings) and shortened with an ellipsis if wider than 70 % of the photo. GPS accuracy chip grows with the system font and drops the age at 1.3x+.
+- Not built: offline map area download (OSM tile policy, see STATUS.md).
 
 ## 5.2.0 (14) site report, lighter start
 - **Site report (PDF)**: cover page (project, date range, photo count, optional "Prepared by"), then 1 or 2 photos per page with the stamp text block and a small map when the tiles are already cached. Streamed page by page, up to 200 photos, progress and cancel. From the gallery's multi-select or a project chip.

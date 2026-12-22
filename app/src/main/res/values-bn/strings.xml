@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">প্রতিটি ছবি থেকে</string>
     <string name="restamp_time_now">এখন</string>
     <string name="restamp_place">স্থান</string>
-    <string name="restamp_place_photo">প্রতিটি ছবি থেকে</string>
+    <string name="restamp_place_photo">ছবি থেকে (থাকলে)</string>
+    <string name="restamp_place_none">কোনো অবস্থান নয়</string>
+    <string name="restamp_place_hint">অনেক ফোন ছবির সংরক্ষিত অবস্থান অ্যাপ থেকে লুকিয়ে রাখে। "আমার বর্তমান অবস্থান" বেছে নিন বা স্থানের নাম লিখুন।</string>
     <string name="restamp_place_current">আমার বর্তমান অবস্থান</string>
     <string name="restamp_place_text">স্থানের নাম (ঐচ্ছিক)</string>
     <string name="restamp_not_verified">কপিতে শুধু স্ট্যাম্প থাকে। অ্যাপে তোলা ছবির মতো এগুলোর কারসাজি-পরীক্ষা হয় না।</string>

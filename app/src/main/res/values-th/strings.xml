@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">จากแต่ละภาพ</string>
     <string name="restamp_time_now">ตอนนี้</string>
     <string name="restamp_place">สถานที่</string>
-    <string name="restamp_place_photo">จากแต่ละภาพ</string>
+    <string name="restamp_place_photo">จากภาพ (ถ้ามี)</string>
+    <string name="restamp_place_none">ไม่ระบุตำแหน่ง</string>
+    <string name="restamp_place_hint">โทรศัพท์หลายเครื่องซ่อนตำแหน่งที่บันทึกในภาพจากแอป เลือก "ตำแหน่งปัจจุบันของฉัน" หรือพิมพ์ชื่อสถานที่</string>
     <string name="restamp_place_current">ตำแหน่งปัจจุบันของฉัน</string>
     <string name="restamp_place_text">ชื่อสถานที่ (ไม่บังคับ)</string>
     <string name="restamp_not_verified">สำเนามีเฉพาะตราประทับ และไม่มีการตรวจการแก้ไขเหมือนภาพที่ถ่ายในแอป</string>

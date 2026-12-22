@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">Dari setiap foto</string>
     <string name="restamp_time_now">Sekarang</string>
     <string name="restamp_place">Tempat</string>
-    <string name="restamp_place_photo">Dari setiap foto</string>
+    <string name="restamp_place_photo">Dari foto (jika ada)</string>
+    <string name="restamp_place_none">Tanpa lokasi</string>
+    <string name="restamp_place_hint">Banyak ponsel menyembunyikan lokasi tersimpan di foto dari aplikasi. Pilih Lokasi saya sekarang atau ketik nama tempat.</string>
     <string name="restamp_place_current">Lokasi saya sekarang</string>
     <string name="restamp_place_text">Nama tempat (opsional)</string>
     <string name="restamp_not_verified">Salinan hanya memuat stempel. Tidak diperiksa keasliannya seperti foto yang diambil di aplikasi.</string>

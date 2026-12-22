@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">Theo từng ảnh</string>
     <string name="restamp_time_now">Bây giờ</string>
     <string name="restamp_place">Địa điểm</string>
-    <string name="restamp_place_photo">Theo từng ảnh</string>
+    <string name="restamp_place_photo">Từ ảnh (nếu có)</string>
+    <string name="restamp_place_none">Không có vị trí</string>
+    <string name="restamp_place_hint">Nhiều điện thoại ẩn vị trí lưu trong ảnh khỏi ứng dụng. Hãy chọn Vị trí hiện tại của tôi hoặc nhập tên địa điểm.</string>
     <string name="restamp_place_current">Vị trí hiện tại của tôi</string>
     <string name="restamp_place_text">Tên địa điểm (không bắt buộc)</string>
     <string name="restamp_not_verified">Bản sao chỉ có dấu. Không được kiểm tra chỉnh sửa như ảnh chụp trong ứng dụng.</string>

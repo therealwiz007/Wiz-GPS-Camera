@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">من كل صورة</string>
     <string name="restamp_time_now">الآن</string>
     <string name="restamp_place">المكان</string>
-    <string name="restamp_place_photo">من كل صورة</string>
+    <string name="restamp_place_photo">من الصورة (إن وُجد)</string>
+    <string name="restamp_place_none">بدون موقع</string>
+    <string name="restamp_place_hint">تخفي هواتف كثيرة موقع الصورة المحفوظ عن التطبيقات. اختر موقعي الآن أو اكتب اسم المكان.</string>
     <string name="restamp_place_current">موقعي الآن</string>
     <string name="restamp_place_text">اسم المكان (اختياري)</string>
     <string name="restamp_not_verified">تحمل النسخ الختم فقط. لا يُفحص تلاعبها مثل الصور الملتقطة داخل التطبيق.</string>

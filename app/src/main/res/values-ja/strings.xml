@@ -365,7 +365,9 @@
     <string name="restamp_time_photo">各写真から</string>
     <string name="restamp_time_now">今</string>
     <string name="restamp_place">場所</string>
-    <string name="restamp_place_photo">各写真から</string>
+    <string name="restamp_place_photo">写真から（保存されている場合）</string>
+    <string name="restamp_place_none">場所なし</string>
+    <string name="restamp_place_hint">多くのスマホは、写真に保存された位置情報をアプリから隠します。「現在地」を選ぶか、場所の名前を入力してください。</string>
     <string name="restamp_place_current">現在地</string>
     <string name="restamp_place_text">場所の名前（任意）</string>
     <string name="restamp_not_verified">コピーにはスタンプのみが付きます。アプリで撮影した写真のような改ざんチェックは行われません。</string>

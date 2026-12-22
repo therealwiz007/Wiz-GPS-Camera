@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">De cada foto</string>
     <string name="restamp_time_now">Ahora</string>
     <string name="restamp_place">Lugar</string>
-    <string name="restamp_place_photo">De cada foto</string>
+    <string name="restamp_place_photo">De la foto (si existe)</string>
+    <string name="restamp_place_none">Sin ubicación</string>
+    <string name="restamp_place_hint">Muchos teléfonos ocultan a las apps la ubicación guardada en una foto. Elige Mi ubicación actual o escribe un nombre de lugar.</string>
     <string name="restamp_place_current">Mi ubicación actual</string>
     <string name="restamp_place_text">Nombre del lugar (opcional)</string>
     <string name="restamp_not_verified">Las copias llevan solo el sello. No tienen la comprobación de manipulación de las fotos tomadas en la app.</string>

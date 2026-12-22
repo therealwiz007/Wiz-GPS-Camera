@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">हर फ़ोटो से</string>
     <string name="restamp_time_now">अभी</string>
     <string name="restamp_place">जगह</string>
-    <string name="restamp_place_photo">हर फ़ोटो से</string>
+    <string name="restamp_place_photo">फ़ोटो से (अगर सहेजी हो)</string>
+    <string name="restamp_place_none">कोई लोकेशन नहीं</string>
+    <string name="restamp_place_hint">कई फ़ोन ऐप्स से फ़ोटो की सहेजी हुई लोकेशन छिपा देते हैं। "मेरी मौजूदा लोकेशन" चुनें या जगह का नाम लिखें।</string>
     <string name="restamp_place_current">मेरी मौजूदा लोकेशन</string>
     <string name="restamp_place_text">जगह का नाम (वैकल्पिक)</string>
     <string name="restamp_not_verified">कॉपी में सिर्फ़ स्टैम्प होता है। ऐप में ली गई फ़ोटो की तरह इनकी छेड़छाड़-जाँच नहीं होती।</string>

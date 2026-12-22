@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">De chaque photo</string>
     <string name="restamp_time_now">Maintenant</string>
     <string name="restamp_place">Lieu</string>
-    <string name="restamp_place_photo">De chaque photo</string>
+    <string name="restamp_place_photo">De la photo (si présent)</string>
+    <string name="restamp_place_none">Sans lieu</string>
+    <string name="restamp_place_hint">Beaucoup de téléphones cachent aux applis le lieu enregistré dans une photo. Choisissez Ma position actuelle ou saisissez un nom de lieu.</string>
     <string name="restamp_place_current">Ma position actuelle</string>
     <string name="restamp_place_text">Nom du lieu (facultatif)</string>
     <string name="restamp_not_verified">Les copies portent seulement le tampon. Elles n’ont pas la vérification d’intégrité des photos prises dans l’appli.</string>

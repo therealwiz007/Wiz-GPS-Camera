@@ -1,0 +1,3 @@
+Nuevo: sella fotos que ya tienes. En Galería toca el icono de añadir foto, elige fotos, estilo, fecha y lugar, y guarda copias selladas. Tus originales nunca se modifican.
+El indicador de precisión GPS se lee bien con texto grande y las marcas de agua largas ya no se salen de la foto.
+Por dentro: mejoras para versiones nuevas de Android.

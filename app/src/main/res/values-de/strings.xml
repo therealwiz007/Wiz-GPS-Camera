@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">Aus jedem Foto</string>
     <string name="restamp_time_now">Jetzt</string>
     <string name="restamp_place">Ort</string>
-    <string name="restamp_place_photo">Aus jedem Foto</string>
+    <string name="restamp_place_photo">Aus dem Foto (falls vorhanden)</string>
+    <string name="restamp_place_none">Kein Ort</string>
+    <string name="restamp_place_hint">Viele Handys verbergen den im Foto gespeicherten Ort vor Apps. Wählen Sie „Mein aktueller Standort“ oder geben Sie einen Ortsnamen ein.</string>
     <string name="restamp_place_current">Mein aktueller Standort</string>
     <string name="restamp_place_text">Ortsname (optional)</string>
     <string name="restamp_not_verified">Kopien tragen nur den Stempel. Sie werden nicht wie in der App aufgenommene Fotos auf Manipulation geprüft.</string>

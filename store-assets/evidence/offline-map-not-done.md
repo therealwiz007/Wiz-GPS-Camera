@@ -1,0 +1,4 @@
+# Offline map area: NOT DONE (build item 5)
+
+osmdroid 6.1.20 `CacheManager` constructor throws `TileSourcePolicyException` for tile sources whose policy forbids bulk download. `TileSourceFactory.MAPNIK` (tile.openstreetmap.org) is built with `TileSourcePolicy(2, 15)`: flags NO_BULK + NO_PREVENTIVE + meaningful user agent (checked in the jar bytecode). That mirrors the OpenStreetMap tile usage policy (no bulk / offline pre-fetch from the public tile servers). Working around it (wrapping the source to strip the policy) would break that policy and risk the app's tiles being blocked, which would also break the live map and the stamp map. A different tile provider with a key or a self-hosted tile pack is a product/cost decision for Opus.
+What already works offline: tiles seen once stay in osmdroid's SQL cache and the report/stamp map reuses them (`ReportMap.thumb`). 5.3.0 did not change that.

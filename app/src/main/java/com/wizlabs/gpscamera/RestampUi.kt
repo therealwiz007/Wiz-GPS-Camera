@@ -1,13 +1,18 @@
+@file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
+
 package com.wizlabs.gpscamera
 
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.LinearProgressIndicator
@@ -57,7 +62,7 @@ fun RestampFlow(
     val s = repo.settings
     var template by remember { mutableStateOf(if (s.template == StampTemplate.NONE) StampTemplate.FULL else s.template) }
     var time by remember { mutableStateOf(BatchRestamp.TimeSource.PHOTO) }
-    var place by remember { mutableStateOf(BatchRestamp.PlaceSource.PHOTO) }
+    var place by remember { mutableStateOf(BatchRestamp.PlaceSource.CURRENT) }
     var placeText by remember { mutableStateOf("") }
     var progress by remember { mutableStateOf<Pair<Int, Int>?>(null) }
     var summary by remember { mutableStateOf<BatchRestamp.Summary?>(null) }
@@ -149,7 +154,7 @@ fun RestampFlow(
             containerColor = GpsSurface,
             title = { Text(stringResource(R.string.restamp_title)) },
             text = {
-                Column {
+                Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(
                         pluralStringResource(R.plurals.photos_count, count, count) + " · " + stringResource(R.string.restamp_copies_note),
                         color = GpsMuted, style = MaterialTheme.typography.bodySmall
@@ -157,7 +162,7 @@ fun RestampFlow(
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.restamp_template), color = GpsSilver, style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         listOf(StampTemplate.FULL, StampTemplate.COMPACT, StampTemplate.TEXT_ONLY).forEach {
                             PillChip(stringResource(it.labelRes), template == it) { template = it }
                         }
@@ -165,16 +170,21 @@ fun RestampFlow(
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.restamp_time), color = GpsSilver, style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PillChip(stringResource(R.string.restamp_time_photo), time == BatchRestamp.TimeSource.PHOTO) { time = BatchRestamp.TimeSource.PHOTO }
                         PillChip(stringResource(R.string.restamp_time_now), time == BatchRestamp.TimeSource.NOW) { time = BatchRestamp.TimeSource.NOW }
                     }
                     Spacer(Modifier.height(12.dp))
                     Text(stringResource(R.string.restamp_place), color = GpsSilver, style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.height(6.dp))
-                    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
                         PillChip(stringResource(R.string.restamp_place_photo), place == BatchRestamp.PlaceSource.PHOTO) { place = BatchRestamp.PlaceSource.PHOTO }
                         PillChip(stringResource(R.string.restamp_place_current), place == BatchRestamp.PlaceSource.CURRENT) { place = BatchRestamp.PlaceSource.CURRENT }
+                        PillChip(stringResource(R.string.restamp_place_none), place == BatchRestamp.PlaceSource.NONE) { place = BatchRestamp.PlaceSource.NONE }
+                    }
+                    if (place == BatchRestamp.PlaceSource.PHOTO) {
+                        Spacer(Modifier.height(6.dp))
+                        Text(stringResource(R.string.restamp_place_hint), color = GpsMuted, style = MaterialTheme.typography.bodySmall)
                     }
                     Spacer(Modifier.height(10.dp))
                     OutlinedTextField(

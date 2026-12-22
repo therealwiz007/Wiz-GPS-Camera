@@ -13,9 +13,9 @@ class BatchRestampTest {
         assertTrue(r.usedPhotoGps); assertTrue(r.usedPhotoTime)
     }
 
-    @Test fun photoWithoutGpsFallsBackToCurrentLocation() {
+    @Test fun photoWithoutGpsNeverBorrowsTheCurrentLocation() {
         val r = BatchRestamp.resolve(null, null, 1_000L, 1.0, 2.0, 9_000L, opts())
-        assertEquals(1.0, r.lat!!, 0.0); assertEquals(2.0, r.lon!!, 0.0); assertFalse(r.usedPhotoGps)
+        assertNull(r.lat); assertNull(r.lon); assertFalse(r.usedPhotoGps)
     }
 
     @Test fun currentLocationChoiceIgnoresPhotoGps() {
@@ -28,6 +28,11 @@ class BatchRestampTest {
         assertNull(r.lat); assertNull(r.lon); assertEquals(9_000L, r.timeMs); assertFalse(r.usedPhotoTime)
     }
 
+    @Test fun noLocationChoiceDropsCoordinates() {
+        val r = BatchRestamp.resolve(12.5, 77.1, 1_000L, 1.0, 2.0, 9_000L, opts(place = BatchRestamp.PlaceSource.NONE))
+        assertNull(r.lat); assertNull(r.lon); assertFalse(r.usedPhotoGps)
+    }
+
     @Test fun nowChoiceAndMissingPhotoTimeUseTheClock() {
         assertEquals(9_000L, BatchRestamp.resolve(1.0, 1.0, 1_000L, null, null, 9_000L, opts(time = BatchRestamp.TimeSource.NOW)).timeMs)
         assertEquals(9_000L, BatchRestamp.resolve(1.0, 1.0, null, null, null, 9_000L, opts()).timeMs)
@@ -36,7 +41,17 @@ class BatchRestampTest {
 
     @Test fun outOfRangePhotoGpsIsIgnored() {
         val r = BatchRestamp.resolve(95.0, 10.0, 1L, 3.0, 4.0, 9L, opts())
-        assertEquals(3.0, r.lat!!, 0.0); assertFalse(r.usedPhotoGps)
+        assertNull(r.lat); assertFalse(r.usedPhotoGps)
+    }
+
+    @Test fun exifTimeIsWallClockInTheGivenZoneOrOffset() {
+        val ist = java.util.TimeZone.getTimeZone("Asia/Kolkata"); val utc = java.util.TimeZone.getTimeZone("UTC")
+        // 2024-05-10 10:30:00 IST = 05:00:00 UTC
+        assertEquals(1715317200000L, BatchRestamp.parseExifTime("2024:05:10 10:30:00", null, ist))
+        assertEquals(1715317200000L, BatchRestamp.parseExifTime("2024:05:10 10:30:00", "+05:30", utc))
+        assertEquals(1715337000000L, BatchRestamp.parseExifTime("2024:05:10 10:30:00", "garbage", utc))
+        assertNull(BatchRestamp.parseExifTime(null, null, utc)); assertNull(BatchRestamp.parseExifTime("0000:00:00 00:00:00", null, utc))
+        assertNull(BatchRestamp.parseExifTime("2024:13:40 10:30:00", null, utc))
     }
 
     @Test fun placeTextWinsAndIsCleaned() {

@@ -369,7 +369,9 @@
     <string name="restamp_time_photo">De cada foto</string>
     <string name="restamp_time_now">Agora</string>
     <string name="restamp_place">Local</string>
-    <string name="restamp_place_photo">De cada foto</string>
+    <string name="restamp_place_photo">Da foto (se houver)</string>
+    <string name="restamp_place_none">Sem localização</string>
+    <string name="restamp_place_hint">Muitos celulares escondem dos apps a localização salva na foto. Escolha Minha localização agora ou digite um nome de local.</string>
     <string name="restamp_place_current">Minha localização agora</string>
     <string name="restamp_place_text">Nome do local (opcional)</string>
     <string name="restamp_not_verified">As cópias levam só o carimbo. Elas não têm a verificação de adulteração das fotos tiradas no app.</string>
