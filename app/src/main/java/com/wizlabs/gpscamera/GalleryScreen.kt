@@ -176,7 +176,7 @@ fun loadPhotos(context: Context): List<PhotoItem> {
 private const val FILTER_ALL = "*"
 
 @Composable
-fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit, openExport: Int = 0) {
+fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit, openExport: Int = 0, location: LocationEngine? = null) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var allItems by remember { mutableStateOf<List<PhotoItem>>(emptyList()) }
@@ -203,6 +203,10 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
     var viewer by remember { mutableStateOf<Int?>(null) }
     var infoFor by remember { mutableStateOf<PhotoItem?>(null) }
     var confirmDelete by remember { mutableStateOf<List<PhotoItem>?>(null) }
+    var restampUris by remember { mutableStateOf<List<Uri>?>(null) }
+    val restampPicker = rememberLauncherForActivityResult(ActivityResultContracts.PickMultipleVisualMedia(BatchRestamp.MAX_PHOTOS)) { picked ->
+        if (picked.isNotEmpty()) restampUris = picked
+    }
 
     LaunchedEffect(refresh) {
         val loadedItems = withContext(Dispatchers.IO) { loadPhotos(context) }
@@ -366,6 +370,11 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                             contentDescription = if (mapMode) stringResource(R.string.grid_view) else stringResource(R.string.map_view),
                             tint = GpsSilver
                         )
+                    }
+                    IconButton(onClick = {
+                        restampPicker.launch(androidx.activity.result.PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+                    }) {
+                        Icon(Icons.Filled.AddPhoto, contentDescription = stringResource(R.string.restamp_action), tint = GpsSilver)
                     }
                     Box {
                         IconButton(onClick = { exportMenu = true }) {
@@ -633,6 +642,10 @@ fun GalleryScreen(repo: SettingsRepo, projects: ProjectStore, onBack: () -> Unit
                 }
             }
         )
+    }
+
+    restampUris?.let { picked ->
+        RestampFlow(picked, repo, projects, location, onFinished = { refresh++ }, onDismiss = { restampUris = null })
     }
 
     reportFor?.let { list ->

@@ -359,4 +359,34 @@
     <string name="fam_bill">बिल, रसीदें और वारंटी एक जगह</string>
     <string name="fam_dip">ईंधन टैंक के लिए डिप चार्ट</string>
     <string name="fam_fuel">15°C पर ईंधन घनत्व, तुरंत</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">फ़ोन की फ़ोटो पर स्टैम्प लगाएँ</string>
+    <string name="restamp_title">मौजूदा फ़ोटो पर स्टैम्प लगाएँ</string>
+    <string name="restamp_copies_note">मूल फ़ोटो जस की तस रहती हैं</string>
+    <string name="restamp_template">स्टैम्प स्टाइल</string>
+    <string name="restamp_time">तारीख़ और समय</string>
+    <string name="restamp_time_photo">हर फ़ोटो से</string>
+    <string name="restamp_time_now">अभी</string>
+    <string name="restamp_place">जगह</string>
+    <string name="restamp_place_photo">हर फ़ोटो से</string>
+    <string name="restamp_place_current">मेरी मौजूदा लोकेशन</string>
+    <string name="restamp_place_text">जगह का नाम (वैकल्पिक)</string>
+    <string name="restamp_not_verified">कॉपी में सिर्फ़ स्टैम्प होता है। ऐप में ली गई फ़ोटो की तरह इनकी छेड़छाड़-जाँच नहीं होती।</string>
+    <string name="restamp_start">स्टैम्प लगाएँ</string>
+    <string name="restamp_progress">%2$d में से %1$d पर स्टैम्प लग रहा है…</string>
+    <string name="restamp_done_title">हो गया</string>
+    <string name="restamp_stopped">रोका गया</string>
+    <string name="restamp_where">Pictures/Wiz GPS Camera/%1$s में सहेजा गया। आपकी मूल फ़ोटो नहीं बदली गईं।</string>
+    <string name="restamp_low_space_title">पर्याप्त खाली जगह नहीं</string>
+    <string name="restamp_low_space_body">इन कॉपियों के लिए लगभग %1$d MB चाहिए। जगह खाली करके फिर कोशिश करें।</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d कॉपी सहेजी गई</item>
+        <item quantity="other">%d कॉपियाँ सहेजी गईं</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d फ़ोटो पर स्टैम्प नहीं लग सका</item>
+        <item quantity="other">%d फ़ोटो पर स्टैम्प नहीं लग सका</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d मी</string>
 </resources>

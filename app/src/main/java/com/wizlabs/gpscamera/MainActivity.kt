@@ -7,10 +7,8 @@ import androidx.compose.runtime.LaunchedEffect
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
-import androidx.activity.SystemBarStyle
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -69,10 +67,8 @@ class MainActivity : ComponentActivity() {
         Startup.begin(this)
         installSplashScreen()
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.auto(android.graphics.Color.TRANSPARENT, android.graphics.Color.TRANSPARENT)
-        )
+        // Not androidx enableEdgeToEdge(): it reaches the deprecated bar-colour APIs Play flags. GpsThemeHost sets the icon colours.
+        WizEdgeToEdge.apply(this, darkTheme = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
         TimeSync.init(applicationContext)
         WizSettings.load(this)
         val f = WizFeel(this) { window.decorView }
@@ -189,7 +185,7 @@ private fun WizApp() {
                             onGallery = { screen = Screen.GALLERY },
                             onSettings = { screen = Screen.SETTINGS }
                         ) }
-                        Screen.GALLERY -> GalleryScreen(repo = repo, projects = projects, onBack = { screen = Screen.CAMERA }, openExport = LaunchIntents.openExport)
+                        Screen.GALLERY -> GalleryScreen(repo = repo, projects = projects, onBack = { screen = Screen.CAMERA }, openExport = LaunchIntents.openExport, location = location)
                         Screen.SETTINGS -> Box(Modifier.fillMaxSize().backPeek("SETTINGS")) {
                             SettingsScreen(
                                 repo = repo,

@@ -359,4 +359,34 @@
     <string name="fam_bill">Factures, reçus et garanties au même endroit</string>
     <string name="fam_dip">Barèmes de jaugeage pour cuves de carburant</string>
     <string name="fam_fuel">Densité du carburant à 15 °C, instantanée</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Tamponner les photos du téléphone</string>
+    <string name="restamp_title">Tamponner des photos existantes</string>
+    <string name="restamp_copies_note">Les originaux restent intacts</string>
+    <string name="restamp_template">Style du tampon</string>
+    <string name="restamp_time">Date et heure</string>
+    <string name="restamp_time_photo">De chaque photo</string>
+    <string name="restamp_time_now">Maintenant</string>
+    <string name="restamp_place">Lieu</string>
+    <string name="restamp_place_photo">De chaque photo</string>
+    <string name="restamp_place_current">Ma position actuelle</string>
+    <string name="restamp_place_text">Nom du lieu (facultatif)</string>
+    <string name="restamp_not_verified">Les copies portent seulement le tampon. Elles n’ont pas la vérification d’intégrité des photos prises dans l’appli.</string>
+    <string name="restamp_start">Tamponner</string>
+    <string name="restamp_progress">Tampon %1$d sur %2$d…</string>
+    <string name="restamp_done_title">Terminé</string>
+    <string name="restamp_stopped">Arrêté</string>
+    <string name="restamp_where">Enregistré dans Pictures/Wiz GPS Camera/%1$s. Vos originaux n’ont pas été modifiés.</string>
+    <string name="restamp_low_space_title">Espace libre insuffisant</string>
+    <string name="restamp_low_space_body">Ces copies demandent environ %1$d Mo. Libérez de l’espace et réessayez.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d copie enregistrée</item>
+        <item quantity="other">%d copies enregistrées</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d photo n’a pas pu être tamponnée</item>
+        <item quantity="other">%d photos n’ont pas pu être tamponnées</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

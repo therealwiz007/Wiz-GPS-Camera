@@ -381,4 +381,34 @@
     <string name="fam_bill">Bills, receipts and warranties in one place</string>
     <string name="fam_dip">Dip charts for fuel tanks</string>
     <string name="fam_fuel">Fuel density at 15°C, instant</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Stamp photos from your phone</string>
+    <string name="restamp_title">Stamp existing photos</string>
+    <string name="restamp_copies_note">Originals stay untouched</string>
+    <string name="restamp_template">Stamp style</string>
+    <string name="restamp_time">Date and time</string>
+    <string name="restamp_time_photo">From each photo</string>
+    <string name="restamp_time_now">Now</string>
+    <string name="restamp_place">Place</string>
+    <string name="restamp_place_photo">From each photo</string>
+    <string name="restamp_place_current">My location now</string>
+    <string name="restamp_place_text">Place name (optional)</string>
+    <string name="restamp_not_verified">Copies carry the stamp only. They are not tamper-checked like photos taken in the app.</string>
+    <string name="restamp_start">Stamp</string>
+    <string name="restamp_progress">Stamping %1$d of %2$d…</string>
+    <string name="restamp_done_title">Done</string>
+    <string name="restamp_stopped">Stopped</string>
+    <string name="restamp_where">Saved to Pictures/Wiz GPS Camera/%1$s. Your originals were not changed.</string>
+    <string name="restamp_low_space_title">Not enough free space</string>
+    <string name="restamp_low_space_body">These copies need about %1$d MB. Free some space and try again.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d copy saved</item>
+        <item quantity="other">%d copies saved</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d photo could not be stamped</item>
+        <item quantity="other">%d photos could not be stamped</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

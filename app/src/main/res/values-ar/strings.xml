@@ -355,4 +355,32 @@
     <string name="fam_bill">الفواتير والإيصالات والضمانات في مكان واحد</string>
     <string name="fam_dip">جداول قياس لخزانات الوقود</string>
     <string name="fam_fuel">كثافة الوقود عند 15°م فورًا</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">ختم الصور من هاتفك</string>
+    <string name="restamp_title">ختم الصور الموجودة</string>
+    <string name="restamp_copies_note">تبقى النسخ الأصلية دون تغيير</string>
+    <string name="restamp_template">نمط الختم</string>
+    <string name="restamp_time">التاريخ والوقت</string>
+    <string name="restamp_time_photo">من كل صورة</string>
+    <string name="restamp_time_now">الآن</string>
+    <string name="restamp_place">المكان</string>
+    <string name="restamp_place_photo">من كل صورة</string>
+    <string name="restamp_place_current">موقعي الآن</string>
+    <string name="restamp_place_text">اسم المكان (اختياري)</string>
+    <string name="restamp_not_verified">تحمل النسخ الختم فقط. لا يُفحص تلاعبها مثل الصور الملتقطة داخل التطبيق.</string>
+    <string name="restamp_start">ختم</string>
+    <string name="restamp_progress">ختم %1$d من %2$d…</string>
+    <string name="restamp_done_title">تم</string>
+    <string name="restamp_stopped">تم الإيقاف</string>
+    <string name="restamp_where">حُفظت في Pictures/Wiz GPS Camera/%1$s. لم تتغير صورك الأصلية.</string>
+    <string name="restamp_low_space_title">لا توجد مساحة كافية</string>
+    <string name="restamp_low_space_body">تحتاج هذه النسخ إلى نحو %1$d ميغابايت. حرّر مساحة وحاول مجددًا.</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">تم حفظ %d نسخة</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">تعذّر ختم %d صورة</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d م</string>
 </resources>

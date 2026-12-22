@@ -191,13 +191,18 @@ internal fun GpsChip(
     val color = gpsColor(fix, hasLocation)
     val locked = hasLocation && fix != null && !fix.isMock && fix.ageSeconds() <= 10
     val border by animateColorAsState(color.copy(alpha = .5f), tween(400), label = "gpsBorder")
+    val fontScale = androidx.compose.ui.platform.LocalDensity.current.fontScale
+    // The chip grows with the system font (up to 1.6x) and shortens its text from 1.3x up.
+    val tight = fontScale >= 1.3f
     val text = when {
         !hasLocation -> stringResource(R.string.gps_chip_off)
         fix == null -> stringResource(R.string.gps_chip_searching)
         fix.isMock -> stringResource(R.string.gps_chip_mock)
         else -> {
-            fix.accuracyM?.let { stringResource(R.string.gps_chip_acc, it.toInt(), fix.ageSeconds().toInt()) }
-                ?: stringResource(R.string.gps_chip_noacc, fix.ageSeconds().toInt())
+            fix.accuracyM?.let {
+                // Large system font: the age part is dropped first so the accuracy ("±5 m") is never the thing that is cut.
+                if (tight) stringResource(R.string.gps_chip_acc_short, it.toInt()) else stringResource(R.string.gps_chip_acc, it.toInt(), fix.ageSeconds().toInt())
+            } ?: stringResource(R.string.gps_chip_noacc, fix.ageSeconds().toInt())
         }
     }
     val described = when {
@@ -214,7 +219,7 @@ internal fun GpsChip(
         color = GpsGlass,
         contentColor = Color.White,
         border = BorderStroke(1.dp, border),
-        modifier = modifier.widthIn(max = 132.dp).semantics { contentDescription = described }
+        modifier = modifier.widthIn(max = (132f * fontScale.coerceIn(1f, 1.6f)).dp).semantics { contentDescription = described }
     ) {
         Row(Modifier.padding(start = 8.dp, end = 12.dp, top = 5.dp, bottom = 5.dp), verticalAlignment = Alignment.CenterVertically) {
             GpsLockGlyph(color = color, locked = locked, clock = clock)

@@ -355,4 +355,32 @@
     <string name="fam_bill">請求書・レシート・保証書をひとまとめに</string>
     <string name="fam_dip">燃料タンクのディップチャート</string>
     <string name="fam_fuel">15°Cでの燃料密度をすぐに</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">スマホの写真にスタンプ</string>
+    <string name="restamp_title">既存の写真にスタンプ</string>
+    <string name="restamp_copies_note">元の写真は変更されません</string>
+    <string name="restamp_template">スタンプのスタイル</string>
+    <string name="restamp_time">日付と時刻</string>
+    <string name="restamp_time_photo">各写真から</string>
+    <string name="restamp_time_now">今</string>
+    <string name="restamp_place">場所</string>
+    <string name="restamp_place_photo">各写真から</string>
+    <string name="restamp_place_current">現在地</string>
+    <string name="restamp_place_text">場所の名前（任意）</string>
+    <string name="restamp_not_verified">コピーにはスタンプのみが付きます。アプリで撮影した写真のような改ざんチェックは行われません。</string>
+    <string name="restamp_start">スタンプを押す</string>
+    <string name="restamp_progress">%2$d枚中%1$d枚目にスタンプ中…</string>
+    <string name="restamp_done_title">完了</string>
+    <string name="restamp_stopped">停止しました</string>
+    <string name="restamp_where">Pictures/Wiz GPS Camera/%1$s に保存しました。元の写真は変更していません。</string>
+    <string name="restamp_low_space_title">空き容量が足りません</string>
+    <string name="restamp_low_space_body">このコピーには約%1$d MBが必要です。空き容量を確保してもう一度お試しください。</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">%d枚のコピーを保存しました</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">%d枚にスタンプできませんでした</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

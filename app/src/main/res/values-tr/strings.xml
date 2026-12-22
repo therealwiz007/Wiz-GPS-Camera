@@ -359,4 +359,34 @@
     <string name="fam_bill">Faturalar, fişler ve garantiler tek yerde</string>
     <string name="fam_dip">Yakıt tankları için ölçü tabloları</string>
     <string name="fam_fuel">15°C\'de yakıt yoğunluğu, anında</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Telefondaki fotoğraflara damga ekle</string>
+    <string name="restamp_title">Mevcut fotoğraflara damga ekle</string>
+    <string name="restamp_copies_note">Orijinaller değişmez</string>
+    <string name="restamp_template">Damga stili</string>
+    <string name="restamp_time">Tarih ve saat</string>
+    <string name="restamp_time_photo">Her fotoğraftan</string>
+    <string name="restamp_time_now">Şimdi</string>
+    <string name="restamp_place">Yer</string>
+    <string name="restamp_place_photo">Her fotoğraftan</string>
+    <string name="restamp_place_current">Şu anki konumum</string>
+    <string name="restamp_place_text">Yer adı (isteğe bağlı)</string>
+    <string name="restamp_not_verified">Kopyalar yalnızca damgayı taşır. Uygulamada çekilen fotoğraflar gibi kurcalama denetimi yapılmaz.</string>
+    <string name="restamp_start">Damgala</string>
+    <string name="restamp_progress">%1$d / %2$d damgalanıyor…</string>
+    <string name="restamp_done_title">Bitti</string>
+    <string name="restamp_stopped">Durduruldu</string>
+    <string name="restamp_where">Pictures/Wiz GPS Camera/%1$s klasörüne kaydedildi. Orijinallerinize dokunulmadı.</string>
+    <string name="restamp_low_space_title">Yeterli boş alan yok</string>
+    <string name="restamp_low_space_body">Bu kopyalar yaklaşık %1$d MB gerektirir. Yer açıp yeniden deneyin.</string>
+    <plurals name="restamp_saved">
+        <item quantity="one">%d kopya kaydedildi</item>
+        <item quantity="other">%d kopya kaydedildi</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="one">%d fotoğraf damgalanamadı</item>
+        <item quantity="other">%d fotoğraf damgalanamadı</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

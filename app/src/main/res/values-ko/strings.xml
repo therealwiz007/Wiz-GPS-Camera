@@ -355,4 +355,32 @@
     <string name="fam_bill">청구서, 영수증, 보증서를 한곳에</string>
     <string name="fam_dip">연료 탱크용 딥 차트</string>
     <string name="fam_fuel">15°C 연료 밀도를 바로</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">휴대폰 사진에 스탬프 찍기</string>
+    <string name="restamp_title">기존 사진에 스탬프 찍기</string>
+    <string name="restamp_copies_note">원본은 그대로 유지됩니다</string>
+    <string name="restamp_template">스탬프 스타일</string>
+    <string name="restamp_time">날짜 및 시간</string>
+    <string name="restamp_time_photo">각 사진에서</string>
+    <string name="restamp_time_now">지금</string>
+    <string name="restamp_place">장소</string>
+    <string name="restamp_place_photo">각 사진에서</string>
+    <string name="restamp_place_current">현재 내 위치</string>
+    <string name="restamp_place_text">장소 이름(선택)</string>
+    <string name="restamp_not_verified">사본에는 스탬프만 들어갑니다. 앱에서 촬영한 사진처럼 위변조 검사는 되지 않습니다.</string>
+    <string name="restamp_start">스탬프 찍기</string>
+    <string name="restamp_progress">%2$d장 중 %1$d장 스탬프 중…</string>
+    <string name="restamp_done_title">완료</string>
+    <string name="restamp_stopped">중지됨</string>
+    <string name="restamp_where">Pictures/Wiz GPS Camera/%1$s에 저장했습니다. 원본은 변경되지 않았습니다.</string>
+    <string name="restamp_low_space_title">저장 공간이 부족합니다</string>
+    <string name="restamp_low_space_body">이 사본에는 약 %1$d MB가 필요합니다. 공간을 확보한 뒤 다시 시도하세요.</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">사본 %d장 저장됨</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">%d장에 스탬프를 찍지 못했습니다</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>

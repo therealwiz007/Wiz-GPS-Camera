@@ -355,4 +355,32 @@
     <string name="fam_bill">Счета, чеки и гарантии в одном месте</string>
     <string name="fam_dip">Калибровочные таблицы для топливных резервуаров</string>
     <string name="fam_fuel">Плотность топлива при 15 °C мгновенно</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Штамп на фото из телефона</string>
+    <string name="restamp_title">Штамп на готовые фото</string>
+    <string name="restamp_copies_note">Оригиналы не меняются</string>
+    <string name="restamp_template">Стиль штампа</string>
+    <string name="restamp_time">Дата и время</string>
+    <string name="restamp_time_photo">Из каждого фото</string>
+    <string name="restamp_time_now">Сейчас</string>
+    <string name="restamp_place">Место</string>
+    <string name="restamp_place_photo">Из каждого фото</string>
+    <string name="restamp_place_current">Моё местоположение сейчас</string>
+    <string name="restamp_place_text">Название места (необязательно)</string>
+    <string name="restamp_not_verified">В копиях только штамп. Их подлинность не проверяется, как у фото, снятых в приложении.</string>
+    <string name="restamp_start">Поставить штамп</string>
+    <string name="restamp_progress">Штамп: %1$d из %2$d…</string>
+    <string name="restamp_done_title">Готово</string>
+    <string name="restamp_stopped">Остановлено</string>
+    <string name="restamp_where">Сохранено в Pictures/Wiz GPS Camera/%1$s. Оригиналы не изменены.</string>
+    <string name="restamp_low_space_title">Недостаточно свободного места</string>
+    <string name="restamp_low_space_body">Для копий нужно около %1$d МБ. Освободите место и повторите.</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">Сохранено копий: %d</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">Не удалось поставить штамп на фото: %d</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d м</string>
 </resources>

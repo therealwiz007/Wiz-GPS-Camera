@@ -160,7 +160,7 @@ object PhotoPipeline {
         }
     }
 
-    private fun writeExif(file: File, d: StampData, s: AppSettings) {
+    internal fun writeExif(file: File, d: StampData, s: AppSettings, extra: String = "") {
         val ex = ExifInterface(file.absolutePath)
         ex.setAttribute(ExifInterface.TAG_SOFTWARE, "Wiz GPS Camera")
         // Pixels were already rotated upright, so the orientation tag must say "normal".
@@ -220,7 +220,8 @@ object PhotoPipeline {
         ex.setAttribute(
             ExifInterface.TAG_USER_COMMENT,
             "WizGPS ID=${d.photoId} mock=${if (d.mock) 1 else 0} time=$timeTag" +
-                (d.accuracyM?.let { " acc=${it.toInt()}m" } ?: "")
+                (d.accuracyM?.let { " acc=${it.toInt()}m" } ?: "") +
+                (if (extra.isNotBlank()) " $extra" else "")
         )
         ex.saveAttributes()
     }

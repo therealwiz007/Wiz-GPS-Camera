@@ -355,4 +355,32 @@
     <string name="fam_bill">Tagihan, struk, dan garansi di satu tempat</string>
     <string name="fam_dip">Tabel ukur untuk tangki bahan bakar</string>
     <string name="fam_fuel">Densitas BBM pada 15°C, instan</string>
+
+    <!-- 5.3.0 batch re-stamp -->
+    <string name="restamp_action">Beri stempel pada foto di ponsel</string>
+    <string name="restamp_title">Beri stempel pada foto yang ada</string>
+    <string name="restamp_copies_note">Foto asli tidak diubah</string>
+    <string name="restamp_template">Gaya stempel</string>
+    <string name="restamp_time">Tanggal dan waktu</string>
+    <string name="restamp_time_photo">Dari setiap foto</string>
+    <string name="restamp_time_now">Sekarang</string>
+    <string name="restamp_place">Tempat</string>
+    <string name="restamp_place_photo">Dari setiap foto</string>
+    <string name="restamp_place_current">Lokasi saya sekarang</string>
+    <string name="restamp_place_text">Nama tempat (opsional)</string>
+    <string name="restamp_not_verified">Salinan hanya memuat stempel. Tidak diperiksa keasliannya seperti foto yang diambil di aplikasi.</string>
+    <string name="restamp_start">Beri stempel</string>
+    <string name="restamp_progress">Memberi stempel %1$d dari %2$d…</string>
+    <string name="restamp_done_title">Selesai</string>
+    <string name="restamp_stopped">Dihentikan</string>
+    <string name="restamp_where">Disimpan di Pictures/Wiz GPS Camera/%1$s. Foto asli Anda tidak diubah.</string>
+    <string name="restamp_low_space_title">Ruang kosong tidak cukup</string>
+    <string name="restamp_low_space_body">Salinan ini butuh sekitar %1$d MB. Kosongkan ruang lalu coba lagi.</string>
+    <plurals name="restamp_saved">
+        <item quantity="other">%d salinan disimpan</item>
+    </plurals>
+    <plurals name="restamp_failed">
+        <item quantity="other">%d foto gagal diberi stempel</item>
+    </plurals>
+    <string name="gps_chip_acc_short">±%1$d m</string>
 </resources>
