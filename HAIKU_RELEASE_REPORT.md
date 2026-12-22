@@ -1,34 +1,40 @@
-# Haiku release report: Wiz GPS Camera 5.2.0 (14)
+# HAIKU_RELEASE_REPORT - Wiz GPS Camera 5.3.0 (15)
 
-Status (latest, 2026-12-12): **SENT FOR REVIEW, once.** Production release "14 (5.2.0)", submit row "14 (5.2.0) | Start staged rollout at 20%". Publishing overview: "Changes in review", 1 change. 13 (5.1.0) stays live until review finishes.
+Date: 2026-12-22 (Play review sent). Release engineer: Haiku (Wiz Dev Chrome profile 0b464a84-c774-41d6-ad53-0b962fb0e7cd, inUse checked before every change).
 
-## Build
-- Branch feat/gps-camera-5.2.0 tip d0d6ad8 (Opus review commit), merged `--no-ff` into main as 4ac9877 and pushed (7eb980d..4ac9877).
-- Local gate: `gradle --offline :app:testDebugUnitTest :app:assembleRelease` BUILD SUCCESSFUL. Unit tests 120 run, 0 failures, 0 errors (test task UP-TO-DATE, results from the same inputs). Release APK and AAB built.
-- CI: run 48958404778 "Wiz GPS Camera - Production APK and AAB", success.
-- CI AAB: `Wiz GPS Camera (5.2.0).aab`, 6,169,650 bytes (5.88 MiB), under 10 MB so one upload. SHA-256 a8f3e7010954306efff81abeb573fdab326f498e989039e47acc73a7218a9302. Downloaded to scratchpad, not committed.
-- Signer: X.509 CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN (jarsigner verified; the chain warning is the usual self-signed notice). Not debug-signed.
-- Manifest (CI APK, aapt2): com.wizlabs.gpscamera, versionCode 14, versionName 5.2.0, compileSdk 36. Play shows version 14 (5.2.0), target SDK 36, API 29+.
+## Version and build
+- App: Wiz GPS Camera · com.wizlabs.gpscamera · versionName 5.3.0 · versionCode 15 (checked in app/build.gradle.kts on main).
+- Branch feat/gpscamera-5.3.0 tip 67eb017 (code 7005730) merged --no-ff into main as ed8428d ("merge: Wiz GPS Camera 5.3.0 (15)"), pushed (origin/main 975ef0d..ed8428d).
+- CI: run 51135711685 "Wiz GPS Camera - Production APK and AAB" = success (signed production build).
+- AAB: "Wiz GPS Camera (5.3.0).aab", 5,974,925 B (<10 MB, single upload, no split), SHA-256 055DA2B3363085FF2A2D916DE957229426EF54554A7725976EE557E8FB6E8012.
+- Signer: jarsigner -verify: X.509 CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN. Manifest contains versionName 5.3.0.
+- Local copy (CI artifact download): C:\Users\theaa\AppData\Local\Temp\claude\s\853266552991\scratchpad\gpscam-ci\Wiz GPS Camera (5.3.0) AAB\Wiz GPS Camera (5.3.0).aab
+- Play bundle view: version 15 (5.3.0), target SDK 36, API 29+, 4 ABIs, 10 required features.
 
-## Play Console (app id 4974976863500707040, Wiz Dev profile deviceId 0b464a84-c774-41d6-ad53-0b962fb0e7cd, inUse before every change click)
-- Store contact email: valvetecho77@gmail.com, saved with "Change published" (Play says store-listing changes publish immediately). Changed: yes. Nothing else touched (listing, graphics, title untouched).
-- Production release "14 (5.2.0)": bundle uploaded and processed. Release name "14 (5.2.0)". Release notes from fastlane changelogs/14.txt (Opus-trimmed, 3 lines) in 15 locales: "Release notes provided for 15 of 15 languages".
-- Roll-out: set to 20.0 %, "Available in all targeted countries". Staged, not full.
-- Save, then Publishing overview. Submit list held one change only: "14 (5.2.0) | Start staged rollout at 20%". Sent once: "Send 1 change for review?" confirmed once.
-- Play warning shown on the preview step (not blocking): bundle has native code with no debug symbols uploaded. Not in the Opus review; noted here for the 5.3.0 pass.
-- Recommendations after send (Production dashboard, release 14 (5.2.0)): still 3 items: "Edge-to-edge may not display for all users", "Your app uses deprecated APIs or parameters for edge-to-edge", "Improve your app's memory and performance with R8 optimization". Edge-to-edge and memory items did NOT clear; Opus had accepted this as debt (library-internal callers, largeHeap kept).
+## Play Console (Wiz Dev profile, dev account 5669646636695105274)
+- Before: Production 14 (5.2.0) "Available on Google Play", 178 countries, no pending changes; last published 2026-12-12. Store contact email field = valvetecho77@gmail.com (already set; no change needed).
+- Release created on Production: name "15 (5.3.0)", AAB uploaded (one file), release notes in all 15 locales (en-US, ar, bn-BD, de-DE, es-419, fr-FR, hi-IN, id, ja-JP, ko-KR, pt-BR, ru-RU, th, tr-TR, vi; "Release notes provided for 15 of 15 languages"), staged roll-out 20 % (5 installs targeted).
+- Saved, then Publishing overview "Submit 1 change for review" (only item: "15 (5.3.0) - Start staged rollout at 20%") → "Send changes for review" → status "Changes in review". Sent 2026-12-22.
+- Listing, screenshots, graphics, icon, title, short/full descriptions: NOT touched (by instruction). Declarations, Data safety, privacy policy: no change.
+- Production now shows: "Active · Staged release 15 (5.3.0) in review". 5.2.0 (14) stays live until review ends.
 
-## Tests and evidence (from the Sonnet build, store-assets/PRE_PUBLISH_CHECK.md)
-- 120/120 unit tests; emulator 10 PASS / 0 FAIL / 7 NOT TESTED (API 26, tablet, TalkBack, pseudo-locales, reduce motion, landscape, phone).
-- Accepted debt (Opus): idle CPU 7 % on Settings/About (target 3 %), font 2.0 GPS chip truncated, haptic on report export not wired, TalkBack/tablet/phone not tested, largeHeap kept. Planned for 5.3.0.
-- Privacy: https://therealwiz007.github.io/Wiz-GPS-Camera/privacy-policy.html is live and lists valvetecho77@gmail.com (matches repo copy). Data safety unchanged (Opus POLICY_CHECK).
+## Play recommendations (read after send, verbatim)
+- Release 15 (5.3.0) dashboard: "1 action recommended".
+  - "Improve your app's memory and performance with R8 optimization" — "Your R8 configuration could be causing higher memory usage and lower performance. Address the following to improve your app's optimization:" — "Optimized resource shrinking isn't enabled" — "Upgrade your Android Gradle plugin to version 9.0 or higher". (Not done this release: AGP 8.9.1 kept per plan §4; optimized resource shrinking not enabled.)
+- Edge-to-edge: NO edge-to-edge items on release 15. On release 14 (5.2.0) the dashboard still listed "Edge-to-edge may not display for all users" and "Your app uses deprecated APIs or parameters for edge-to-edge" (both cleared for 15 by WizEdgeToEdge).
+- Bundle warning (pre-send): "This App Bundle contains native code, and you've not uploaded debug symbols" (known: prebuilt AndroidX native libs; nothing to extract, see store-assets/evidence/native-symbols.md). Did not block the send.
 
-## Not done / stops
-- No stop was triggered. No password or 2-step code was entered. The Key folder was not opened.
-- The send happened in the Haiku run. Review takes up to 7 days. Staged 20 % increase to 100 % after 3 clean days is still due (check Publishing overview and vitals).
-- Store listing, graphics and title were not touched.
+## Checks
+- store-assets/PRE_PUBLISH_CHECK.md: no FAIL, no unmarked line (NOT TESTED / NOT DONE items are marked as such).
+- Built with Sonnet: build PASS, 134/134 tests (from SONNET_TO_HAIKU.md); CI build verified by Haiku as above.
+- Versions: versionCode 15 > previous Play code 14.
 
-## Files
-- store-assets/PRE_PUBLISH_CHECK.md (checked, every line marked; no FAIL, no unmarked line)
-- wiz-labs-handoff WIZAPPS_PUBLISHED.md (GPS Camera row updated)
-- Local CI AAB: scratchpad copy only (SHA-256 above)
+## Issues / not done
+- Review not finished: status "in review". Production raise 20 % → 100 %: due 3 days after approval if vitals clean (approval date unknown; recorded in WIZAPPS_PUBLISHED.md). No Production access draft needed (Production already live for this app).
+- Standard debt (not in this release): offline map area (OSM tile policy), idle CPU reduction, S1/S4/S9/S11/S12 items per STATUS.md.
+- R8 item above (AGP 9.0 / optimized resource shrinking) not addressed in 5.3.0.
+- Tooling note: the first push attempt returned a gate message without output; the identical push was retried once and succeeded (origin/main = ed8428d).
+
+## Commits
+- Wiz-GPS-Camera main: ed8428d (merge) + this report commit.
+- wiz-labs-handoff main: WIZAPPS_PUBLISHED.md (GPS Camera row only; CRLF kept).
