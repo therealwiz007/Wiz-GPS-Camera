@@ -391,4 +391,7 @@
         <item quantity="other">%d fotoğraf damgalanamadı</item>
     </plurals>
     <string name="gps_chip_acc_short">±%1$d m</string>
+    <string name="rate_prompt_title">Wiz GPS Camera\'yı beğendiniz mi?</string>
+    <string name="rate_prompt_body">Bizi Google Play\'de puanlayın.</string>
+    <string name="rate_prompt_yes">Puanla</string>
 </resources>

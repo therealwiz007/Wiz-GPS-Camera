@@ -385,4 +385,7 @@
         <item quantity="other">%d foto gagal diberi stempel</item>
     </plurals>
     <string name="gps_chip_acc_short">±%1$d m</string>
+    <string name="rate_prompt_title">Suka Wiz GPS Camera?</string>
+    <string name="rate_prompt_body">Beri kami rating di Google Play.</string>
+    <string name="rate_prompt_yes">Beri rating</string>
 </resources>

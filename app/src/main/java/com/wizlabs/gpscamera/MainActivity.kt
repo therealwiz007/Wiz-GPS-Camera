@@ -69,6 +69,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         // Not androidx enableEdgeToEdge(): it reaches the deprecated bar-colour APIs Play flags. GpsThemeHost sets the icon colours.
         WizEdgeToEdge.apply(this, darkTheme = (resources.configuration.uiMode and android.content.res.Configuration.UI_MODE_NIGHT_MASK) == android.content.res.Configuration.UI_MODE_NIGHT_YES)
+        if (savedInstanceState == null) RatePrompt.newOpen()
         TimeSync.init(applicationContext)
         WizSettings.load(this)
         val f = WizFeel(this) { window.decorView }

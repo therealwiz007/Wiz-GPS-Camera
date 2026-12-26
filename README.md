@@ -4,9 +4,13 @@ Wiz Labs Android GPS camera starter project.
 
 ## Identity
 - Application ID: `com.wizlabs.gpscamera`
-- Version: 5.3.0 (versionCode 15)
+- Version: 5.4.0 (versionCode 16)
 - Minimum Android: 10 / API 29
 - Compile / target SDK: 36
+
+## 5.4.0 (16) brand mark and rating popup
+
+Every stamp card carries a faint "Wiz GPS Camera" mark at the bottom right. Before the second photo after opening the app, a dialog asks the user to rate it on Google Play, until they tap Rate.
 
 ## 5.3.0 (15) stamp existing photos
 - **Stamp existing photos**: Gallery > add-photo icon > pick photos (up to 100, system photo picker, no new permission) > choose style, date/time (each photo's own or now), place (each photo's GPS or current location, optional place name) > stamped COPIES are saved to Pictures/Wiz GPS Camera/Re-stamped. Originals are never touched; copies are not added to the tamper-evidence ledger. Progress, cancel, free-space check, offline-safe address lookup.

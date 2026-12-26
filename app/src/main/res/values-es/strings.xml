@@ -391,4 +391,7 @@
         <item quantity="other">No se pudieron sellar %d fotos</item>
     </plurals>
     <string name="gps_chip_acc_short">±%1$d m</string>
+    <string name="rate_prompt_title">¿Te gusta Wiz GPS Camera?</string>
+    <string name="rate_prompt_body">Califícanos en Google Play.</string>
+    <string name="rate_prompt_yes">Calificar</string>
 </resources>

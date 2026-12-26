@@ -98,6 +98,7 @@ import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
@@ -235,6 +236,7 @@ fun CameraScreen(
     var zoomStamp by remember { mutableLongStateOf(0L) }
     var focusPoint by remember { mutableStateOf<Offset?>(null) }
     var showNoteDialog by remember { mutableStateOf(false) }
+    var showRateDialog by rememberSaveable { mutableStateOf(false) }
     var showStampSheet by remember { mutableStateOf(false) }
     var overlay by remember { mutableStateOf<Bitmap?>(null) }
     var lastThumb by remember { mutableStateOf<Bitmap?>(null) }
@@ -277,7 +279,7 @@ fun CameraScreen(
 
     // The update card must not appear during a capture, timer, sheet or dialog.
     SideEffect {
-        GpsUi.cameraBusy = busy || countdown > 0 || showStampSheet || showNoteDialog || showProjectPicker || showExposure
+        GpsUi.cameraBusy = busy || countdown > 0 || showStampSheet || showNoteDialog || showProjectPicker || showExposure || showRateDialog
     }
 
     // Keep the network time anchor fresh while the camera is open.
@@ -453,6 +455,12 @@ fun CameraScreen(
                 status = context.getString(R.string.cam_not_ready)
                 return@launch
             }
+            if (showRateDialog) return@launch
+            if (RatePrompt.due(context)) { // before the second photo: ask first, "Not now" then takes it
+                RatePrompt.shown()
+                showRateDialog = true
+                return@launch
+            }
             busy = true
             try {
                 val s = repo.settings
@@ -508,6 +516,7 @@ fun CameraScreen(
                 if (saved == 1) status = context.getString(R.string.saved_to_gallery) else if (saved > 1) status = context.resources.getQuantityString(R.plurals.photos_saved, saved, saved)
                 if (saved > 0) {
                     Stats.addPhotos(context, saved)
+                    RatePrompt.photoSaved()
                     QuickCaptureWidget.refresh(context)
                     launch { askForReview(context, "photo_saved") }
                 }
@@ -987,6 +996,19 @@ fun CameraScreen(
                 }
             )
         }
+    }
+
+    if (showRateDialog) {
+        val notNow = { showRateDialog = false; shootRef.value() }
+        AlertDialog(
+            onDismissRequest = notNow,
+            title = { Text(stringResource(R.string.rate_prompt_title)) },
+            text = { Text(stringResource(R.string.rate_prompt_body)) },
+            confirmButton = {
+                TextButton(onClick = { showRateDialog = false; rateApp(context) }) { Text(stringResource(R.string.rate_prompt_yes)) }
+            },
+            dismissButton = { TextButton(onClick = notNow) { Text(stringResource(R.string.ob_not_now), color = GpsMuted) } }
+        )
     }
 
     if (showNoteDialog) {

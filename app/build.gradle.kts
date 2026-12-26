@@ -12,8 +12,8 @@ android {
         applicationId = "com.wizlabs.gpscamera"
         minSdk = 29
         targetSdk = 36
-        versionCode = 15
-        versionName = "5.3.0"
+        versionCode = 16
+        versionName = "5.4.0"
     }
 
     // Ship only the app's own locales (drops dozens of unused library translations).
