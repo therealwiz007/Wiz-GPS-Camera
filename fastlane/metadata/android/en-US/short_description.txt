@@ -1,1 +1,1 @@
-Date time stamp camera: address, GPS location & map on photos for site reports
+Geotag photos with GPS map, address, date & time stamp. Proof for site work.
