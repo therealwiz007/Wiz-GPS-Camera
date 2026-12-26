@@ -137,7 +137,7 @@ Build list: 1 brand mark in the stamp PASS; 2 rating dialog before the 2nd photo
 - [x] Promotional content / LiveOps card; release warnings + pre-launch report read; status seen in Publishing overview; "Submit N" count checked.
   - N/A: Haiku.
 - [x] Production 20 % → 100 % after 3 clean days (due date in PUBLISHED); no Production access → testers + date + `PRODUCTION_ACCESS_DRAFT.md`; `HAIKU_RELEASE_REPORT.md` on `main`; PUBLISHED updated.
-  - N/A: Haiku.
+  - N/A: Haiku. Owner override (2026-12-27): 16 (5.4.0) goes to Production at 100 % directly, no staged step.
 ## Step 13. After release (§5.8, §12.7)
 - [x] Day 7: reviews, vitals, pre-launch report → top 3 issues in `STATUS.md` for the next update (due in 3–4 weeks).
   - N/A: After release.

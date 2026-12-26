@@ -17,4 +17,4 @@ See STATUS.md "5.4.0 (16) results": 139 tests 0 failures, emulator checks PASS, 
 No change. Data safety and privacy policy unchanged. Do not touch listing or graphics.
 
 ## Release instructions
-Track Production, name `16 (5.4.0)`, staged 20 % then 100 % after 3 clean days (verify live state first; if 5.3.0 is not fully live, report it). Notes: fastlane/metadata/android/<locale>/changelogs/16.txt. Declarations: none new. Merge --no-ff into main after the CI AAB is built and verified.
+Track Production, name `16 (5.4.0)`, rollout 100 % directly (owner's instruction, 2026-12-27; no staged step). Verify live state first and report it. Notes: fastlane/metadata/android/<locale>/changelogs/16.txt. Declarations: none new. Merge --no-ff into main after the CI AAB is built and verified.
