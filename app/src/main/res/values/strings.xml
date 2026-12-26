@@ -413,4 +413,7 @@
         <item quantity="other">%d photos could not be stamped</item>
     </plurals>
     <string name="gps_chip_acc_short">±%1$d m</string>
+    <string name="rate_prompt_title">Enjoying Wiz GPS Camera?</string>
+    <string name="rate_prompt_body">Rate us on Google Play.</string>
+    <string name="rate_prompt_yes">Rate</string>
 </resources>

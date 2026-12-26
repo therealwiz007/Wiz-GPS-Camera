@@ -161,11 +161,12 @@ suspend fun askForReview(context: Context, key: String) {
     val activity = context.findActivity() ?: return
     com.wizlabs.update.WizReview.event(activity, key)
     kotlinx.coroutines.delay(600)
-    com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, com.wizlabs.update.WizUpdate.wasShownThisProcess(), BuildConfig.DEBUG)
+    com.wizlabs.update.WizReview.maybeAsk(activity, 5, 3, com.wizlabs.update.WizUpdate.wasShownThisProcess() || RatePrompt.shownThisOpen, BuildConfig.DEBUG)
 }
 
 /** "Rate <app>" row: Play Store app first, web page as the fallback. */
 fun rateApp(context: Context) {
+    RatePrompt.markRated(context)
     val pkg = context.packageName
     val intent = android.content.Intent(android.content.Intent.ACTION_VIEW, Uri.parse("market://details?id=$pkg"))
         .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK)

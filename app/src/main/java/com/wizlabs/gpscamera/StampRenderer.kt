@@ -81,6 +81,9 @@ object StampFormat {
  * image side, so the stamp has the same proportions in portrait and landscape.
  */
 object StampRenderer {
+    /** The app's own mark inside every stamp card (not translated: it is the product name). */
+    private const val BRAND = "Wiz GPS Camera"
+
     /** Colours for one stamp style. */
     private class Palette(
         val card: Int?,          // null = no card (text with shadows)
@@ -246,7 +249,8 @@ object StampRenderer {
             else -> 0f
         }
         val contentH = if (verticalMap) mapH + gap + textH else max(mapH, textH)
-        val panelH = contentH + 2 * pad
+        val brandH = 14f * scale // own strip at the bottom of the card for the brand mark
+        val panelH = contentH + 2 * pad + brandH
 
         val pl = if (left) margin else (w - panelW) / 2f
         val pt = if (s.position == StampPosition.TOP) margin else h - panelH - margin
@@ -322,6 +326,11 @@ object StampRenderer {
             canvas.restore()
             y += layouts[i].height
         }
+
+        // ---- Brand mark: very faint, bottom right inside the card ------------------------------
+        val brand = paint((pal.small and 0x00FFFFFF) or 0x80000000.toInt(), 18f * scale, "sans-serif-medium", shadow, scale)
+        brand.textAlign = Paint.Align.RIGHT
+        canvas.drawText(BRAND, pl + panelW - pad, pt + panelH - 9f * scale, brand)
 
         // ---- Watermark -----------------------------------------------------------------------
         val mark = Watermark.shown(s.watermark)

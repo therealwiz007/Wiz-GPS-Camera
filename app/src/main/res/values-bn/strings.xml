@@ -387,4 +387,7 @@
         <item quantity="other">%dটি ছবিতে স্ট্যাম্প দেওয়া যায়নি</item>
     </plurals>
     <string name="gps_chip_acc_short">±%1$d মি</string>
+    <string name="rate_prompt_title">Wiz GPS Camera ভালো লাগছে?</string>
+    <string name="rate_prompt_body">Google Play-এ আমাদের রেটিং দিন।</string>
+    <string name="rate_prompt_yes">রেটিং দিন</string>
 </resources>

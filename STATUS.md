@@ -1,3 +1,15 @@
+# STATUS - Wiz GPS Camera 5.4.0 (16) - branch `feat/gpscamera-5.4.0`
+
+## 5.4.0 (16) results (2026-12-26)
+- Base: main 252b4f5 (5.3.0 (15)).
+- Build: `gradle --offline --no-daemon :app:testDebugUnitTest :app:assembleRelease :app:bundleRelease` **PASS**; **139 tests, 0 failures** (+5 RatePromptTest). Release APK (unsigned) 4,977,612 B, AAB 5,950,434 B. Permissions unchanged.
+- Brand mark: "Wiz GPS Camera", bottom right inside the stamp card (StampRenderer). Seen on saved photos: Glass, Light, Bold/Compact top, Classic left, Text only; absent with No stamp.
+- Rating popup (RatePrompt): before the 2nd photo of each app open until Rate is tapped. Emulator (debug build, wiz35pet read-only, API 35): shutter tap and volume key show it, Not now takes the photo, asks again after restart, not after Rate (Rate opened the Play web page in Chrome).
+- NOT TESTED: release APK on a device, timer path, burst, rotation with the dialog open, market:// into the real Play app, non-English dialog layout, RTL, physical phone.
+
+## Decisions taken (5.4.0)
+1. Neutral wording, no star count (user choice; Play review guidance). 2. "Rated" = tapped Rate, Play gives no result. 3. Brand mark always on, no setting.
+
 # STATUS - Wiz GPS Camera 5.3.0 (15) - branch `feat/gpscamera-5.3.0`
 
 ## 5.3.0 (15) results (2026-12-22)
