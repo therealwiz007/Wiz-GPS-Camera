@@ -1,1 +1,1 @@
-Konum, adres, harita ve saat damgalı fotoğraflar. Saha işi için kanıt.
+Fotoğraflara GPS harita, adres, tarih ve saat ekleyin. Saha işi kanıtı.

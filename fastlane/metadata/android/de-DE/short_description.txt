@@ -1,1 +1,1 @@
-Fotos mit Standort, Adresse, Karte und Zeit. Nachweis für Arbeiten vor Ort.
+Fotos mit GPS-Karte, Adresse, Datum & Uhrzeit geotaggen. Nachweis vor Ort.

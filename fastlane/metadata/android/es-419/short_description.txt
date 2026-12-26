@@ -1,1 +1,1 @@
-Fotos con ubicación, dirección, mapa y hora. Prueba para trabajo en obra.
+Geoetiqueta fotos con mapa GPS, dirección, fecha y hora. Prueba de obra.

@@ -1,1 +1,1 @@
-Ảnh có vị trí, địa chỉ, bản đồ, giờ. Bằng chứng cho công việc hiện trường.
+Gắn thẻ địa lý cho ảnh: bản đồ GPS, địa chỉ, ngày giờ. Bằng chứng công việc.
