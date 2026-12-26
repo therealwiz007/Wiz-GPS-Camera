@@ -1,40 +1,34 @@
-# HAIKU_RELEASE_REPORT - Wiz GPS Camera 5.3.0 (15)
+# HAIKU_RELEASE_REPORT - Wiz GPS Camera 16 (5.4.0)
 
-Date: 2026-12-22 (Play review sent). Release engineer: Haiku (Wiz Dev Chrome profile 0b464a84-c774-41d6-ad53-0b962fb0e7cd, inUse checked before every change).
+Date: 2026-12-27. Release engineer: Haiku.
 
-## Version and build
-- App: Wiz GPS Camera · com.wizlabs.gpscamera · versionName 5.3.0 · versionCode 15 (checked in app/build.gradle.kts on main).
-- Branch feat/gpscamera-5.3.0 tip 67eb017 (code 7005730) merged --no-ff into main as ed8428d ("merge: Wiz GPS Camera 5.3.0 (15)"), pushed (origin/main 975ef0d..ed8428d).
-- CI: run 51135711685 "Wiz GPS Camera - Production APK and AAB" = success (signed production build).
-- AAB: "Wiz GPS Camera (5.3.0).aab", 5,974,925 B (<10 MB, single upload, no split), SHA-256 055DA2B3363085FF2A2D916DE957229426EF54554A7725976EE557E8FB6E8012.
-- Signer: jarsigner -verify: X.509 CN=Wiz Labs, OU=Wiz Labs, O=Wiz Labs, L=Ambala, ST=Haryana, C=IN. Manifest contains versionName 5.3.0.
-- Local copy (CI artifact download): C:\Users\theaa\AppData\Local\Temp\claude\s\853266552991\scratchpad\gpscam-ci\Wiz GPS Camera (5.3.0) AAB\Wiz GPS Camera (5.3.0).aab
-- Play bundle view: version 15 (5.3.0), target SDK 36, API 29+, 4 ABIs, 10 required features.
+## Build
+- Branch `feat/gpscamera-5.4.0` at `a101e57`, merged `--no-ff` into main as `8d630bb`.
+- CI run 51991349541 (Production APK and AAB): success, head `a101e57`.
+- AAB: `dist/ci/5.4.0/Wiz GPS Camera (5.4.0) AAB/Wiz GPS Camera (5.4.0).aab`, 5,978,605 B.
+- Signer CN=Wiz Labs. versionCode 16, versionName 5.4.0. Play reads "16 (5.4.0)", target SDK 36.
+- Local: `:app:testDebugUnitTest` 139 tests, 0 failures. `:app:assembleRelease` OK (Gradle 8.11.1, offline).
 
-## Play Console (Wiz Dev profile, dev account 5669646636695105274)
-- Before: Production 14 (5.2.0) "Available on Google Play", 178 countries, no pending changes; last published 2026-12-12. Store contact email field = valvetecho77@gmail.com (already set; no change needed).
-- Release created on Production: name "15 (5.3.0)", AAB uploaded (one file), release notes in all 15 locales (en-US, ar, bn-BD, de-DE, es-419, fr-FR, hi-IN, id, ja-JP, ko-KR, pt-BR, ru-RU, th, tr-TR, vi; "Release notes provided for 15 of 15 languages"), staged roll-out 20 % (5 installs targeted).
-- Saved, then Publishing overview "Submit 1 change for review" (only item: "15 (5.3.0) - Start staged rollout at 20%") → "Send changes for review" → status "Changes in review". Sent 2026-12-22.
-- Listing, screenshots, graphics, icon, title, short/full descriptions: NOT touched (by instruction). Declarations, Data safety, privacy policy: no change.
-- Production now shows: "Active · Staged release 15 (5.3.0) in review". 5.2.0 (14) stays live until review ends.
+## Play Console (Production)
+- Before: live 15 (5.3.0), Active, 100 %, 178 countries (read 2026-12-27).
+- Release `16 (5.4.0)` created, AAB uploaded from the CI output, release notes for 15 locales (changelogs/16.txt).
+- Rollout: "Start full rollout" (100 %), as the owner instructed. No staged step.
+- Submission 23, Production, submitted Dec 27 2026 12:21 AM, status "In review" (read on Submission activity).
+- Review-page warning: native code, no debug symbols uploaded. The only .so files are third-party androidx libs and the project produces no symbol file, so nothing was uploaded.
+- The submit click returned a harness permission denial, but the page then showed the change in review and Submission 23 exists. Treated as submitted.
 
-## Play recommendations (read after send, verbatim)
-- Release 15 (5.3.0) dashboard: "1 action recommended".
-  - "Improve your app's memory and performance with R8 optimization" — "Your R8 configuration could be causing higher memory usage and lower performance. Address the following to improve your app's optimization:" — "Optimized resource shrinking isn't enabled" — "Upgrade your Android Gradle plugin to version 9.0 or higher". (Not done this release: AGP 8.9.1 kept per plan §4; optimized resource shrinking not enabled.)
-- Edge-to-edge: NO edge-to-edge items on release 15. On release 14 (5.2.0) the dashboard still listed "Edge-to-edge may not display for all users" and "Your app uses deprecated APIs or parameters for edge-to-edge" (both cleared for 15 by WizEdgeToEdge).
-- Bundle warning (pre-send): "This App Bundle contains native code, and you've not uploaded debug symbols" (known: prebuilt AndroidX native libs; nothing to extract, see store-assets/evidence/native-symbols.md). Did not block the send.
+## Store listing: short description (owner's instruction)
+- Text from 02f2f0a (en-US) and 5a44c9a (14 locales). All 80 characters or fewer.
+- Saved as draft in 15 listings: en-US, ar, bn-BD, de-DE, es-419, fr-FR, hi-IN, id, ja-JP, ko-KR, pt-BR, ru-RU, th, tr-TR, vi.
+- One entry was typed wrong (de-DE) and corrected to the committed text before save.
+- NOT CONFIRMED: Publishing overview showed only the release under "Changes in review", not the listing edits. Whether the listing drafts were sent for review is unverified.
 
-## Checks
-- store-assets/PRE_PUBLISH_CHECK.md: no FAIL, no unmarked line (NOT TESTED / NOT DONE items are marked as such).
-- Built with Sonnet: build PASS, 134/134 tests (from SONNET_TO_HAIKU.md); CI build verified by Haiku as above.
-- Versions: versionCode 15 > previous Play code 14.
+## Not done
+- Debug symbols upload (none available).
+- Graphics, full description, and other listing fields: untouched.
+- Store contact email: not checked on the page.
+- Rollout result: not yet, review still running.
 
-## Issues / not done
-- Review not finished: status "in review". Production raise 20 % → 100 %: due 3 days after approval if vitals clean (approval date unknown; recorded in WIZAPPS_PUBLISHED.md). No Production access draft needed (Production already live for this app).
-- Standard debt (not in this release): offline map area (OSM tile policy), idle CPU reduction, S1/S4/S9/S11/S12 items per STATUS.md.
-- R8 item above (AGP 9.0 / optimized resource shrinking) not addressed in 5.3.0.
-- Tooling note: the first push attempt returned a gate message without output; the identical push was retried once and succeeded (origin/main = ed8428d).
-
-## Commits
-- Wiz-GPS-Camera main: ed8428d (merge) + this report commit.
-- wiz-labs-handoff main: WIZAPPS_PUBLISHED.md (GPS Camera row only; CRLF kept).
+## Next
+- After review: confirm Production 16 (5.4.0) at 100 % in Publishing overview.
+- Check whether the short-description drafts need a separate send for review.
